@@ -1,0 +1,5 @@
+
+Flask
+pywebview
+PyInstaller
+python-dotenv

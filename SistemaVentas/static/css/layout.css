@@ -1,0 +1,397 @@
+
+/* ========================================
+   ESTRUCTURA PRINCIPAL
+======================================== */
+
+.app-layout {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    min-height: 560px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   MENU LATERAL
+======================================== */
+
+.sidebar {
+    display: flex;
+    flex: 0 0 250px;
+    flex-direction: column;
+    width: 250px;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 24px 14px 14px;
+    color: #fff;
+    background: linear-gradient(180deg, #172e46, #11243a);
+    overflow-x: hidden;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 4px 10px;
+    margin: 0 0 95px;
+    color: #fff;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.brand-icon {
+    flex-shrink: 0;
+    font-size: 34px;
+    line-height: 1;
+}
+
+.brand-name {
+    display: flex;
+    flex-direction: column;
+    font-size: 19px;
+    line-height: 1.05;
+    font-weight: 800;
+}
+
+.navigation {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-height: 59px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #f2f6fc;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+    box-sizing: border-box;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.nav-item.active {
+    background: linear-gradient(100deg, #1689fa, #0874e6);
+    box-shadow: 0 5px 14px rgba(0, 99, 210, 0.25);
+    font-weight: 700;
+}
+
+.nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 22px;
+}
+
+/* ========================================
+   PERFIL DE USUARIO
+======================================== */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    margin: auto 0 0;
+    padding: 12px 10px;
+    border: 1px solid rgba(220, 235, 255, 0.18);
+    border-radius: 12px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.045);
+    box-sizing: border-box;
+}
+
+.user-avatar {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #31455f;
+    font-size: 22px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.user-info strong,
+.user-info small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.user-info strong {
+    font-size: 13px;
+}
+
+.user-info small {
+    color: #c5d3e4;
+    font-size: 11px;
+}
+
+/* ========================================
+   AREA PRINCIPAL
+======================================== */
+
+.main-area {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    width: 0;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ========================================
+   ENCABEZADO SUPERIOR
+======================================== */
+
+.topbar {
+    display: flex;
+    flex: 0 0 65px;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    height: 65px;
+    padding: 0 24px;
+    background: #fff;
+    border-bottom: 1px solid #e2eaf4;
+    box-sizing: border-box;
+}
+
+.topbar-icon {
+    flex-shrink: 0;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.topbar h1 {
+    min-width: 0;
+    margin: 0;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* Botones superiores: se conservan si existen en el HTML */
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.top-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 11px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.top-button span {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.user-button {
+    background: #0878f9;
+}
+
+.register-button {
+    background: #06ae61;
+}
+
+.logout-button {
+    background: #ff263b;
+}
+
+.top-button:hover,
+.card-action:hover {
+    filter: brightness(0.96);
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   AREA DE CONTENIDO
+======================================== */
+
+.content {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 14px 16px 24px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: radial-gradient(
+        ellipse at top,
+        #fff 0%,
+        #f0f6fc 65%
+    );
+    box-sizing: border-box;
+}
+
+/* ========================================
+   MODULOS Y VISTAS
+======================================== */
+
+.module-view {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.module-view[hidden] {
+    display: none !important;
+}
+
+.placeholder-card {
+    padding: 30px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(37, 76, 117, 0.06);
+    box-sizing: border-box;
+}
+
+.placeholder-card h2 {
+    margin-top: 0;
+}
+
+/* Evitar desbordamientos */
+
+.brand,
+.navigation,
+.nav-item,
+.user-profile {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+    .sidebar {
+        flex-basis: 230px;
+        width: 230px;
+    }
+
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .topbar h1 {
+        font-size: 20px;
+    }
+
+    .content {
+        padding: 14px 16px 20px;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        flex-basis: 190px;
+        width: 190px;
+        padding: 20px 10px 12px;
+    }
+
+    .brand {
+        gap: 8px;
+        margin-bottom: 55px;
+        padding: 4px 5px;
+    }
+
+    .brand-icon {
+        font-size: 27px;
+    }
+
+    .brand-name {
+        font-size: 15px;
+    }
+
+    .nav-item {
+        gap: 8px;
+        min-height: 50px;
+        padding: 0 9px;
+        font-size: 13px;
+    }
+
+    .nav-icon {
+        width: 25px;
+        font-size: 19px;
+    }
+
+    .topbar {
+        flex-basis: 58px;
+        height: 58px;
+        gap: 9px;
+        padding: 0 12px;
+    }
+
+    .topbar h1 {
+        font-size: 16px;
+        white-space: normal;
+    }
+
+    .topbar-actions {
+        gap: 5px;
+    }
+
+    .top-button {
+        min-height: 38px;
+        padding: 0 7px;
+        font-size: 11px;
+    }
+
+    .content {
+        padding: 12px;
+    }
+}

@@ -1,0 +1,396 @@
+
+/* ==========================================
+   VENTAS — CERVEZACONTROL
+   Diseño compacto, limpio y adaptable
+   ========================================== */
+
+#ventas-view {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: #243247;
+    font-family: inherit;
+}
+
+#ventas-view *,
+#ventas-view *::before,
+#ventas-view *::after {
+    box-sizing: border-box;
+}
+
+/* BANNER PRINCIPAL */
+
+#ventas-view .sales-banner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    min-height: 125px;
+    margin: 0 0 25px;
+    padding: 22px 28px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #15803d, #22c55e);
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(24, 105, 194, 0.15);
+}
+
+#ventas-view .sales-banner-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.17);
+}
+
+#ventas-view .sales-banner-icon img {
+    display: block;
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+#ventas-view .sales-banner-text {
+    min-width: 0;
+}
+
+#ventas-view .sales-banner-text h1 {
+    margin: 0 0 7px;
+    color: #ffffff;
+    font-size: 29px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+#ventas-view .sales-banner-text p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* CONTENIDO */
+
+#ventas-view .dashboard {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+#ventas-view .sales-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 0 18px;
+}
+
+#ventas-view .sales-section-heading h2 {
+    margin: 0 0 6px;
+    color: #1e2d42;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+#ventas-view .sales-section-heading p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* CUADRÍCULA DE TARJETAS */
+
+#ventas-view .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* TARJETA */
+
+#ventas-view .report-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    min-height: 112px;
+    margin: 0;
+    padding: 17px;
+    overflow: hidden;
+    border: 1px solid #e3eaf2;
+    border-radius: 15px;
+    background: #ffffff;
+    color: #243247;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(30, 55, 90, 0.045);
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#ventas-view .report-card:hover {
+    transform: translateY(-3px);
+    border-color: #8fc4ff;
+    box-shadow: 0 9px 22px rgba(30, 105, 190, 0.11);
+}
+
+#ventas-view .report-card:focus-visible {
+    outline: 3px solid rgba(39, 136, 232, 0.4);
+    outline-offset: 3px;
+}
+
+#ventas-view .card-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 66px;
+    width: 66px;
+    height: 66px;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #edf5ff;
+}
+
+#ventas-view .card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 7px;
+}
+
+#ventas-view .card-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-right: 8px;
+}
+
+#ventas-view .card-copy h3 {
+    margin: 0 0 6px;
+    color: #243247;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+#ventas-view .card-copy p {
+    margin: 0;
+    color: #78869a;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#ventas-view .card-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #edf5ff;
+    color: #2479d1;
+    font-size: 24px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+#ventas-view .report-card:hover .card-arrow {
+    transform: translateX(3px);
+}
+
+/* ÁREA DE TRABAJO */
+
+#ventas-view .workspace {
+    width: 100%;
+    min-height: 150px;
+    margin: 24px 0 0;
+    padding: 25px;
+    border: 1px dashed #d4dfec;
+    border-radius: 16px;
+    background: #f8fbff;
+}
+
+#ventas-view .workspace-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+    text-align: center;
+}
+
+#ventas-view .workspace-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 10px;
+    border-radius: 13px;
+    background: #e6f1ff;
+    font-size: 24px;
+}
+
+#ventas-view .workspace-content h3 {
+    margin: 0 0 7px;
+    color: #26374d;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+#ventas-view .workspace-content p {
+    max-width: 480px;
+    margin: 0;
+    color: #7b899b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* TARJETA SELECCIONADA */
+
+#ventas-view .report-card.selected {
+    border-color: #2788e8;
+    background: #f5faff;
+    box-shadow: 0 0 0 2px rgba(39, 136, 232, 0.1);
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    #ventas-view .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    #ventas-view .sales-banner {
+        min-height: 110px;
+        padding: 19px 22px;
+    }
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 650px) {
+    #ventas-view .sales-banner {
+        gap: 13px;
+        min-height: 95px;
+        margin-bottom: 20px;
+        padding: 15px;
+        border-radius: 14px;
+    }
+
+    #ventas-view .sales-banner-icon {
+        flex-basis: 52px;
+        width: 52px;
+        height: 52px;
+    }
+
+    #ventas-view .sales-banner-icon img {
+        width: 43px;
+        height: 43px;
+    }
+
+    #ventas-view .sales-banner-text h1 {
+        font-size: 23px;
+    }
+
+    #ventas-view .sales-banner-text p {
+        font-size: 12px;
+    }
+
+    #ventas-view .sales-section-heading h2 {
+        font-size: 19px;
+    }
+
+    #ventas-view .cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    #ventas-view .report-card {
+        min-height: 95px;
+        padding: 13px;
+    }
+
+    #ventas-view .card-image {
+        flex-basis: 56px;
+        width: 56px;
+        height: 56px;
+    }
+
+    #ventas-view .workspace {
+        margin-top: 18px;
+        padding: 18px;
+    }
+}
+
+/* REDUCIR ANIMACIONES SI EL USUARIO LO PREFIERE */
+
+@media (prefers-reduced-motion: reduce) {
+    #ventas-view .report-card,
+    #ventas-view .card-arrow {
+        transition: none;
+    }
+
+    #ventas-view .report-card:hover {
+        transform: none;
+    }
+}
+
+
+/* Decoración del banner de Ventas */
+#ventas-view .sales-banner {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(115deg, #15803d, #22c55e);
+}
+
+#ventas-view .sales-banner::before,
+#ventas-view .sales-banner::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: 2%;
+    width: 360px;
+    height: 220px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    transform: rotate(-25deg);
+    pointer-events: none;
+}
+
+#ventas-view .sales-banner::before {
+    top: 25px;
+}
+
+#ventas-view .sales-banner::after {
+    top: 65px;
+    right: -2%;
+    border-color: rgba(255, 255, 255, 0.10);
+}
+
+/* Mantener el contenido por encima de la decoración */
+#ventas-view .sales-banner > * {
+    position: relative;
+    z-index: 1;
+}

@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merma para cambio - Sistema de Ventas</title>
+
+    <style>
+       :root {
+        --fondo: #a4b8d1;
+        --panel: #e6d0be;
+        --naranja: #f4a261;
+        --azul: #173e5b;
+        --verde: #10a64a;
+        --rojo: #ff1f1f;
+        --gris: #d9d9d9;
+        --borde: #555;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 25px 32px;
+        font-family: Arial, Helvetica, sans-serif;
+        background: var(--fondo);
+        color: var(--azul);
+    }
+
+    h1 {
+        margin: 0 0 8px;
+        font-size: 26px;
+    }
+
+    .subtitulo {
+        margin: 0 0 22px;
+        font-size: 14px;
+    }
+
+    .acciones-superiores {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+    }
+
+    button {
+        border: none;
+        border-radius: 8px;
+        padding: 11px 16px;
+        font-weight: bold;
+        font-size: 13px;
+        cursor: pointer;
+        transition: filter .2s ease, transform .2s ease;
+    }
+
+    button:hover {
+        filter: brightness(.94);
+    }
+
+    button:active {
+        transform: scale(.97);
+    }
+
+    .btn-azul {
+        background: var(--azul);
+        color: white;
+    }
+
+    .btn-verde {
+        background: var(--verde);
+        color: white;
+    }
+
+    .btn-rojo {
+        background: var(--rojo);
+        color: white;
+    }
+
+    .btn-gris {
+        background: #edf0f4;
+        color: #222;
+    }
+
+    /* PANEL PRINCIPAL */
+
+    .panel {
+        background: var(--panel);
+        border: 2px solid var(--naranja);
+        border-radius: 8px;
+        padding: 22px;
+        margin-bottom: 22px;
+    }
+
+    .panel h2 {
+        margin: 0 0 20px;
+        font-size: 19px;
+    }
+
+    .formulario-cabecera {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
+
+    .formulario-cabecera h2 {
+        margin: 0;
+    }
+
+    .selector-productos {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .selector-productos span {
+        display: none;
+    }
+
+    /* FORMULARIO */
+
+    .formulario {
+        display: grid;
+        grid-template-columns: 160px minmax(0, 1fr) 160px minmax(0, 1fr);
+        gap: 15px 14px;
+        align-items: center;
+    }
+
+    label {
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        min-width: 0;
+        padding: 11px;
+        background: white;
+        border: 1px solid #888;
+        border-radius: 4px;
+        font: inherit;
+        font-size: 14px;
+        color: #222;
+    }
+
+    input:focus,
+    textarea:focus {
+        outline: 2px solid #8db6e4;
+        border-color: var(--azul);
+    }
+
+    input[readonly] {
+        background: #edf1f6;
+    }
+
+    .campo-categoria {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid #888;
+        border-radius: 4px;
+        background: #fff;
+        font: inherit;
+    }
+
+    .label-categoria {
+        grid-column: 1;
+    }
+
+    .campo-motivo {
+        grid-column: 2 / 5;
+        min-height: 75px;
+        resize: vertical;
+    }
+
+    /* CATEGORÍAS DE MERMA */
+
+    .categorias-merma {
+        grid-column: 2 / 5;
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .btn-categoria {
+        position: relative;
+        overflow: hidden;
+
+        min-width: 168px;
+        padding: 11px 20px;
+
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: .3px;
+
+        color: white;
+        border: 2px solid transparent;
+        border-radius: 10px;
+
+        cursor: pointer;
+        isolation: isolate;
+
+        transition:
+            transform .25s ease,
+            box-shadow .25s ease,
+            border-color .25s ease,
+            filter .25s ease;
+    }
+
+    .btn-categoria.caducidad {
+        background: linear-gradient(135deg, #751477, #9c27a0);
+    }
+
+    .btn-categoria.daño {
+        background: linear-gradient(135deg, #1726bd, #3949ed);
+    }
+
+    .btn-categoria.robo {
+        background: linear-gradient(135deg, #c62828, #ef4444);
+    }
+
+    .btn-categoria.otro {
+        background: linear-gradient(135deg, #e07816, #ff9f43);
+    }
+
+    .btn-categoria:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.12);
+
+        box-shadow:
+            0 6px 15px rgba(23, 62, 91, .25),
+            0 0 12px rgba(255, 255, 255, .25);
+    }
+
+    .btn-categoria:active {
+        transform: scale(.96);
+    }
+
+    .btn-categoria.seleccionado {
+        border-color: white;
+
+        box-shadow:
+            0 0 0 3px #173e5b,
+            0 0 15px rgba(255, 255, 255, .9),
+            0 0 25px rgba(23, 62, 91, .35);
+
+        transform: translateY(-2px) scale(1.02);
+
+        animation: brilloSeleccion 1.8s ease-in-out infinite;
+    }
+
+    @keyframes brilloSeleccion {
+        0%, 100% {
+            filter: brightness(1);
+        }
+
+        50% {
+            filter: brightness(1.15);
+        }
+    }
+
+    .btn-categoria::after {
+        content: "";
+        position: absolute;
+
+        width: 20px;
+        height: 20px;
+
+        top: 50%;
+        left: 50%;
+
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .55);
+
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .btn-categoria.ola::after {
+        animation: efectoOla .6s ease-out;
+    }
+
+    @keyframes efectoOla {
+        0% {
+            transform: translate(-50%, -50%) scale(0);
+            opacity: .8;
+        }
+
+        100% {
+            transform: translate(-50%, -50%) scale(18);
+            opacity: 0;
+        }
+    }
+
+    .btn-categoria:focus-visible {
+        outline: 3px solid #173e5b;
+        outline-offset: 4px;
+    }
+
+    /* DETALLE DE OTRO */
+
+    #detalleOtro {
+        grid-column: 2 / 5;
+    }
+
+    #labelDetalleOtro {
+        grid-column: 1;
+    }
+
+    /* BOTONES DEL FORMULARIO */
+
+    .botones-formulario {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(80, 80, 80, .2);
+    }
+
+    /* MENSAJES */
+
+    .mensaje {
+        display: none;
+        padding: 12px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        font-size: 14px;
+    }
+
+    .mensaje.visible {
+        display: block;
+    }
+
+    .mensaje.error {
+        color: #8d1616;
+        background: #ffe3e3;
+        border: 1px solid #e5a2a2;
+    }
+
+    .mensaje.exito {
+        color: #145c2c;
+        background: #e0f5e5;
+        border: 1px solid #9acda6;
+    }
+
+    /* HISTORIAL */
+
+    .buscador {
+        width: 310px;
+        max-width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .tabla-contenedor {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        min-width: 900px;
+        border-collapse: collapse;
+        background: var(--gris);
+        color: #111;
+    }
+
+    th {
+        background: var(--fondo);
+        color: white;
+        border: 1px solid var(--borde);
+        padding: 12px 9px;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    td {
+        border: 1px solid var(--borde);
+        padding: 10px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    tbody tr:hover {
+        background: #eeeeee;
+    }
+
+    .acciones-fila {
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .acciones-fila button {
+        padding: 7px 10px;
+    }
+
+    .vacio {
+        padding: 25px;
+        text-align: center;
+        background: white;
+    }
+
+    .estado-tabla {
+        margin: 12px 0;
+        font-size: 14px;
+    }
+
+    /* =====================================
+       MODAL OSCURO - SELECCIONAR PRODUCTOS
+    ===================================== */
+
+    .modal-productos {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 20px;
+
+        background: rgba(4, 8, 15, .78);
+        backdrop-filter: blur(6px);
+    }
+
+    .modal-productos[hidden] {
+        display: none;
+    }
+
+    .modal-contenido {
+        width: min(950px, 96vw);
+        max-height: 85vh;
+        overflow-y: auto;
+
+        padding: 25px;
+
+        background: #151b26;
+        color: #f1f5f9;
+
+        border: 1px solid #303c50;
+        border-radius: 16px;
+
+        box-shadow:
+            0 20px 60px rgba(0, 0, 0, .55),
+            0 0 20px rgba(30, 100, 200, .08);
+    }
+
+    .modal-cabecera {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+
+        margin-bottom: 18px;
+    }
+
+    .modal-cabecera h2 {
+        margin: 0;
+        color: #f8fafc;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    /* BOTÓN CERRAR MODAL */
+
+    #btnCerrarModal {
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+        color: white;
+
+        padding: 11px 18px;
+        border-radius: 9px;
+
+        transition: .25s ease;
+    }
+
+    #btnCerrarModal:hover {
+        transform: translateY(-2px);
+
+        box-shadow:
+            0 0 16px rgba(239, 68, 68, .4);
+    }
+
+    /* BUSCADOR DEL MODAL */
+
+    .modal-buscador {
+        width: 100%;
+        margin-top: 5px;
+
+        padding: 13px 15px;
+
+        background: #202938;
+        color: #f8fafc;
+
+        border: 1px solid #3b4b63;
+        border-radius: 10px;
+
+        font-size: 14px;
+
+        transition: .25s ease;
+    }
+
+    .modal-buscador::placeholder {
+        color: #94a3b8;
+    }
+
+    .modal-buscador:focus {
+        outline: none;
+        border-color: #3b82f6;
+
+        box-shadow:
+            0 0 0 3px rgba(59, 130, 246, .18),
+            0 0 15px rgba(59, 130, 246, .12);
+    }
+
+    /* GRID DE PRODUCTOS */
+
+    .grid-productos {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        gap: 18px;
+
+        margin-top: 20px;
+    }
+
+    /* TARJETAS */
+
+    .tarjeta-producto {
+        position: relative;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 14px;
+
+        background: linear-gradient(145deg, #202938, #182230);
+        color: #f1f5f9;
+
+        border: 1px solid #344256;
+        border-radius: 13px;
+
+        cursor: pointer;
+        text-align: left;
+
+        box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+
+        transition:
+            transform .25s ease,
+            border-color .25s ease,
+            box-shadow .25s ease;
+    }
+
+    .tarjeta-producto:hover {
+        transform: translateY(-5px);
+
+        border-color: #3b82f6;
+
+        box-shadow:
+            0 10px 25px rgba(0, 0, 0, .35),
+            0 0 15px rgba(59, 130, 246, .15);
+    }
+
+    /* IMAGEN DEL PRODUCTO */
+
+    .tarjeta-producto img {
+        width: 100%;
+        height: 160px;
+
+        object-fit: contain;
+
+        background: #111827;
+
+        border: 1px solid #303c50;
+        border-radius: 10px;
+
+        padding: 10px;
+        margin-bottom: 12px;
+    }
+
+    /* NOMBRE */
+
+    .tarjeta-producto strong {
+        display: block;
+
+        margin-top: 5px;
+
+        color: #f8fafc;
+        font-size: 15px;
+        font-weight: 700;
+
+        overflow-wrap: anywhere;
+    }
+
+    /* CÓDIGO, MARCA Y EXISTENCIAS */
+
+    .tarjeta-producto span {
+        display: block;
+
+        margin-top: 6px;
+
+        color: #aab8cc;
+        font-size: 12px;
+
+        overflow-wrap: anywhere;
+    }
+
+    .tarjeta-producto span:first-of-type {
+        color: #60a5fa;
+        font-weight: 600;
+    }
+
+    /* SCROLLBAR OSCURO */
+
+    .modal-contenido::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .modal-contenido::-webkit-scrollbar-track {
+        background: #151b26;
+    }
+
+    .modal-contenido::-webkit-scrollbar-thumb {
+        background: #3b4b63;
+        border-radius: 10px;
+    }
+
+    .modal-contenido::-webkit-scrollbar-thumb:hover {
+        background: #527098;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+        body {
+            padding: 16px;
+        }
+
+        .formulario {
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .formulario input,
+        .campo-motivo,
+        .botones-formulario,
+        .categorias-merma,
+        .label-categoria,
+        #detalleOtro,
+        #labelDetalleOtro {
+            grid-column: 1;
+        }
+
+        .categorias-merma {
+            gap: 8px;
+        }
+
+        .btn-categoria {
+            min-width: 130px;
+            font-size: 18px;
+        }
+
+        .botones-formulario {
+            justify-content: stretch;
+            flex-wrap: wrap;
+        }
+
+        .selector-productos {
+            grid-column: 1;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .modal-contenido {
+            padding: 16px;
+        }
+
+        .modal-cabecera h2 {
+            font-size: 20px;
+        }
+
+        .grid-productos {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .tarjeta-producto img {
+            height: 120px;
+        }
+    }
+
+    /* ANIMACIONES REDUCIDAS */
+
+    @media (prefers-reduced-motion: reduce) {
+        .btn-categoria,
+        .btn-categoria.seleccionado,
+        .tarjeta-producto {
+            animation: none;
+            transition: none;
+        }
+    }
+
+    /* =====================================
+       IMPRESIÓN / EXPORTACIÓN PDF
+    ===================================== */
+
+    @media print {
+        @page {
+            size: landscape;
+            margin: 10mm;
+        }
+
+        body {
+            padding: 0;
+            background: white;
+            color: black;
+        }
+
+        .acciones-superiores,
+        .formulario-panel,
+        .buscador,
+        .acciones-columna,
+        .estado-tabla {
+            display: none !important;
+        }
+
+        .panel {
+            padding: 8px;
+            background: white;
+            border: 1px solid #f4a261;
+            break-inside: avoid;
+        }
+
+        h1,
+        .subtitulo,
+        .panel h2 {
+            color: #173e5b !important;
+        }
+
+        table {
+            min-width: 0;
+            width: 100%;
+        }
+
+        th,
+        td {
+            font-size: 9px;
+            padding: 6px;
+        }
+
+        th {
+            background: #a4b8d1 !important;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+
+        tr {
+            break-inside: avoid;
+        }
+    } 
+
+    
+/* Modal flotante para confirmar cancelación de merma */
+.modal-confirmacion-merma {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(8, 15, 28, 0.72);
+    backdrop-filter: blur(5px);
+}
+
+/* Asegurar que el modal permanezca oculto al cerrarse */
+.modal-confirmacion-merma[hidden] {
+    display: none !important;
+}
+
+.confirmacion-merma-contenido {
+    width: 100%;
+    max-width: 440px;
+    background: #171f2d;
+    color: #f1f5f9;
+    border: 1px solid #34445c;
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+    animation: aparecerModalMerma 0.2s ease-out;
+}
+
+.confirmacion-merma-icono {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(245, 158, 11, 0.15);
+    border-radius: 12px;
+    font-size: 25px;
+    margin-bottom: 16px;
+}
+
+.confirmacion-merma-contenido h2 {
+    margin: 0 0 10px;
+    font-size: 21px;
+    color: #ffffff;
+}
+
+.confirmacion-merma-subtitulo {
+    margin: 0 0 16px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.confirmacion-merma-texto {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.confirmacion-merma-aviso {
+    background: rgba(245, 158, 11, 0.09);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #e2e8f0;
+    margin-bottom: 22px;
+}
+
+.confirmacion-merma-aviso strong {
+    color: #fbbf24;
+}
+
+.confirmacion-merma-botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-confirmacion-cancelar,
+.btn-confirmacion-eliminar {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-confirmacion-cancelar {
+    background: #293548;
+    color: #e2e8f0;
+}
+
+.btn-confirmacion-cancelar:hover {
+    background: #394960;
+}
+
+.btn-confirmacion-eliminar {
+    background: #dc2626;
+    color: white;
+}
+
+.btn-confirmacion-eliminar:hover {
+    background: #b91c1c;
+}
+
+.btn-confirmacion-eliminar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@keyframes aparecerModalMerma {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .confirmacion-merma-contenido {
+        padding: 20px;
+    }
+
+    .confirmacion-merma-botones button {
+        flex: 1;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>MERMA PARA CAMBIO</h1>
+        <p class="subtitulo">
+            Registra productos dañados y consulta el historial de mermas.
+        </p>
+
+        <div class="acciones-superiores">
+            <button class="btn-azul" id="btnRegresar" type="button">
+                ← Regresar al inventario
+            </button>
+
+            <button class="btn-verde" id="btnPDF" type="button">
+                Exportar PDF
+            </button>
+        </div>
+
+        <div id="mensaje" class="mensaje" role="status"></div>
+
+        <section class="panel formulario-panel">
+            <div class="formulario-cabecera">
+                <h2>Registrar producto dañado</h2>
+                <div class="selector-productos">
+                    <button class="btn-azul" id="btnSeleccionarProductos" type="button">
+                        🛒 Seleccionar productos
+                    </button>
+                </div>
+            </div>
+
+            <form id="formMerma">
+                <div class="formulario">
+
+                    <label for="codigo">Código del producto *</label>
+                    <input
+                        id="codigo"
+                        name="codigo"
+                        placeholder="Escribe el código o código de barras"
+                        required
+                        autocomplete="off">
+
+                    <label for="existencias">Existencias disponibles</label>
+                    <input id="existencias" readonly placeholder="—">
+
+                    <label for="nombre">Nombre del producto</label>
+                    <input id="nombre" readonly>
+
+                    <label for="marca">Marca</label>
+                    <input id="marca" readonly>
+
+                    <label for="cantidad">Cantidad dañada *</label>
+                    <input
+                        id="cantidad"
+                        type="number"
+                        min="1"
+                        step="1"
+                        placeholder="Ej. 2"
+                        required>
+
+                    <label class="label-categoria" for="categoria">Motivo de la merma *</label>
+                    <div class="categorias-merma" role="group" aria-label="Seleccionar motivo de merma">
+                        <button type="button" class="btn-categoria caducidad" data-categoria="caducidad">Caducidad</button>
+                        <button type="button" class="btn-categoria daño" data-categoria="daño">Daño</button>
+                        <button type="button" class="btn-categoria robo" data-categoria="robo">Robo</button>
+                        <button type="button" class="btn-categoria otro" data-categoria="otro">Otro</button>
+                    </div>
+                    <select id="categoria" class="campo-categoria" required hidden>
+                        <option value="">Selecciona una categoría</option>
+                        <option value="robo">Robo</option>
+                        <option value="caducidad">Caducidad</option>
+                        <option value="daño">Daño</option>
+                        <option value="otro">Otro</option>
+                    </select>
+
+                    <label for="detalleOtro" id="labelDetalleOtro" hidden>Detalle de “Otro” *</label>
+                    <input id="detalleOtro" maxlength="250"
+                        placeholder="Especifica el motivo de la merma" hidden>
+
+                    <div class="botones-formulario">
+                        <button class="btn-gris" type="reset">
+                            Limpiar
+                        </button>
+
+                        <button class="btn-verde" id="btnRegistrar" type="submit">
+                            Registrar merma
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Historial de mermas</h2>
+
+            <input
+                type="search"
+                id="buscarHistorial"
+                class="buscador"
+                placeholder="Buscar código, producto, marca o motivo...">
+
+            <p class="estado-tabla" id="contador">
+                Cargando historial...
+            </p>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="acciones-columna">Acciones</th>
+                            <th>Fecha</th>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Marca</th>
+                            <th>Cantidad dañada</th>
+                            <th>Motivo</th>
+                            <th>Empleado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaMermas">
+                        <tr>
+                            <td colspan="9" class="vacio">
+                                Cargando registros...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="modalProductos" class="modal-productos" hidden>
+        <div class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="tituloModalProductos">
+            <div class="modal-cabecera">
+                <h2 id="tituloModalProductos">Seleccionar producto</h2>
+                <button class="btn-rojo" id="btnCerrarModal" type="button">Cerrar ✕</button>
+            </div>
+            <input id="buscarProductosModal" class="modal-buscador" type="search"
+                placeholder="Buscar por código, nombre o marca...">
+            <div id="gridProductos" class="grid-productos">
+                <p>Cargando productos...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const $ = id => document.getElementById(id);
+
+        const formulario = $("formMerma");
+        const campoCodigo = $("codigo");
+        const campoCantidad = $("cantidad");
+        const campoCategoria = $("categoria");
+        const campoDetalleOtro = $("detalleOtro");
+        const tablaMermas = $("tablaMermas");
+        const modalProductos = $("modalProductos");
+        const gridProductos = $("gridProductos");
+        let productosDisponibles = [];
+
+        let productoActual = null;
+        let historial = [];
+        let consultaEnCurso = false;
+
+        function mostrarMensaje(texto, tipo = "error") {
+            const elemento = $("mensaje");
+            elemento.textContent = texto;
+            elemento.className = "mensaje visible " + tipo;
+        }
+
+        function ocultarMensaje() {
+            $("mensaje").className = "mensaje";
+            $("mensaje").textContent = "";
+        }
+
+        function actualizarDetalleOtro() {
+            const esOtro = campoCategoria.value === "otro";
+            campoDetalleOtro.hidden = !esOtro;
+            $("labelDetalleOtro").hidden = !esOtro;
+            campoDetalleOtro.required = esOtro;
+            if (!esOtro) campoDetalleOtro.value = "";
+        }
+
+        campoCategoria.addEventListener("change", actualizarDetalleOtro);
+
+        const botonesCategoria = document.querySelectorAll(".btn-categoria");
+        
+        botonesCategoria.forEach(boton => {
+            
+            boton.setAttribute("aria-pressed", "false");
+            
+            boton.addEventListener("click", () => {
+                const yaSeleccionado = boton.classList.contains("seleccionado");
+
+                // Quitar selección de todos
+                limpiarSeleccionCategoria();
+
+                // Si ya estaba seleccionado, dejarlo deseleccionado
+                if (yaSeleccionado) {
+                    campoCategoria.value = "";
+                    campoCategoria.dispatchEvent(new Event("change"));
+                    return;
+                }
+                
+                // Seleccionar nueva categoría
+                campoCategoria.value = boton.dataset.categoria;
+                campoCategoria.dispatchEvent(new Event("change"));
+
+                boton.classList.add("seleccionado");
+                boton.setAttribute("aria-pressed", "true");
+
+                // Activar efecto de onda
+                boton.classList.remove("ola");
+
+                // Reiniciar animación para que funcione en cada clic
+                void boton.offsetWidth;
+
+                boton.classList.add("ola");
+            });
+
+            // Quitar la clase de onda al terminar
+            boton.addEventListener("animationend", event => {
+                if (event.animationName === "efectoOla") {
+                    boton.classList.remove("ola");
+                }
+            });
+        });
+
+        function limpiarSeleccionCategoria() {
+            botonesCategoria.forEach(boton => {
+                boton.classList.remove("seleccionado", "ola");
+                boton.setAttribute("aria-pressed", "false");
+            });
+        }
+
+        function seleccionarProducto(producto) {
+            productoActual = producto;
+            $("codigo").value = producto.codigo ?? "";
+            $("nombre").value = producto.nombre ?? "";
+            $("marca").value = producto.marca ?? "";
+            $("existencias").value = producto.cantidad ?? 0;
+            modalProductos.hidden = true;
+            campoCantidad.focus();
+        }
+
+        function fotoProducto(foto) {
+            if (!foto) return "";
+            
+            foto = String(foto).trim();
+            
+            // Si ya es una URL completa, usarla directamente
+            if (foto.startsWith("http://") ||
+                foto.startsWith("https://") ||
+                foto.startsWith("data:image/")) {
+                return foto;
+            }
+
+            // Quitar static/ si ya viene incluido
+            foto = foto.replace(/^\/+/, "");
+            foto = foto.replace(/^static\//, "");
+
+            // Flask sirve las imágenes desde /static/
+            return "/static/" + foto;
+        }
+
+        function dibujarProductos(lista) {
+            gridProductos.replaceChildren();
+            if (!lista.length) {
+                gridProductos.textContent = "No se encontraron productos.";
+                return;
+            }
+
+            lista.forEach(producto => {
+                const tarjeta = document.createElement("button");
+                tarjeta.type = "button";
+                tarjeta.className = "tarjeta-producto";
+
+                const imagen = document.createElement("img");
+                imagen.alt = producto.nombre || "Producto";
+                imagen.src = fotoProducto(producto.foto);
+                imagen.onerror = () => {
+                    imagen.style.display = "none";
+                };
+
+                const nombre = document.createElement("strong");
+                nombre.textContent = producto.nombre || "Producto sin nombre";
+
+                const codigo = document.createElement("span");
+                codigo.textContent = "Código: " + (producto.codigo || "—");
+
+                const marca = document.createElement("span");
+                marca.textContent = "Marca: " + (producto.marca || "—");
+
+                const stock = document.createElement("span");
+                stock.textContent = "Existencias: " + (producto.cantidad ?? 0);
+
+                tarjeta.append(imagen, nombre, codigo, marca, stock);
+                tarjeta.addEventListener("click", () => seleccionarProducto(producto));
+                gridProductos.appendChild(tarjeta);
+            });
+        }
+
+        async function abrirSelectorProductos() {
+            modalProductos.hidden = false;
+            $("buscarProductosModal").value = "";
+            gridProductos.textContent = "Cargando productos...";
+            try {
+                const datos = await peticion("/api/inventario/productos");
+                productosDisponibles = Array.isArray(datos.productos) ? datos.productos : [];
+                dibujarProductos(productosDisponibles);
+                $("buscarProductosModal").focus();
+            } catch (error) {
+                gridProductos.textContent = error.message;
+            }
+        }
+
+        $("btnSeleccionarProductos").addEventListener("click", abrirSelectorProductos);
+        $("btnCerrarModal").addEventListener("click", () => modalProductos.hidden = true);
+        modalProductos.addEventListener("click", event => {
+            if (event.target === modalProductos) modalProductos.hidden = true;
+        });
+        $("buscarProductosModal").addEventListener("input", () => {
+            const q = $("buscarProductosModal").value.trim().toLocaleLowerCase("es-MX");
+            dibujarProductos(productosDisponibles.filter(producto =>
+                [producto.codigo, producto.nombre, producto.marca]
+                    .some(valor => String(valor ?? "").toLocaleLowerCase("es-MX").includes(q))
+            ));
+        });
+
+        async function peticion(url, opciones = {}) {
+            const respuesta = await fetch(url, {
+                cache: "no-store",
+                ...opciones,
+                headers: {
+                    "Accept": "application/json",
+                    ...(opciones.headers || {})
+                }
+            });
+
+            const datos = await respuesta.json().catch(() => ({}));
+
+            if (respuesta.status === 401) {
+                window.location.href = "/";
+                throw new Error("La sesión ha expirado.");
+            }
+
+            if (!respuesta.ok) {
+                throw new Error(datos.error || "Ocurrió un error.");
+            }
+
+            return datos;
+        }
+
+        function limpiarProducto() {
+            productoActual = null;
+            $("nombre").value = "";
+            $("marca").value = "";
+            $("existencias").value = "";
+        }
+
+        async function buscarProducto() {
+            const codigo = campoCodigo.value.trim();
+
+            ocultarMensaje();
+            limpiarProducto();
+
+            if (!codigo) return;
+
+            if (consultaEnCurso) return;
+            consultaEnCurso = true;
+
+            try {
+                const datos = await peticion(
+                    "/api/inventario/merma/producto?codigo=" +
+                    encodeURIComponent(codigo)
+                );
+
+                seleccionarProducto(datos.producto);
+
+            } catch (error) {
+                mostrarMensaje(error.message);
+            } finally {
+                consultaEnCurso = false;
+            }
+        }
+
+        campoCodigo.addEventListener("change", buscarProducto);
+
+        campoCodigo.addEventListener("keydown", event => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                buscarProducto();
+            }
+        });
+
+        campoCodigo.addEventListener("input", () => {
+            limpiarProducto();
+            ocultarMensaje();
+        });
+
+        formulario.addEventListener("submit", async event => {
+            event.preventDefault();
+            ocultarMensaje();
+
+            if (!productoActual) {
+                mostrarMensaje("Busca y selecciona un producto válido primero.");
+                campoCodigo.focus();
+                return;
+            }
+
+            const cantidadTexto = campoCantidad.value.trim();
+            const cantidad = Number(cantidadTexto);
+
+            const categoria = campoCategoria.value;
+            const detalleOtro = campoDetalleOtro.value.trim();
+
+            // Para las categorías normales se usa automáticamente su nombre.
+            // Para "Otro", se utiliza lo que escriba el usuario.
+            const motivo = categoria === "otro"
+                ? detalleOtro
+                : categoria;
+
+            if (
+                cantidadTexto === "" ||
+                !Number.isSafeInteger(cantidad) ||
+                cantidad <= 0
+            ) {
+                mostrarMensaje("La cantidad dañada debe ser un entero mayor que cero.");
+                campoCantidad.focus();
+                return;
+            }
+
+            if (!campoCategoria.value) {
+                mostrarMensaje("Selecciona la categoría de la merma.");
+                campoCategoria.focus();
+                return;
+            }
+
+            if (campoCategoria.value === "otro" && !campoDetalleOtro.value.trim()) {
+                mostrarMensaje("Especifica el detalle de la categoría Otro.");
+                campoDetalleOtro.focus();
+                return;
+            }
+
+            if (cantidad > Number(productoActual.cantidad)) {
+                mostrarMensaje(
+                    "No hay existencias suficientes. Disponibles: " +
+                    productoActual.cantidad
+                );
+                return;
+            }
+
+            const boton = $("btnRegistrar");
+            boton.disabled = true;
+            boton.textContent = "Registrando...";
+
+            try {
+                const datos = await peticion(
+                    "/api/inventario/merma",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            codigo: productoActual.codigo,
+                            cantidad: cantidad,
+                            categoria: categoria,
+                            motivo: motivo
+                        })
+                    }
+                );
+
+                mostrarMensaje(
+                    datos.mensaje +
+                    " Existencias restantes: " +
+                    datos.existencias_restantes + ".",
+                    "exito"
+                );
+
+                formulario.reset();
+                limpiarProducto();
+
+                await cargarHistorial();
+
+            } catch (error) {
+                mostrarMensaje(error.message);
+            } finally {
+                boton.disabled = false;
+                boton.textContent = "Registrar merma";
+            }
+        });
+
+        formulario.addEventListener("reset", () => {
+            setTimeout(() => {
+                limpiarProducto();
+                actualizarDetalleOtro();
+                limpiarSeleccionCategoria();
+                modalProductos.hidden = true;
+                ocultarMensaje();
+            }, 0);
+        });
+
+        function crearCelda(fila, valor, clase = "") {
+            const celda = document.createElement("td");
+            celda.textContent = valor == null ? "" : String(valor);
+
+            if (clase) celda.className = clase;
+
+            fila.appendChild(celda);
+            return celda;
+        }
+
+        function mostrarHistorial(lista) {
+            tablaMermas.replaceChildren();
+
+            $("contador").textContent =
+                "Mostrando " + lista.length + " de " +
+                historial.length + " registros de merma.";
+
+            if (!lista.length) {
+                const fila = document.createElement("tr");
+                const celda = document.createElement("td");
+
+                celda.colSpan = 9;
+                celda.className = "vacio";
+                celda.textContent = "No hay registros que mostrar.";
+
+                fila.appendChild(celda);
+                tablaMermas.appendChild(fila);
+                return;
+            }
+
+            const fragmento = document.createDocumentFragment();
+
+            lista.forEach(registro => {
+                const fila = document.createElement("tr");
+
+                const celdaAcciones = document.createElement("td");
+                celdaAcciones.className = "acciones-fila acciones-columna";
+
+                const botonBorrar = document.createElement("button");
+                botonBorrar.type = "button";
+                botonBorrar.className = "btn-rojo";
+                botonBorrar.textContent = "Borrar";
+
+                botonBorrar.addEventListener("click", () => {
+                    eliminarMerma(registro.id);
+                });
+
+                celdaAcciones.appendChild(botonBorrar);
+                fila.appendChild(celdaAcciones);
+
+                crearCelda(fila, registro.fecha || "—");
+                crearCelda(fila, registro.codigo);
+                crearCelda(fila, registro.nombre);
+                crearCelda(fila, registro.marca);
+                crearCelda(fila, registro.cantidad);
+                crearCelda(fila, registro.motivo);
+                crearCelda(fila, registro.empleado || "—");
+
+                fragmento.appendChild(fila);
+            });
+
+            tablaMermas.appendChild(fragmento);
+        }
+
+        function filtrarHistorial() {
+            const busqueda = $("buscarHistorial")
+                .value.trim().toLocaleLowerCase("es-MX");
+
+            const filtrados = historial.filter(registro => {
+                const campos = [
+                    registro.codigo,
+                    registro.nombre,
+                    registro.marca,
+                    registro.categoria,
+                    registro.motivo,
+                    registro.empleado,
+                    registro.fecha
+                ];
+
+                return campos.some(valor =>
+                    String(valor ?? "")
+                        .toLocaleLowerCase("es-MX")
+                        .includes(busqueda)
+                );
+            });
+
+            mostrarHistorial(filtrados);
+        }
+
+        async function cargarHistorial() {
+            try {
+                const datos = await peticion("/api/inventario/merma");
+                historial = Array.isArray(datos.mermas) ? datos.mermas : [];
+                filtrarHistorial();
+            } catch (error) {
+                tablaMermas.replaceChildren();
+
+                const fila = document.createElement("tr");
+                const celda = document.createElement("td");
+
+                celda.colSpan = 9;
+                celda.className = "vacio";
+                celda.textContent = error.message;
+
+                fila.appendChild(celda);
+                tablaMermas.appendChild(fila);
+
+                $("contador").textContent = "No se pudo cargar el historial.";
+            }
+        }
+
+        function confirmarEliminacionMerma() {
+            return new Promise(resolve => {
+                const modal = document.getElementById("modalConfirmarMerma");
+                const btnCancelar = document.getElementById("btnCancelarMermaModal");
+                const btnConfirmar = document.getElementById("btnConfirmarMermaModal");
+
+            function cerrar(resultado) {
+                modal.hidden = true;
+
+                btnCancelar.removeEventListener("click", cancelar);
+                btnConfirmar.removeEventListener("click", confirmar);
+                modal.removeEventListener("click", clickFondo);
+                document.removeEventListener("keydown", teclaEscape);
+
+                resolve(resultado);
+            }
+
+            function cancelar() {
+                cerrar(false);
+            }
+
+            function confirmar() {
+                cerrar(true);
+            }
+
+            function clickFondo(event) {
+                if (event.target === modal) {
+                    cancelar();
+                }
+            }
+
+            function teclaEscape(event) {
+                if (event.key === "Escape") {
+                    cancelar();
+                }
+            }
+
+            btnCancelar.addEventListener("click", cancelar);
+            btnConfirmar.addEventListener("click", confirmar);
+            modal.addEventListener("click", clickFondo);
+            document.addEventListener("keydown", teclaEscape);
+
+            modal.hidden = false;
+            btnCancelar.focus();
+        });
+    }
+    
+    async function eliminarMerma(id) {
+        const confirmado = await confirmarEliminacionMerma();
+
+        if (!confirmado) return;
+
+        const botonConfirmar = document.getElementById("btnConfirmarMermaModal");
+
+        try {
+            botonConfirmar.disabled = true;
+            botonConfirmar.textContent = "Procesando...";
+
+            const datos = await peticion(
+                "/api/inventario/merma/" + encodeURIComponent(id),
+                { method: "DELETE" }
+            );
+
+            mostrarMensaje(datos.mensaje, "exito");
+            await cargarHistorial();
+
+        } catch (error) {
+            mostrarMensaje(error.message);
+
+        } finally {
+            botonConfirmar.disabled = false;
+            botonConfirmar.textContent = "Sí, cancelar merma";
+        }
+    }
+
+        $("buscarHistorial").addEventListener("input", filtrarHistorial);
+
+        $("btnPDF").addEventListener("click", async () => {
+            
+            const boton = $("btnPDF");
+            
+            if (historial.length === 0) {
+                mostrarMensaje("No hay registros de mermas para exportar.");
+                return;
+            }
+            
+            if (!window.pywebview?.api) {
+                mostrarMensaje(
+                    "Abre el sistema desde PyWebView para exportar el PDF."
+                );
+                return;
+            }
+
+            boton.disabled = true;
+            boton.textContent = "Generando PDF...";
+
+        try {
+            const resultado = await window.pywebview.api.exportar_merma_pdf(
+                JSON.stringify(historial)
+            );
+
+            if (resultado.error) {
+                throw new Error(resultado.error);
+            }
+
+            if (resultado.cancelado) {
+                mostrarMensaje("Se canceló el guardado del PDF.");
+                return;
+            }
+
+            mostrarMensaje(
+                "PDF del historial de mermas guardado correctamente.",
+                "exito"
+            );
+
+        } catch (error) {
+            console.error(error);
+
+            mostrarMensaje(
+                error.message || "No se pudo exportar el PDF."
+            );
+
+        } finally {
+            boton.disabled = false;
+            boton.textContent = "Exportar PDF";
+        }
+    });
+
+        $("btnRegresar").addEventListener("click", () => {
+            window.location.href = "/?seccion=inventario";
+        });
+
+        cargarHistorial();
+    </script>
+
+    <!-- Modal flotante para confirmar cancelación de merma -->
+    <div id="modalConfirmarMerma" class="modal-confirmacion-merma" hidden>
+        
+        <div class="confirmacion-merma-contenido"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="tituloConfirmarMerma">
+
+            <div class="confirmacion-merma-icono">
+                 ⚠️
+            </div>
+
+            <h2 id="tituloConfirmarMerma">
+                ¿Cancelar registro de merma?
+            </h2>
+
+            <p class="confirmacion-merma-subtitulo">
+               Confirmación de acción
+            </p>
+
+            <p class="confirmacion-merma-texto">
+                ¿Estás seguro de que deseas cancelar esta merma?
+            </p>
+
+            <div class="confirmacion-merma-aviso">
+                <strong>Importante:</strong>
+                Se devolverán las unidades al inventario y se eliminará
+                el registro del historial y de las estadísticas.
+            </div>
+
+            <div class="confirmacion-merma-botones">
+                
+                <button type="button"
+                        id="btnCancelarMermaModal"
+                        class="btn-confirmacion-cancelar">
+                    No, regresar
+                </button>
+
+                <button type="button"
+                        id="btnConfirmarMermaModal"
+                        class="btn-confirmacion-eliminar">
+                    Sí, cancelar merma
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exportar reportes | Sistema de Ventas - Cancún</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul-oscuro: #164e70;
+            --azul: #075985;
+            --fondo: #a5bad2;
+            --beige: #e8d1bd;
+            --naranja: #ff974d;
+            --verde: #0ca64b;
+            --texto: #123f60;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .contenedor {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            margin-bottom: 22px;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+            color: var(--azul-oscuro);
+            font-size: 28px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        header p {
+            margin: 0;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .tarjeta {
+            margin-bottom: 22px;
+            padding: 24px;
+            background: var(--beige);
+            border: 2px solid var(--naranja);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px #123f6010;
+        }
+
+        h2 {
+            margin: 0 0 10px;
+            color: var(--azul-oscuro);
+            font-size: 20px;
+        }
+
+        .descripcion {
+            margin: 0 0 20px;
+            color: #52677a;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .reportes {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .reporte {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .reporte:has(input:checked) {
+            background: #dcecff;
+            border-color: var(--azul);
+        }
+
+        .reporte input {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: var(--azul);
+            flex-shrink: 0;
+        }
+
+        .reporte strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--azul-oscuro);
+            font-size: 14px;
+        }
+
+        .reporte small {
+            display: block;
+            color: #52677a;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .controles {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 9px;
+            color: var(--azul-oscuro);
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        select,
+        input[type="text"] {
+            width: 100%;
+            min-height: 44px;
+            padding: 11px 12px;
+            background: white;
+            color: #243247;
+            border: 1px solid #b9c7d7;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        select:focus,
+        input:focus {
+            outline: 2px solid #07598540;
+            border-color: var(--azul);
+        }
+
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        button {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .principal {
+            color: white;
+            background: var(--verde);
+        }
+
+        .principal:hover:not(:disabled) {
+            background: #07883e;
+        }
+
+        .secundario {
+            color: white;
+            background: var(--azul-oscuro);
+        }
+
+        .secundario:hover:not(:disabled) {
+            background: #103c56;
+        }
+
+        .seleccion {
+            margin-top: 14px;
+            color: var(--azul-oscuro);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        #mensaje {
+            margin: 16px 0 0;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        #mensaje:empty {
+            display: none;
+        }
+
+        .aviso {
+            padding: 14px;
+            background: #edf5ff;
+            border: 1px solid #c6ddf5;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 20px 14px;
+            }
+
+            .tarjeta {
+                padding: 17px;
+            }
+
+            .reportes,
+            .controles {
+                grid-template-columns: 1fr;
+            }
+
+            .acciones button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="contenedor">
+
+    <header>
+        <h1>Exportar reportes</h1>
+        <p>
+            Selecciona la información que necesitas y prepara
+            tus reportes del Sistema de Ventas - Cancún.
+        </p>
+    </header>
+
+    <section class="tarjeta">
+        <h2>1. Selecciona los reportes</h2>
+        <p class="descripcion">
+            Puedes seleccionar uno o varios reportes para exportarlos.
+        </p>
+
+        <div class="reportes">
+
+            <label class="reporte">
+                <input type="checkbox" name="reporte"
+                       value="inventario">
+                <span>
+                    <strong>Inventario general</strong>
+                    <small>Productos registrados, existencias y precios.</small>
+                </span>
+            </label>
+
+            <label class="reporte">
+                <input type="checkbox" name="reporte"
+                       value="faltantes">
+                <span>
+                    <strong>Productos faltantes</strong>
+                    <small>Productos con existencias bajas, según el sistema.</small>
+                </span>
+            </label>
+
+            <label class="reporte">
+                <input type="checkbox" name="reporte"
+                       value="merma">
+                <span>
+                    <strong>Merma para cambio</strong>
+                    <small>Registros disponibles de productos dañados o pendientes de cambio.</small>
+                </span>
+            </label>
+
+            <label class="reporte">
+                <input type="checkbox" name="reporte"
+                       value="precios_six">
+                <span>
+                    <strong>Lista de precios por six</strong>
+                    <small>Productos y precios por six.</small>
+                </span>
+            </label>
+
+            <label class="reporte">
+                <input type="checkbox" name="reporte"
+                       value="precios_descuentos">
+                <span>
+                    <strong>Precios y descuentos</strong>
+                    <small>Precios, ofertas y descuentos registrados.</small>
+                </span>
+            </label>
+
+            <label class="reporte">
+                <input type="checkbox" name="reporte"
+                       value="reglas_precios">
+                <span>
+                    <strong>Reglas de precios</strong>
+                    <small>Configuración de incrementos por horario y día.</small>
+                </span>
+            </label>
+
+        </div>
+
+        <div class="seleccion" id="contador">
+            0 reportes seleccionados
+        </div>
+
+        <div class="acciones">
+            <button type="button" class="secundario" id="seleccionar-todos">
+                Seleccionar todos
+            </button>
+
+            <button type="button" class="secundario" id="limpiar">
+                Limpiar selección
+            </button>
+        </div>
+    </section>
+
+    <section class="tarjeta">
+        <h2>2. Formato y destino</h2>
+        <p class="descripcion">
+            Elige el formato de salida y el nombre del archivo.
+            Al generar el reporte podrás escoger dónde guardarlo.
+        </p>
+
+        <div class="controles">
+            <div class="campo">
+                <label for="formato">Formato del reporte</label>
+                <select id="formato">
+                    <option value="pdf">PDF (.pdf)</option>
+                    <option value="excel">Excel (.xlsx)</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="nombre">Nombre del archivo</label>
+                <input
+                    id="nombre"
+                    type="text"
+                    value="Reporte_Sistema_Ventas"
+                    maxlength="100"
+                    required
+                >
+            </div>
+        </div>
+
+        <div class="acciones">
+            <button type="button" class="principal" id="generar">
+                Generar reporte
+            </button>
+
+            <button type="button" class="secundario" id="regresar">
+                Regresar al inventario
+            </button>
+        </div>
+
+        <p id="mensaje" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="tarjeta">
+        <h2>Información importante</h2>
+        <div class="aviso">
+            La pantalla permite elegir los reportes y su formato.
+            La generación de archivos requiere conectarse a las consultas
+            reales de la base de datos y al cuadro de guardado de Windows.
+            No se deben presentar datos de ejemplo como si fueran datos reales.
+        </div>
+    </section>
+
+</div>
+
+<script>
+    const casillas = [
+        ...document.querySelectorAll('input[name="reporte"]')
+    ];
+
+    const contador = document.getElementById("contador");
+    const mensaje = document.getElementById("mensaje");
+    const botonGenerar = document.getElementById("generar");
+
+    function actualizarContador() {
+        const cantidad = casillas.filter(casilla => casilla.checked).length;
+
+        contador.textContent =
+            cantidad + (cantidad === 1
+                ? " reporte seleccionado"
+                : " reportes seleccionados");
+
+        botonGenerar.disabled = cantidad === 0;
+    }
+
+    casillas.forEach(casilla => {
+        casilla.addEventListener("change", actualizarContador);
+    });
+
+    document.getElementById("seleccionar-todos").addEventListener("click", () => {
+        casillas.forEach(casilla => casilla.checked = true);
+        actualizarContador();
+    });
+
+    document.getElementById("limpiar").addEventListener("click", () => {
+        casillas.forEach(casilla => casilla.checked = false);
+        actualizarContador();
+        mensaje.textContent = "";
+    });
+
+    document.getElementById("regresar").addEventListener("click", () => {
+        window.location.href = "/?seccion=inventario";
+    });
+
+    botonGenerar.addEventListener("click", async () => {
+        const seleccionados = casillas
+            .filter(casilla => casilla.checked)
+            .map(casilla => casilla.value);
+        
+        const nombre = document.getElementById("nombre").value.trim();
+        const formato = document.getElementById("formato").value;
+
+        if (!seleccionados.length) {
+            mensaje.textContent = "Selecciona al menos un reporte.";
+            return;
+        }
+
+        if (!nombre) {
+            mensaje.textContent = "Escribe un nombre para el archivo.";
+            return;
+        }
+        
+        botonGenerar.disabled = true;
+        botonGenerar.textContent = "Generando reporte...";
+        mensaje.style.color = "#123f60";
+        mensaje.textContent = "Consultando la base de datos...";
+
+        try {
+            const respuesta = await fetch("/api/inventario/exportar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": formato === "pdf"
+                        ? "application/pdf"
+                        : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                },
+                body: JSON.stringify({
+                    reportes: seleccionados,
+                    formato: formato,
+                    nombre: nombre
+                })
+            });
+
+            if (!respuesta.ok) {
+                const error = await respuesta.json();
+                throw new Error(error.error || "No se pudo generar el archivo.");
+            }
+
+            const buffer = await respuesta.arrayBuffer();
+            const bytes = new Uint8Array(buffer);
+            let binario = "";
+            
+            for (let i = 0; i < bytes.length; i++) {
+                binario += String.fromCharCode(bytes[i]);
+            }
+
+            const contenido = btoa(binario);
+
+            const extension = formato === "pdf" ? ".pdf" : ".xlsx";
+            const resultado = await window.pywebview.api.guardar_archivo(
+                nombre + extension,
+                contenido
+            );
+
+            if (resultado.error) {
+                throw new Error(resultado.error);
+            }
+            
+            if (resultado.cancelado) {
+                mensaje.textContent = "Guardado cancelado.";
+            } else {
+                mensaje.textContent = resultado.mensaje;
+                mensaje.style.color = "#07883e";
+            }
+
+
+            mensaje.textContent = "¡Reporte generado correctamente! Revisa tus descargas.";
+            mensaje.style.color = "#07883e";
+
+        } catch (error) {
+            console.error("Error al exportar:", error);
+            mensaje.textContent = error.message;
+            mensaje.style.color = "#b42318";
+
+        } finally {
+            botonGenerar.disabled = false;
+            botonGenerar.textContent = "Generar reporte";
+            actualizarContador();
+        }
+    });
+
+    actualizarContador();
+</script>
+
+</body>
+</html>

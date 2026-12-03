@@ -1,0 +1,1243 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Venta del Día | Sistema de Ventas - Cancún</title>
+
+<style>
+
+:root {
+    /* Colores generales del sistema */
+    --azul: #a5bad2;
+    --azul-oscuro: #164e70;
+    --azul-hover: #0f405e;
+    --beige: #e8d1bd;
+    --beige-oscuro: #dfc1a7;
+    --naranja: #ff974d;
+    --texto: #123f60;
+    --verde: #0ca68a;
+    --verde-hover: #07866f;
+    --rojo: #c95d70;
+    --blanco: #ffffff;
+    --fondo: #a5bad2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: var(--fondo);
+    font-family: Arial, sans-serif;
+    color: var(--texto);
+}
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+}
+
+/* BOTÓN REGRESAR */
+.btn-regresar {
+    background: var(--azul-oscuro);
+    color: var(--blanco);
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    margin-bottom: 18px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background .2s, transform .2s;
+}
+
+.btn-regresar:hover {
+    background: var(--azul-hover);
+    transform: translateY(-1px);
+}
+
+/* ENCABEZADO */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: var(--azul);
+    border: 2px solid var(--naranja);
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.header-icon {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.header h1 {
+    margin: 0;
+    color: var(--azul-oscuro);
+}
+
+.header p {
+    margin: 7px 0 0;
+    color: var(--texto);
+}
+
+/* FECHA Y EMPLEADO */
+.fecha-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.fecha-control label {
+    color: var(--azul-oscuro);
+    font-weight: bold;
+}
+
+.fecha-control input {
+    padding: 11px;
+    border: 1px solid #b8c5d2;
+    border-radius: 7px;
+    background: var(--blanco);
+    color: var(--texto);
+}
+
+/* TARJETAS DE RESUMEN */
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.resumen-card {
+    background: var(--beige);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--naranja);
+    border-left: 5px solid var(--naranja);
+    box-shadow: 0 3px 10px #123f6012;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.resumen-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px #123f6020;
+}
+
+.resumen-card span {
+    display: block;
+    font-size: 13px;
+    color: #536b80;
+    margin-bottom: 10px;
+}
+
+.resumen-card strong {
+    font-size: 25px;
+    color: var(--azul-oscuro);
+}
+
+/* PANELES */
+.panel {
+    background: var(--beige);
+    border: 1px solid var(--naranja);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.panel h2 {
+    margin: 0 0 18px;
+    color: var(--azul-oscuro);
+}
+
+/* FILTROS */
+.filtros {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+input,
+select {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #b8c5d2;
+    border-radius: 7px;
+    font-size: 14px;
+    background: var(--blanco);
+    color: var(--texto);
+    outline: none;
+    transition: border .2s, box-shadow .2s;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--azul-oscuro);
+    box-shadow: 0 0 0 3px #164e7020;
+}
+
+input:disabled,
+select:disabled {
+    background: #e8edf2;
+    color: #718096;
+    cursor: not-allowed;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* BOTONES GENERALES */
+.btn {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background .2s, transform .2s, filter .2s;
+}
+
+.btn:hover {
+    filter: brightness(.94);
+    transform: translateY(-1px);
+}
+
+.btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* BOTONES POR FUNCIÓN */
+.btn-limpiar {
+    background: var(--azul-oscuro);
+    color: var(--blanco);
+}
+
+.btn-limpiar:hover {
+    background: var(--azul-hover);
+}
+
+.btn-cerrar {
+    background: var(--verde);
+    color: var(--blanco);
+}
+
+.btn-cerrar:hover {
+    background: var(--verde-hover);
+}
+
+.btn-historial {
+    background: var(--naranja);
+    color: var(--azul-oscuro);
+}
+
+.btn-historial:hover {
+    background: #ed853b;
+}
+
+/* TABLAS */
+.tabla-contenedor {
+    overflow-x: auto;
+    background: var(--beige);
+    border: 1px solid var(--naranja);
+    border-radius: 9px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+thead {
+    background: var(--azul-oscuro);
+    color: var(--blanco);
+}
+
+th,
+td {
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid #d4b69e;
+    font-size: 13px;
+}
+
+th {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+tbody tr {
+    background: var(--beige);
+    transition: background .2s;
+}
+
+tbody tr:hover {
+    background: #f0ddcb;
+}
+
+td.numero,
+th.numero {
+    text-align: right;
+}
+
+.total-fila {
+    background: var(--beige-oscuro);
+    font-weight: bold;
+    color: var(--azul-oscuro);
+}
+
+/* RESUMEN POR SECCIÓN */
+.seccion-resumen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.seccion-card {
+    background: var(--beige);
+    border: 1px solid var(--naranja);
+    border-left: 4px solid var(--naranja);
+    border-radius: 9px;
+    padding: 15px;
+}
+
+.seccion-card strong {
+    display: block;
+    margin-top: 8px;
+    color: var(--azul-oscuro);
+    font-size: 19px;
+}
+
+/* ACCIONES */
+.acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* ESTADOS */
+.estado {
+    display: inline-block;
+    font-weight: bold;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.estado-abierto {
+    color: #087a38;
+    background: #dcfce7;
+}
+
+.estado-cerrado {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+/* MENSAJES */
+.mensaje {
+    display: none;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.mensaje.visible {
+    display: block;
+}
+
+.mensaje.success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86d5a0;
+}
+
+.mensaje.error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #e9a0a0;
+}
+
+/* TABLAS VACÍAS */
+.vacio {
+    padding: 35px;
+    text-align: center;
+    color: #536b80;
+}
+
+/* HISTORIAL */
+.historial {
+    display: none;
+}
+
+.historial.visible {
+    display: block;
+}
+
+/* MODAL */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #102b45b8;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-overlay.visible {
+    display: flex;
+}
+
+.modal {
+    background: var(--beige);
+    padding: 28px;
+    border-radius: 13px;
+    width: 100%;
+    max-width: 440px;
+    border: 2px solid var(--naranja);
+    box-shadow: 0 10px 35px #00000035;
+}
+
+.modal h2 {
+    color: var(--azul-oscuro);
+    margin-top: 0;
+}
+
+.modal p {
+    color: var(--texto);
+}
+
+/* BOTONES DEL MODAL */
+.modal-acciones {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.btn-cancelar {
+    background: #647f98;
+    color: var(--blanco);
+}
+
+.btn-cancelar:hover {
+    background: #506b84;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    body {
+        padding: 18px;
+    }
+
+    .resumen {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filtros {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 12px;
+    }
+
+    .resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        padding: 16px;
+        flex-wrap: wrap;
+    }
+
+    .header-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .acciones {
+        flex-direction: column;
+    }
+
+    .acciones .btn {
+        width: 100%;
+    }
+
+    .modal-acciones {
+        flex-direction: column;
+    }
+
+    .modal-acciones .btn {
+        width: 100%;
+    }
+}
+
+
+/* ==========================================
+   AJUSTE DE COLORES - VENTA DEL DÍA
+========================================== */
+
+/* Tarjetas de resumen: blanco */
+.resumen-card {
+    background: #ffffff;
+    border: 1px solid var(--naranja);
+    border-left: 5px solid var(--naranja);
+}
+
+/* Encabezado: verde diferente al módulo Ventas */
+.header {
+    background: #168b68;
+    border: 2px solid #ff974d;
+}
+
+.header h1,
+.header p {
+    color: #ffffff;
+}
+
+/* Tabla: filas blancas */
+.tabla-contenedor {
+    background: #ffffff;
+}
+
+tbody tr {
+    background: #ffffff;
+}
+
+tbody tr:hover {
+    background: #f1f6f9;
+}
+
+/* Barra TOTAL VISIBLE: blanco grisáceo */
+.total-fila {
+    background: #e9edf1;
+    color: #164e70;
+    font-weight: bold;
+}
+
+/* Tarjetas de resumen por sección:
+   blanco azulado suave */
+.seccion-card {
+    background: #edf4f8;
+    border: 1px solid #c8d9e5;
+    border-left: 4px solid #ff974d;
+}
+
+.seccion-card strong {
+    color: #164e70;
+}
+
+</style>
+</head>
+
+<body data-es-admin="{{ 'true' if session.get('usuario') == 'admin' else 'false' }}">
+<div class="container">
+
+    <button class="btn-regresar" id="regresar-ventas">
+        ← Regresar a ventas
+    </button>
+
+    <header class="header">
+        <img
+            class="header-icon"
+            src="{{ url_for('static', filename='img/ventas4.png') }}"
+            alt="Ventas"
+        >
+
+        <div>
+            <h1>VENTA DEL DÍA</h1>
+            <p>Consulta los productos y las cantidades vendidas de tu negocio.</p>
+        </div>
+    </header>
+
+    <div class="fecha-control">
+        <div>
+            <strong>Fecha de consulta:</strong>
+            <input type="date" id="fecha-consulta">
+        </div>
+
+        <span id="estado-dia" class="estado estado-abierto">
+            Día abierto
+        </span>
+    </div>
+
+    <div id="mensaje" class="mensaje"></div>
+
+    <!-- RESUMEN -->
+    <section class="resumen">
+
+        <div class="resumen-card">
+            <span>Total vendido</span>
+            <strong id="total-vendido">$0.00</strong>
+        </div>
+
+        <div class="resumen-card">
+            <span>Unidades vendidas</span>
+            <strong id="productos-vendidos">0</strong>
+        </div>
+
+        <div class="resumen-card">
+            <span>Operaciones</span>
+            <strong id="operaciones">0</strong>
+        </div>
+
+        <div class="resumen-card">
+            <span>Productos diferentes</span>
+            <strong id="productos-diferentes">0</strong>
+        </div>
+
+    </section>
+
+    <!-- DETALLE -->
+    <section class="panel">
+
+        <h2>Detalle de productos vendidos</h2>
+
+        <div class="filtros">
+
+            <input
+                type="search"
+                id="buscar-producto"
+                placeholder="Buscar por código o nombre..."
+            >
+
+            <select id="filtro-seccion">
+                <option value="">Todas las secciones</option>
+            </select>
+
+            <select id="filtro-presentacion">
+                <option value="">Todas las presentaciones</option>
+                <option value="unidad">Unidad</option>
+                <option value="six">Six</option>
+            </select>
+
+            <button class="btn btn-limpiar" id="limpiar-filtros">
+                Limpiar filtros
+            </button>
+
+        </div>
+
+        <div class="tabla-contenedor">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Producto</th>
+                        <th>Sección</th>
+                        <th>Presentación</th>
+                        <th class="numero">Cantidad</th>
+                        <th class="numero">Unidades</th>
+                        <th class="numero">Total vendido</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabla-productos">
+                    <tr>
+                        <td colspan="7" class="vacio">
+                            Cargando ventas...
+                        </td>
+                    </tr>
+                </tbody>
+
+                <tfoot>
+                    <tr class="total-fila">
+                        <td colspan="6">TOTAL VISIBLE</td>
+                        <td class="numero" id="total-visible">$0.00</td>
+                    </tr>
+                </tfoot>
+            </table>
+
+        </div>
+
+        <h2 style="margin-top:25px;">Ventas por sección</h2>
+
+        <div class="seccion-resumen" id="resumen-secciones">
+            <div class="seccion-card">
+                Cargando...
+            </div>
+        </div>
+
+        <div class="acciones">
+            <button class="btn btn-historial" id="ver-historial">
+                Ver días cerrados
+            </button>
+
+            <button class="btn btn-cerrar" id="cerrar-dia">
+                Cerrar día
+            </button>
+
+            <button
+                class="btn btn-historial"
+                id="reabrir-dia"
+                style="display:none;"
+                type="button">
+                Reabrir día
+            </button>
+        </div>
+
+    </section>
+
+    <!-- HISTORIAL -->
+    <section class="panel historial" id="panel-historial">
+
+        <h2>Historial de días cerrados</h2>
+
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th class="numero">Total vendido</th>
+                        <th class="numero">Unidades</th>
+                        <th class="numero">Operaciones</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabla-historial">
+                    <tr>
+                        <td colspan="5" class="vacio">
+                            No hay cierres registrados.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</div>
+
+<!-- MODAL CERRAR DÍA -->
+<div class="modal-overlay" id="modal-cierre">
+    <div class="modal">
+
+        <h2>¿Cerrar el día?</h2>
+
+        <p>
+            Se guardará una copia histórica de las ventas de esta fecha.
+            Después no podrás modificar este resumen.
+        </p>
+
+        <p><strong>Total vendido:</strong>
+            <span id="modal-total">$0.00</span>
+        </p>
+
+        <p><strong>Unidades vendidas:</strong>
+            <span id="modal-unidades">0</span>
+        </p>
+
+        <div class="modal-acciones">
+            <button class="btn btn-cancelar" id="cancelar-cierre">
+                Cancelar
+            </button>
+
+            <button class="btn btn-cerrar" id="confirmar-cierre">
+                Confirmar cierre
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const $ = id => document.getElementById(id);
+
+    let productos = [];
+    let diaCerrado = false;
+
+    const formato = valor =>
+        Number(valor || 0).toLocaleString("es-MX", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    function mostrarMensaje(texto, tipo = "success") {
+        $("mensaje").textContent = texto;
+        $("mensaje").className = "mensaje visible " + tipo;
+    }
+
+    function fechaHoy() {
+        const ahora = new Date();
+        const local = new Date(
+            ahora.getTime() - ahora.getTimezoneOffset() * 60000
+        );
+        return local.toISOString().slice(0, 10);
+    }
+
+    $("fecha-consulta").value = fechaHoy();
+
+    // =====================================
+    // CONSULTAR VENTAS DEL DÍA
+    // =====================================
+
+    async function cargarVentas() {
+
+        const fecha = $("fecha-consulta").value;
+
+        if (!fecha) return;
+
+        try {
+
+            const respuesta = await fetch(
+                `/api/ventas/dia?fecha=${encodeURIComponent(fecha)}`
+            );
+
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(datos.error || "No se pudieron consultar las ventas.");
+            }
+
+            productos = datos.productos || [];
+            diaCerrado = Boolean(datos.cerrado);
+
+            $("total-vendido").textContent =
+                "$" + formato(datos.total);
+
+            $("productos-vendidos").textContent =
+                Number(datos.productos_vendidos || 0).toLocaleString("es-MX");
+
+            $("operaciones").textContent =
+                Number(datos.operaciones || 0).toLocaleString("es-MX");
+
+            $("productos-diferentes").textContent =
+                productos.length.toLocaleString("es-MX");
+
+            $("estado-dia").textContent =
+                diaCerrado ? "Día cerrado" : "Día abierto";
+
+            $("estado-dia").className = diaCerrado
+                ? "estado estado-cerrado"
+                : "estado estado-abierto";
+
+            const esHoy = fecha === fechaHoy();
+            
+            const esAdmin = document.body.dataset.esAdmin === "true";
+
+            $("cerrar-dia").style.display =
+                (!diaCerrado && esHoy && esAdmin) ? "inline-block" : "none";
+
+            $("reabrir-dia").style.display =
+                (diaCerrado && esHoy && esAdmin) ? "inline-block" : "none";
+
+            $("cerrar-dia").disabled = diaCerrado;
+
+            llenarFiltroSecciones();
+            mostrarProductos();
+            mostrarResumenSecciones();
+
+        } catch (error) {
+
+            console.error(error);
+            mostrarMensaje(error.message, "error");
+        }
+    }
+
+    // =====================================
+    // FILTRO DE SECCIONES
+    // =====================================
+
+    function llenarFiltroSecciones() {
+
+        const filtro = $("filtro-seccion");
+        const seleccionado = filtro.value;
+
+        const secciones = [
+            ...new Set(productos.map(p => p.seccion || "Sin sección"))
+        ].sort();
+
+        filtro.innerHTML =
+            '<option value="">Todas las secciones</option>';
+
+        secciones.forEach(seccion => {
+
+            const opcion = document.createElement("option");
+            opcion.value = seccion;
+            opcion.textContent = seccion;
+
+            filtro.appendChild(opcion);
+        });
+
+        filtro.value = seleccionado;
+    }
+
+    // =====================================
+    // MOSTRAR PRODUCTOS
+    // =====================================
+
+    function mostrarProductos() {
+
+        const busqueda = $("buscar-producto").value
+            .trim().toLowerCase();
+
+        const seccion = $("filtro-seccion").value;
+        const presentacion = $("filtro-presentacion").value;
+
+        const filtrados = productos.filter(p => {
+
+            const coincideTexto =
+                String(p.nombre || "").toLowerCase().includes(busqueda) ||
+                String(p.codigo || "").toLowerCase().includes(busqueda);
+
+            const coincideSeccion =
+                !seccion || p.seccion === seccion;
+
+            const coincidePresentacion =
+                !presentacion || p.presentacion === presentacion;
+
+            return coincideTexto &&
+                coincideSeccion &&
+                coincidePresentacion;
+        });
+
+        const cuerpo = $("tabla-productos");
+
+        if (!filtrados.length) {
+
+            cuerpo.innerHTML = `
+                <tr>
+                    <td colspan="7" class="vacio">
+                        No se encontraron productos vendidos.
+                    </td>
+                </tr>
+            `;
+
+            $("total-visible").textContent = "$0.00";
+            return;
+        }
+
+        let totalVisible = 0;
+
+        cuerpo.innerHTML = filtrados.map(p => {
+
+            const total = Number(p.total_vendido || 0);
+            totalVisible += total;
+
+            return `
+                <tr>
+                    <td>${escapar(p.codigo || "—")}</td>
+                    <td>${escapar(p.nombre)}</td>
+                    <td>${escapar(p.seccion || "Sin sección")}</td>
+                    <td>${p.presentacion === "six" ? "Six" : "Unidad"}</td>
+                    <td class="numero">${Number(p.cantidad || 0)}</td>
+                    <td class="numero">${Number(p.unidades || 0)}</td>
+                    <td class="numero">$${formato(total)}</td>
+                </tr>
+            `;
+        }).join("");
+
+        $("total-visible").textContent = "$" + formato(totalVisible);
+    }
+
+    // =====================================
+    // RESUMEN POR SECCIÓN
+    // =====================================
+
+    function mostrarResumenSecciones() {
+
+        const resumen = {};
+
+        productos.forEach(p => {
+
+            const nombre = p.seccion || "Sin sección";
+
+            resumen[nombre] =
+                (resumen[nombre] || 0) +
+                Number(p.total_vendido || 0);
+        });
+
+        const contenedor = $("resumen-secciones");
+
+        const secciones = Object.entries(resumen);
+
+        if (!secciones.length) {
+            contenedor.innerHTML =
+                '<div class="seccion-card">Sin ventas registradas.</div>';
+            return;
+        }
+
+        contenedor.innerHTML = secciones.map(([nombre, total]) => `
+            <div class="seccion-card">
+                ${escapar(nombre)}
+                <strong>$${formato(total)}</strong>
+            </div>
+        `).join("");
+    }
+
+    // Evitar insertar contenido de productos como HTML ejecutable.
+    function escapar(valor) {
+        return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[caracter]);
+    }
+
+    // =====================================
+    // FILTROS
+    // =====================================
+
+    $("buscar-producto").addEventListener("input", mostrarProductos);
+    $("filtro-seccion").addEventListener("change", mostrarProductos);
+    $("filtro-presentacion").addEventListener("change", mostrarProductos);
+
+    $("limpiar-filtros").addEventListener("click", () => {
+        $("buscar-producto").value = "";
+        $("filtro-seccion").value = "";
+        $("filtro-presentacion").value = "";
+        mostrarProductos();
+    });
+
+    $("fecha-consulta").addEventListener("change", cargarVentas);
+
+    // =====================================
+    // HISTORIAL DE DÍAS CERRADOS
+    // =====================================
+
+    async function cargarHistorial() {
+
+        try {
+
+            const respuesta = await fetch("/api/ventas/dias-cerrados");
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(datos.error || "No se pudo consultar el historial.");
+            }
+
+            const cuerpo = $("tabla-historial");
+            const dias = datos.dias || [];
+
+            if (!dias.length) {
+                cuerpo.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="vacio">
+                            Todavía no hay días cerrados.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            cuerpo.innerHTML = dias.map(dia => `
+                <tr>
+                    <td>${escapar(dia.fecha)}</td>
+                    <td class="numero">$${formato(dia.total_vendido)}</td>
+                    <td class="numero">${Number(dia.productos_vendidos)}</td>
+                    <td class="numero">${Number(dia.operaciones)}</td>
+                    <td>
+                        <button
+                            class="btn btn-limpiar"
+                            data-fecha-historial="${escapar(dia.fecha)}"
+                        >
+                            Consultar
+                        </button>
+                    </td>
+                </tr>
+            `).join("");
+
+        } catch (error) {
+            mostrarMensaje(error.message, "error");
+        }
+    }
+
+    $("ver-historial").addEventListener("click", async () => {
+
+        $("panel-historial").classList.toggle("visible");
+
+        if ($("panel-historial").classList.contains("visible")) {
+            await cargarHistorial();
+        }
+    });
+
+    $("tabla-historial").addEventListener("click", event => {
+
+        const boton = event.target.closest("[data-fecha-historial]");
+
+        if (!boton) return;
+
+        $("fecha-consulta").value = boton.dataset.fechaHistorial;
+
+        cargarVentas();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+
+    // =====================================
+    // CERRAR EL DÍA
+    // =====================================
+
+    $("cerrar-dia").addEventListener("click", () => {
+
+        if (diaCerrado) return;
+
+        $("modal-total").textContent =
+            $("total-vendido").textContent;
+
+        $("modal-unidades").textContent =
+            $("productos-vendidos").textContent;
+
+        $("modal-cierre").classList.add("visible");
+    });
+
+    $("cancelar-cierre").addEventListener("click", () => {
+        $("modal-cierre").classList.remove("visible");
+    });
+
+    $("modal-cierre").addEventListener("click", event => {
+
+        if (event.target === $("modal-cierre")) {
+            $("modal-cierre").classList.remove("visible");
+        }
+    });
+
+    $("confirmar-cierre").addEventListener("click", async () => {
+
+        const boton = $("confirmar-cierre");
+
+        if (boton.disabled) return;
+
+        boton.disabled = true;
+        boton.textContent = "Guardando...";
+
+        try {
+
+            const respuesta = await fetch("/api/ventas/dia/cerrar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({})
+            });
+
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    resultado.error || "No se pudo cerrar el día."
+                );
+            }
+
+            $("modal-cierre").classList.remove("visible");
+
+            mostrarMensaje(
+                resultado.mensaje,
+                "success"
+            );
+
+            await cargarVentas();
+            await cargarHistorial();
+
+        } catch (error) {
+
+            mostrarMensaje(error.message, "error");
+
+        } finally {
+
+            boton.disabled = false;
+            boton.textContent = "Confirmar cierre";
+        }
+    });
+
+    $("reabrir-dia").addEventListener("click", async () => {
+        
+        if (!confirm("¿Deseas reabrir el día?")) return;
+
+        const motivo = prompt(
+            "Escribe el motivo de la reapertura:"
+        );
+
+        if (!motivo || motivo.trim().length < 5) {
+            mostrarMensaje(
+                "Debes escribir un motivo de al menos 5 caracteres.",
+                "error"
+            );
+            return;
+        }
+
+        const boton = $("reabrir-dia");
+        boton.disabled = true;
+        boton.textContent = "Reabriendo...";
+
+        try {
+            const respuesta = await fetch("/api/ventas/dia/reabrir", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ motivo: motivo.trim() })
+            });
+
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(resultado.error || "No se pudo reabrir el día.");
+            }
+
+            mostrarMensaje(resultado.mensaje, "success");
+
+            await cargarVentas();
+            await cargarHistorial();
+
+        } catch (error) {
+            mostrarMensaje(error.message, "error");
+        } finally {
+            boton.disabled = false;
+            boton.textContent = "Reabrir día";
+        }
+    });
+
+    // =====================================
+    // REGRESAR A VENTAS
+    // =====================================
+
+    $("regresar-ventas").addEventListener("click", () => {
+        window.location.href = "/?seccion=ventas";
+    });
+
+    // =====================================
+    // INICIAR
+    // =====================================
+
+    cargarVentas();
+
+});
+</script>
+
+</body>
+</html>

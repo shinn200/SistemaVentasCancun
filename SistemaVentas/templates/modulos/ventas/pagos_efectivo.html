@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pago en efectivo | Sistema de Ventas - Cancún</title>
+
+<style>
+:root {
+    --azul: #a5bad2;
+    --azul-oscuro: #164e70;
+    --beige: #e8d1bd;
+    --naranja: #ff974d;
+    --texto: #123f60;
+    --verde: #0ca64b;
+    --rojo: #dc2626;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px 25px;
+    min-height: 100vh;
+    background: var(--azul);
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto);
+}
+
+.payment-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.payment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.payment-panel {
+    background: var(--beige);
+    border: 1px solid var(--naranja);
+    border-radius: 9px;
+    padding: 18px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 7px rgba(22,78,112,.07);
+}
+
+#btn-regresar-ventas {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--azul-oscuro);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.header-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--azul-oscuro);
+}
+
+.header-field input {
+    width: 180px;
+    height: 35px;
+    padding: 5px 9px;
+    border: 1px solid #aab3bd;
+    border-radius: 5px;
+    background: white;
+    color: var(--texto);
+    font-size: 14px;
+}
+
+.fields-grid {
+    display: grid;
+    grid-template-columns: 150px minmax(100px,1fr) 150px minmax(100px,1fr);
+    gap: 10px;
+}
+
+.field-label {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 7px 9px;
+    border: 1px solid #d2ae8e;
+    border-radius: 4px;
+    background: #dfc2a8;
+    color: var(--azul-oscuro);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.field-input {
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 6px 9px;
+    border: 1px solid #aab3bd;
+    border-radius: 5px;
+    background: white;
+    color: var(--texto);
+    font-size: 14px;
+    outline: none;
+}
+
+.field-input:focus {
+    border-color: var(--azul-oscuro);
+    box-shadow: 0 0 0 2px rgba(22,78,112,.12);
+}
+
+.field-input[readonly] {
+    background: #edf1f5;
+    color: #52677c;
+}
+
+.presentation-options {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.presentation-button {
+    min-height: 36px;
+    padding: 7px 14px;
+    border: 1px solid #9aafc5;
+    border-radius: 5px;
+    background: white;
+    color: var(--azul-oscuro);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.presentation-button.active {
+    background: var(--azul-oscuro);
+    border-color: var(--azul-oscuro);
+    color: white;
+}
+
+.presentation-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    background: #e3e7eb;
+}
+
+.presentation-help {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #52677c;
+    font-size: 12px;
+}
+
+.cart-container {
+    width: 100%;
+    min-height: 230px;
+    overflow: auto;
+    background: var(--beige);
+    border: 1px solid var(--naranja);
+    border-radius: 9px;
+    box-shadow: 0 2px 7px rgba(22,78,112,.07);
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--texto);
+    font-size: 13px;
+}
+
+.cart-table thead {
+    background: var(--azul-oscuro);
+    color: white;
+}
+
+.cart-table th {
+    height: 42px;
+    padding: 9px;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.2);
+    white-space: nowrap;
+}
+
+.cart-table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #c9b29e;
+    background: #f4e7dc;
+}
+
+.cart-table tbody tr {
+    cursor: pointer;
+}
+
+.cart-table tbody tr:hover td {
+    background: #e9d3c0;
+}
+
+.cart-table tbody tr.selected td {
+    background: #c9d9e9;
+}
+
+.empty-cart {
+    padding: 55px 10px !important;
+    color: #52677c;
+    text-align: center;
+    cursor: default;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 15px;
+}
+
+.action-button {
+    min-width: 110px;
+    min-height: 38px;
+    padding: 8px 17px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--azul-oscuro);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.action-button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
+
+.action-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-pay { background: var(--verde); }
+.btn-cancel { background: #647c98; }
+.btn-add { background: #0798bd; }
+.btn-delete { background: var(--rojo); }
+
+.feedback {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 6px;
+    background: white;
+    border: 1px solid #ccd8e6;
+    font-size: 13px;
+}
+
+.feedback.visible {
+    display: block;
+}
+
+.feedback.error {
+    color: #b42318;
+    border-color: #e4aaaa;
+}
+
+.feedback.success {
+    color: #07883e;
+    border-color: #9bd5b0;
+}
+
+
+
+/* Selector de productos */
+.modal-productos {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, .68);
+    padding: 18px;
+    align-items: center;
+    justify-content: center;
+}
+.modal-productos.visible { display: flex; }
+.modal-productos-contenido {
+    width: min(100%, 950px);
+    max-height: 92vh;
+    overflow: auto;
+    background: #151c28;
+    color: #f1f5f9;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+.modal-productos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.modal-productos-header h2 { margin: 0; font-size: 23px; }
+#btn-cerrar-selector {
+    border: 0; border-radius: 8px; padding: 10px 17px;
+    background: #dc2626; color: white; font-weight: bold; cursor: pointer;
+}
+#buscar-producto-modal {
+    width: 100%; padding: 13px 15px; margin-bottom: 18px;
+    border: 1px solid #3b82f6; border-radius: 9px;
+    background: #1e293b; color: white; outline: none; font-size: 14px;
+}
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 16px;
+}
+.producto-card {
+    background: #1b2635; border: 1px solid #334155;
+    border-radius: 12px; padding: 14px; cursor: pointer;
+    transition: transform .15s, border-color .15s;
+}
+.producto-card:hover { transform: translateY(-3px); border-color: #60a5fa; }
+.producto-imagen {
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    background: #111827; border: 1px solid #334155; border-radius: 10px;
+    margin-bottom: 12px; overflow: hidden;
+}
+.producto-imagen img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.producto-card h3 { margin: 0 0 6px; font-size: 15px; color: #f8fafc; }
+.producto-card p { margin: 4px 0; font-size: 12px; color: #aab8ca; }
+.producto-card .producto-codigo { color: #60a5fa; font-weight: bold; }
+.selector-vacio { color: #cbd5e1; padding: 25px; text-align: center; grid-column: 1/-1; }
+
+@media(max-width:760px) {
+    body {
+        padding: 12px;
+    }
+
+    .fields-grid {
+        grid-template-columns: 120px minmax(100px,1fr);
+    }
+
+    .payment-header {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .presentation-help {
+        grid-column: 1;
+    }
+}
+
+@media(max-width:430px) {
+    .fields-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        justify-content: stretch;
+    }
+
+    .action-button {
+        flex: 1 1 45%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="payment-container">
+
+<header class="payment-header">
+
+    <div>
+        <button type="button" id="btn-regresar-ventas">
+            ← Regresar a ventas
+        </button>
+    </div>
+
+    <div class="header-field">
+        <label for="fecha-venta">Fecha de hoy:</label>
+        <input id="fecha-venta" readonly>
+    </div>
+
+    <div class="header-field">
+        <label for="empleado-venta">Empleado:</label>
+        <input
+            id="empleado-venta"
+            value="{{ session.get('nombre', session.get('usuario', '')) }}"
+            readonly
+        >
+    </div>
+
+</header>
+
+<section class="payment-panel">
+
+<div class="fields-grid">
+
+    <label class="field-label" for="codigo">Código:</label>
+    <input
+        class="field-input"
+        id="codigo"
+        type="text"
+        placeholder="Escribe el código del producto"
+        autocomplete="off"
+    >
+
+    <label class="field-label">Producto:</label>
+    <button type="button" class="action-button btn-add" id="btn-seleccionar-producto"
+        style="width:100%; min-height:36px; margin:0;">
+        Seleccionar producto
+    </button>
+
+    <label class="field-label" for="precio">Precio:</label>
+    <input class="field-input" id="precio" readonly>
+
+    <label class="field-label" for="total-pagar">
+        Total a pagar:
+    </label>
+    <input class="field-input" id="total-pagar" readonly>
+
+    <label class="field-label" for="nombre">Nombre:</label>
+    <input class="field-input" id="nombre" readonly>
+
+    <label class="field-label" for="monto-recibido">
+        Monto recibido:
+    </label>
+    <input
+        class="field-input"
+        id="monto-recibido"
+        type="number"
+        min="0"
+        step="0.01"
+        placeholder="0.00"
+    >
+
+    <label class="field-label" for="cantidad">Cantidad:</label>
+    <input
+        class="field-input"
+        id="cantidad"
+        type="number"
+        min="1"
+        step="1"
+        value="1"
+    >
+
+    <label class="field-label" for="subtotal">Subtotal:</label>
+    <input class="field-input" id="subtotal" readonly>
+
+    <label class="field-label" for="oferta">Oferta:</label>
+    <input class="field-input" id="oferta" readonly>
+
+    <label class="field-label" for="cambio">Cambio:</label>
+    <input class="field-input" id="cambio" readonly>
+
+    <label class="field-label">Presentación:</label>
+
+    <div class="presentation-options">
+        <button
+            type="button"
+            class="presentation-button active"
+            id="btn-unidad"
+        >
+            Por unidad
+        </button>
+
+        <button
+            type="button"
+            class="presentation-button"
+            id="btn-six"
+            disabled
+        >
+            Por six
+        </button>
+    </div>
+
+    <p class="presentation-help" id="ayuda-six">
+        Busca un producto para comprobar si tiene precio por six.
+    </p>
+
+</div>
+</section>
+
+<section class="cart-container">
+
+<table class="cart-table">
+
+<thead>
+<tr>
+    <th>Código</th>
+    <th>Nombre</th>
+    <th>Presentación</th>
+    <th>Cantidad</th>
+    <th>Precio</th>
+    <th>Total</th>
+</tr>
+</thead>
+
+<tbody id="carrito-body">
+<tr>
+    <td colspan="6" class="empty-cart">
+        No hay productos agregados.
+    </td>
+</tr>
+</tbody>
+
+</table>
+</section>
+
+<div class="actions">
+
+    <button
+        type="button"
+        class="action-button btn-pay"
+        id="btn-cobrar"
+        disabled
+    >
+        Cobrar
+    </button>
+
+    <button
+        type="button"
+        class="action-button btn-cancel"
+        id="btn-cancelar"
+    >
+        Cancelar
+    </button>
+
+    <button
+        type="button"
+        class="action-button btn-add"
+        id="btn-agregar"
+    >
+        Agregar
+    </button>
+
+    <button
+        type="button"
+        class="action-button btn-delete"
+        id="btn-eliminar"
+        disabled
+    >
+        Eliminar producto
+    </button>
+
+</div>
+
+<div class="feedback" id="mensaje" role="status" aria-live="polite"></div>
+
+</div>
+
+
+
+<!-- Modal para seleccionar productos -->
+<div class="modal-productos" id="modal-selector-productos">
+    <div class="modal-productos-contenido">
+        <div class="modal-productos-header">
+            <h2>Seleccionar producto</h2>
+            <button type="button" id="btn-cerrar-selector">Cerrar ✕</button>
+        </div>
+        <input type="text" id="buscar-producto-modal"
+            placeholder="Buscar por código, nombre o marca..." autocomplete="off">
+        <div class="productos-grid" id="productos-grid-modal"></div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const $ = id => document.getElementById(id);
+
+    const el = {
+        codigo: $("codigo"),
+        precio: $("precio"),
+        nombre: $("nombre"),
+        cantidad: $("cantidad"),
+        oferta: $("oferta"),
+        total: $("total-pagar"),
+        recibido: $("monto-recibido"),
+        subtotal: $("subtotal"),
+        cambio: $("cambio"),
+        cuerpo: $("carrito-body"),
+        mensaje: $("mensaje"),
+        agregar: $("btn-agregar"),
+        eliminar: $("btn-eliminar"),
+        cancelar: $("btn-cancelar"),
+        cobrar: $("btn-cobrar"),
+        unidad: $("btn-unidad"),
+        six: $("btn-six"),
+        ayuda: $("ayuda-six")
+    };
+
+    let productos = [];
+    let productoActual = null;
+    let presentacion = "unidad";
+    let carrito = [];
+    let indiceSeleccionado = -1;
+    let procesando = false;
+
+    $("fecha-venta").value = new Date().toLocaleDateString("es-MX");
+
+    function dinero(valor) {
+        return Number(valor || 0).toLocaleString("es-MX", {
+            style: "currency",
+            currency: "MXN"
+        });
+    }
+
+    function mensaje(texto, tipo = "") {
+        el.mensaje.textContent = texto;
+        el.mensaje.className = "feedback visible " + tipo;
+    }
+
+    function limpiarMensaje() {
+        el.mensaje.textContent = "";
+        el.mensaje.className = "feedback";
+    }
+
+    function precioUnidad(p) {
+        const final = Number(p?.precio_final);
+
+        return Number.isFinite(final) && final > 0
+            ? final
+            : Number(p?.precio || 0);
+    }
+
+    function tieneSix(p) {
+        return Number(p?.precio_six) > 0;
+    }
+
+    function precioActual() {
+        if (!productoActual) return 0;
+
+        return presentacion === "six"
+            ? Number(productoActual.precio_six)
+            : precioUnidad(productoActual);
+    }
+
+    function unidadesCarrito(item) {
+        return item.presentacion === "six"
+            ? item.cantidad * 6
+            : item.cantidad;
+    }
+
+    function totalVenta() {
+        return carrito.reduce(
+            (suma, item) => suma + item.precio * item.cantidad,
+            0
+        );
+    }
+
+    function actualizarPresentacion() {
+
+        const habilitado = tieneSix(productoActual);
+
+        el.six.disabled = !productoActual || !habilitado;
+
+        el.unidad.classList.toggle(
+            "active",
+            presentacion === "unidad"
+        );
+
+        el.six.classList.toggle(
+            "active",
+            presentacion === "six"
+        );
+
+        if (!productoActual) {
+            el.ayuda.textContent =
+                "Busca un producto para comprobar si tiene precio por six.";
+        } else if (habilitado) {
+            el.ayuda.textContent =
+                `Precio por six disponible: ${dinero(productoActual.precio_six)} por 6 unidades.`;
+        } else {
+            el.ayuda.textContent =
+                "Este producto no tiene precio por six. Solo puedes venderlo por unidad.";
+        }
+    }
+
+    function actualizarPrecio() {
+
+        if (!productoActual) {
+            el.precio.value = "";
+            el.subtotal.value = "";
+            return;
+        }
+
+        const cantidad = Math.max(
+            1,
+            parseInt(el.cantidad.value, 10) || 1
+        );
+
+        el.precio.value = dinero(precioActual());
+
+        el.subtotal.value = dinero(
+            precioActual() * cantidad
+        );
+    }
+
+    function actualizarTotales() {
+
+        const total = totalVenta();
+
+        el.total.value = dinero(total);
+
+        const recibido = Number(el.recibido.value || 0);
+
+        el.cambio.value =
+            carrito.length && recibido >= total
+                ? dinero(recibido - total)
+                : dinero(0);
+
+        el.cobrar.disabled =
+            procesando ||
+            carrito.length === 0 ||
+            !Number.isFinite(recibido) ||
+            recibido < total;
+    }
+
+    async function cargarProductos() {
+
+        const respuesta = await fetch("/api/inventario/productos");
+        const datos = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(
+                datos.error || "No se pudieron cargar los productos."
+            );
+        }
+
+        if (!Array.isArray(datos.productos)) {
+            throw new Error(
+                "La respuesta del inventario no tiene el formato esperado."
+            );
+        }
+
+        productos = datos.productos;
+    }
+
+    const modalSelector = $("modal-selector-productos");
+    const inputBuscarModal = $("buscar-producto-modal");
+    const gridModal = $("productos-grid-modal");
+
+    function rutaFotoProducto(foto) {
+        if (!foto) return "";
+        const ruta = String(foto).trim();
+        if (/^(https?:|data:)/i.test(ruta)) return ruta;
+        if (ruta.startsWith("/")) return ruta;
+        if (ruta.startsWith("static/")) return "/" + ruta;
+        return "/static/" + ruta.replace(/^\\\\+/, "");
+    }
+
+    function renderizarSelectorProductos() {
+        const filtro = inputBuscarModal.value.trim().toLowerCase();
+        const filtrados = productos.filter(p =>
+            String(p.codigo || "").toLowerCase().includes(filtro) ||
+            String(p.nombre || "").toLowerCase().includes(filtro) ||
+            String(p.marca || "").toLowerCase().includes(filtro)
+        );
+
+        gridModal.innerHTML = "";
+
+        if (!filtrados.length) {
+            gridModal.innerHTML = '<div class="selector-vacio">No se encontraron productos.</div>';
+            return;
+        }
+
+        filtrados.forEach(p => {
+            const tarjeta = document.createElement("div");
+            tarjeta.className = "producto-card";
+
+            const contenedorImagen = document.createElement("div");
+            contenedorImagen.className = "producto-imagen";
+            const foto = rutaFotoProducto(p.foto);
+
+            if (foto) {
+                const img = document.createElement("img");
+                img.src = foto;
+                img.alt = p.nombre || "Producto";
+                img.onerror = () => {
+                    contenedorImagen.innerHTML = '<span style="color:#94a3b8">Sin imagen</span>';
+                };
+                contenedorImagen.appendChild(img);
+            } else {
+                contenedorImagen.innerHTML = '<span style="color:#94a3b8">Sin imagen</span>';
+            }
+
+            const nombre = document.createElement("h3");
+            nombre.textContent = p.nombre || "Producto sin nombre";
+
+            const codigo = document.createElement("p");
+            codigo.className = "producto-codigo";
+            codigo.textContent = "Código: " + (p.codigo || "—");
+
+            const marca = document.createElement("p");
+            marca.textContent = "Marca: " + (p.marca || "—");
+
+            const existencias = document.createElement("p");
+            existencias.textContent = "Existencias: " + (p.cantidad ?? 0);
+
+            tarjeta.append(contenedorImagen, nombre, codigo, marca, existencias);
+            tarjeta.addEventListener("click", () => {
+                seleccionarProducto(p);
+                cerrarSelectorProductos();
+            });
+            gridModal.appendChild(tarjeta);
+        });
+    }
+
+    async function abrirSelectorProductos() {
+        try {
+            await cargarProductos();
+            inputBuscarModal.value = "";
+            renderizarSelectorProductos();
+            modalSelector.classList.add("visible");
+            inputBuscarModal.focus();
+        } catch (error) {
+            mensaje(error.message || "No se pudieron cargar los productos.", "error");
+        }
+    }
+
+    function cerrarSelectorProductos() {
+        modalSelector.classList.remove("visible");
+    }
+
+    $("btn-seleccionar-producto").addEventListener("click", abrirSelectorProductos);
+    $("btn-cerrar-selector").addEventListener("click", cerrarSelectorProductos);
+    inputBuscarModal.addEventListener("input", renderizarSelectorProductos);
+
+    modalSelector.addEventListener("click", event => {
+        if (event.target === modalSelector) cerrarSelectorProductos();
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") cerrarSelectorProductos();
+    });
+
+    function buscarProducto(valor) {
+
+        const busqueda = String(valor || "").trim().toLowerCase();
+
+        if (!busqueda) return null;
+
+        return productos.find(p =>
+            String(p.codigo || "").trim().toLowerCase() === busqueda
+        ) || null;
+    }
+
+    function seleccionarProducto(p) {
+
+        productoActual = p;
+        presentacion = "unidad";
+
+        el.codigo.value = p.codigo || "";
+        el.nombre.value = p.nombre || "";
+
+        el.oferta.value = p.oferta || (
+            Number(p.descuento || 0) > 0
+                ? `${p.descuento}% de descuento`
+                : "Sin oferta"
+        );
+
+        el.cantidad.value = 1;
+
+        actualizarPresentacion();
+        actualizarPrecio();
+        limpiarMensaje();
+
+        el.cantidad.focus();
+        el.cantidad.select();
+    }
+
+    function limpiarProducto() {
+
+        productoActual = null;
+        presentacion = "unidad";
+
+        el.codigo.value = "";
+        el.nombre.value = "";
+        el.precio.value = "";
+        el.subtotal.value = "";
+        el.oferta.value = "";
+        el.cantidad.value = 1;
+
+        actualizarPresentacion();
+    }
+
+    async function consultarProducto() {
+
+        const valor = el.codigo.value.trim();
+
+        if (!valor) return;
+
+        try {
+
+            await cargarProductos();
+
+            const p = buscarProducto(valor);
+
+            if (!p) {
+
+                limpiarProducto();
+                el.codigo.value = valor;
+
+                mensaje("No se encontró el producto.", "error");
+
+                el.codigo.focus();
+                return;
+            }
+
+            seleccionarProducto(p);
+
+        } catch(error) {
+
+            mensaje(
+                error.message || "No se pudo consultar el inventario.",
+                "error"
+            );
+        }
+    }
+
+    function seleccionarTipo(tipo) {
+
+        if (!productoActual) {
+            mensaje("Primero busca un producto.", "error");
+            el.codigo.focus();
+            return;
+        }
+
+        if (tipo === "six" && !tieneSix(productoActual)) {
+            mensaje(
+                "Este producto no tiene precio por six registrado.",
+                "error"
+            );
+            return;
+        }
+
+        presentacion = tipo;
+
+        actualizarPresentacion();
+        actualizarPrecio();
+        limpiarMensaje();
+
+        el.cantidad.focus();
+        el.cantidad.select();
+    }
+
+    function renderizarCarrito() {
+
+        el.cuerpo.innerHTML = "";
+
+        indiceSeleccionado = -1;
+        el.eliminar.disabled = true;
+
+        if (!carrito.length) {
+
+            el.cuerpo.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty-cart">
+                        No hay productos agregados.
+                    </td>
+                </tr>
+            `;
+
+            actualizarTotales();
+            return;
+        }
+
+        carrito.forEach((item, index) => {
+
+            const fila = document.createElement("tr");
+
+            const valores = [
+                item.codigo,
+                item.nombre,
+
+                item.presentacion === "six"
+                    ? "Six"
+                    : "Unidad",
+
+                item.presentacion === "six"
+                    ? `${item.cantidad} six (${item.cantidad * 6} uds.)`
+                    : `${item.cantidad} unidad(es)`,
+
+                dinero(item.precio),
+                dinero(item.precio * item.cantidad)
+            ];
+
+            valores.forEach(valor => {
+
+                const td = document.createElement("td");
+                td.textContent = valor;
+                fila.appendChild(td);
+
+            });
+
+            fila.addEventListener("click", () => {
+
+                el.cuerpo.querySelectorAll("tr")
+                    .forEach(tr => tr.classList.remove("selected"));
+
+                fila.classList.add("selected");
+
+                indiceSeleccionado = index;
+                el.eliminar.disabled = false;
+
+            });
+
+            el.cuerpo.appendChild(fila);
+
+        });
+
+        actualizarTotales();
+    }
+
+    // ==========================================
+    // AGREGAR PRODUCTO
+    // ==========================================
+
+    el.agregar.addEventListener("click", () => {
+
+        if (!productoActual) {
+            mensaje(
+                "Primero busca un producto por su código.",
+                "error"
+            );
+            el.codigo.focus();
+            return;
+        }
+
+        const cantidadSolicitada = Number(el.cantidad.value);
+
+        if (
+            !Number.isInteger(cantidadSolicitada) ||
+            cantidadSolicitada <= 0
+        ) {
+            mensaje("Introduce una cantidad válida.", "error");
+            el.cantidad.focus();
+            return;
+        }
+
+        if (presentacion === "six" && !tieneSix(productoActual)) {
+            mensaje("Este producto no tiene precio por six.", "error");
+            return;
+        }
+
+        const precio = precioActual();
+
+        if (!Number.isFinite(precio) || precio <= 0) {
+            mensaje("El precio del producto no es válido.", "error");
+            return;
+        }
+
+        // Se identifica el producto por ID y presentación.
+        // Unidad y six tienen filas independientes.
+
+        const existente = carrito.find(item =>
+            String(item.id) === String(productoActual.id) &&
+            item.presentacion === presentacion
+        );
+
+        const cantidadNueva =
+            (existente?.cantidad || 0) + cantidadSolicitada;
+
+        const unidadesSolicitadas =
+            presentacion === "six"
+                ? cantidadNueva * 6
+                : cantidadNueva;
+
+        const otrasUnidades = carrito
+            .filter(item =>
+                String(item.id) === String(productoActual.id) &&
+                item !== existente
+            )
+            .reduce(
+                (suma, item) => suma + unidadesCarrito(item),
+                0
+            );
+
+        const disponibles = Number(productoActual.cantidad || 0);
+
+        if (unidadesSolicitadas + otrasUnidades > disponibles) {
+
+            mensaje(
+                `Existencias insuficientes. Disponibles: ${disponibles} unidades; estás solicitando ${unidadesSolicitadas + otrasUnidades}.`,
+                "error"
+            );
+
+            return;
+        }
+
+        if (existente) {
+
+            existente.cantidad = cantidadNueva;
+
+        } else {
+
+            carrito.push({
+                id: productoActual.id,
+                codigo: productoActual.codigo,
+                nombre: productoActual.nombre,
+                presentacion: presentacion,
+                precio: precio,
+                cantidad: cantidadSolicitada,
+                existencias: disponibles
+            });
+
+        }
+
+        renderizarCarrito();
+
+        // Conservar el producto para poder agregar otra presentación.
+        el.cantidad.value = 1;
+
+        actualizarPresentacion();
+        actualizarPrecio();
+
+        limpiarMensaje();
+
+        el.cantidad.focus();
+        el.cantidad.select();
+
+        mensaje(
+            "Producto agregado al carrito.",
+            "success"
+        );
+
+    });
+
+    // ==========================================
+    // BOTONES DE PRESENTACIÓN
+    // ==========================================
+
+    el.unidad.addEventListener("click", () => {
+        seleccionarTipo("unidad");
+    });
+
+    el.six.addEventListener("click", () => {
+        seleccionarTipo("six");
+    });
+
+    // ==========================================
+    // EVENTOS DE CAMPOS
+    // ==========================================
+
+    el.codigo.addEventListener("keydown", event => {
+
+        if (event.key === "Enter") {
+            event.preventDefault();
+            consultarProducto();
+        }
+
+    });
+
+    el.codigo.addEventListener("change", consultarProducto);
+
+    el.cantidad.addEventListener("input", actualizarPrecio);
+
+    el.cantidad.addEventListener("keydown", event => {
+
+        if (event.key === "Enter") {
+            event.preventDefault();
+            el.agregar.click();
+        }
+
+    });
+
+    el.recibido.addEventListener("input", actualizarTotales);
+
+    // ==========================================
+    // ELIMINAR PRODUCTO
+    // ==========================================
+
+    el.eliminar.addEventListener("click", () => {
+
+        if (indiceSeleccionado < 0) {
+            mensaje(
+                "Selecciona un producto de la tabla.",
+                "error"
+            );
+            return;
+        }
+
+        carrito.splice(indiceSeleccionado, 1);
+
+        renderizarCarrito();
+
+        mensaje(
+            "Producto eliminado del carrito.",
+            "success"
+        );
+
+    });
+
+    // ==========================================
+    // CANCELAR VENTA
+    // ==========================================
+
+    el.cancelar.addEventListener("click", () => {
+
+        if (
+            carrito.length &&
+            !confirm("¿Deseas cancelar la venta actual?")
+        ) {
+            return;
+        }
+
+        carrito = [];
+
+        limpiarProducto();
+
+        el.recibido.value = "";
+        el.total.value = "";
+        el.cambio.value = "";
+
+        renderizarCarrito();
+        limpiarMensaje();
+
+        el.codigo.focus();
+
+    });
+
+    // ==========================================
+    // COBRAR VENTA
+    // ==========================================
+
+    el.cobrar.addEventListener("click", async () => {
+
+        if (procesando || !carrito.length) return;
+
+        const recibido = Number(el.recibido.value || 0);
+        const total = totalVenta();
+
+        if (!Number.isFinite(recibido) || recibido < total) {
+            mensaje(
+                "El monto recibido es insuficiente o no es válido.",
+                "error"
+            );
+            return;
+        }
+
+        procesando = true;
+        actualizarTotales();
+
+        try {
+
+            const respuesta = await fetch("/api/ventas/efectivo", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    monto_recibido: recibido,
+
+                    productos: carrito.map(item => ({
+                        id: item.id,
+                        presentacion: item.presentacion,
+                        cantidad: item.cantidad
+                    }))
+
+                })
+
+            });
+
+            const textoRespuesta = await respuesta.text();
+            console.log("Respuesta de Flask:", textoRespuesta);
+            
+            let resultado;
+            
+            try {
+                resultado = JSON.parse(textoRespuesta);
+            } catch (error) {
+                throw new Error("El servidor devolvió HTML. Revisa la terminal de Flask.");
+            }
+
+            if (!respuesta.ok || !resultado.venta_id) {
+                throw new Error(
+                    resultado.error || "No se pudo registrar la venta."
+                );
+            }
+
+            carrito = [];
+
+            limpiarProducto();
+
+            el.recibido.value = "";
+            el.total.value = "";
+            el.subtotal.value = "";
+            el.cambio.value = "";
+
+            renderizarCarrito();
+
+            mensaje(
+                `¡Venta registrada correctamente! Folio: ${resultado.venta_id}. Total: ${dinero(resultado.total)}. Cambio: ${dinero(resultado.cambio)}.`,
+                "success"
+            );
+
+            await cargarProductos();
+
+            el.codigo.focus();
+
+        } catch(error) {
+
+            mensaje(
+                error.message || "Ocurrió un error al registrar la venta.",
+                "error"
+            );
+
+        } finally {
+
+            procesando = false;
+            actualizarTotales();
+
+        }
+
+    });
+
+    // ==========================================
+    // REGRESAR A VENTAS
+    // ==========================================
+
+    $("btn-regresar-ventas").addEventListener("click", () => {
+        window.location.href = "/?seccion=ventas";
+    });
+
+    // ==========================================
+    // INICIAR MÓDULO
+    // ==========================================
+
+    async function iniciar() {
+
+        try {
+
+            await cargarProductos();
+
+            actualizarPresentacion();
+            renderizarCarrito();
+
+            el.codigo.focus();
+
+        } catch(error) {
+
+            mensaje(
+                error.message || "No se pudo conectar con el inventario.",
+                "error"
+            );
+
+        }
+
+    }
+
+    iniciar();
+
+});
+</script>
+
+</body>
+</html>

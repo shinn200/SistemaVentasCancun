@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "@pixiv/three-vrm": "^3.5.5",
+    "@pixiv/three-vrm-animation": "^3.5.5",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  },
+  "scripts": {
+    "build:avatar": "esbuild static/js/canci-avatar.js --bundle --format=esm --outfile=static/js/canci-avatar.bundle.js"
+  }
+}

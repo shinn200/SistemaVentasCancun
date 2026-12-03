@@ -1,0 +1,363 @@
+
+/* ========================================
+   ASISTENTE VIRTUAL CANCI
+======================================== */
+
+.assistant-button {
+    position: fixed;
+    z-index: 1000;
+    right: 25px;
+    bottom: 22px;
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #247fff, #6449df);
+    box-shadow: 0 6px 20px rgba(36, 82, 180, .28);
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+.assistant-button:hover {
+    transform: scale(1.07);
+}
+
+.assistant-face {
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+}
+
+.assistant-status {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: #27c779;
+}
+
+/* ========================================
+   VENTANA DEL CHAT
+======================================== */
+
+.assistant-panel {
+    position: fixed;
+    z-index: 999;
+    right: 25px;
+    bottom: 96px;
+    width: 360px;
+    max-width: calc(100vw - 30px);
+    height: 470px;
+    max-height: calc(100dvh - 125px);
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e0e7f0;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 12px 40px rgba(20, 40, 80, .22);
+    font-family: inherit;
+    color: #243047;
+}
+
+.assistant-panel[hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   ENCABEZADO
+======================================== */
+
+.assistant-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    color: white;
+    background: linear-gradient(135deg, #247fff, #6449df);
+}
+
+.assistant-avatar {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .2);
+    font-size: 25px;
+}
+
+.assistant-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.assistant-info h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.assistant-info p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    opacity: .9;
+}
+
+.assistant-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: rgba(255, 255, 255, .16);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* ========================================
+   CONVERSACIÓN
+======================================== */
+
+.assistant-messages {
+    flex: 1;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    padding: 14px;
+    background: #f6f8fc;
+}
+
+.assistant-message {
+    max-width: 88%;
+    padding: 11px 13px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.assistant-message-bot {
+    align-self: flex-start;
+    border: 1px solid #e4eaf4;
+    border-bottom-left-radius: 4px;
+    background: white;
+}
+
+.assistant-message-user {
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    color: white;
+    background: #3478f6;
+}
+
+/* ========================================
+   CONTROLES DE VOZ
+======================================== */
+
+.assistant-voice-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    border-top: 1px solid #e5eaf2;
+    background: #ffffff;
+}
+
+.assistant-voice-controls button {
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 36px;
+    padding: 8px 12px !important;
+    border: none;
+    border-radius: 9px;
+    background: #3478f6;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.assistant-voice-controls button:hover {
+    background: #245fd0;
+}
+
+.assistant-voice-controls button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.assistant-voice-controls span {
+    flex-basis: 100%;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* ========================================
+   FORMULARIO DE ESCRITURA
+======================================== */
+
+.assistant-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    flex-shrink: 0;
+    border-top: 1px solid #e5eaf2;
+    background: white;
+}
+
+.assistant-form input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    height: 42px;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #d8e0ed;
+    border-radius: 10px;
+    outline: none;
+    font: inherit;
+    font-size: 13px;
+}
+
+.assistant-form input:focus {
+    border-color: #3478f6;
+    box-shadow: 0 0 0 3px rgba(52, 120, 246, .12);
+}
+
+.assistant-form button {
+    padding: 0 14px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    background: #3478f6;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.assistant-form #assistant-send {
+    width: auto;
+    min-width: 65px;
+    height: 42px;
+    padding: 0 16px;
+    flex-shrink: 0;
+}
+
+.assistant-form button:hover {
+    background: #245fd0;
+}
+
+.assistant-form button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* ========================================
+   AVATAR 3D DE CANCI
+======================================== */
+
+.assistant-avatar-stage {
+    position: relative;
+    width: 100%;
+    height: 135px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #eef3ff, #ffffff);
+}
+
+#canci-avatar-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+}
+
+.assistant-avatar-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #64748b;
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.assistant-avatar-loading[hidden] {
+    display: none;
+}
+
+/* ========================================
+   CANCI: AVATAR PERMANENTE EN LA SIDEBAR
+======================================== */
+
+.sidebar {
+    position: relative;
+}
+
+/* Escenario del avatar */
+
+.sidebar #canci-avatar.canci-floating-stage {
+    position: absolute;
+    left: 50%;
+    right: auto;
+    bottom: 78px;
+    transform: translateX(-50%);
+
+    width: 190px;
+    height: 245px;
+    min-height: 0;
+
+    display: block;
+    overflow: visible;
+    z-index: 2;
+
+    background: transparent;
+    pointer-events: none;
+}
+
+/* Canvas 3D */
+
+.sidebar #canci-avatar.canci-floating-stage #canci-avatar-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+/* Perfil y navegación por encima del avatar */
+
+.sidebar .navigation,
+.sidebar .user-profile {
+    position: relative;
+    z-index: 3;
+}
+
+/* ========================================
+   RESPONSIVE: CHAT Y BOTÓN
+======================================== */
+
+@media (max-width: 480px) {
+
+    .assistant-button {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .assistant-panel {
+        right: 15px;
+        bottom: 88px;
+        width: auto;
+        height: min(520px, calc(100dvh - 110px));
+    }
+}

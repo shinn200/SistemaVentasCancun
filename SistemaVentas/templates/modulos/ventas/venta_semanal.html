@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventas Semanales - Sistema de Ventas Cancún</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --fondo: #a5bad1;
+            --panel: #ead2bd;
+            --panel-claro: #f4e7dc;
+            --azul: #174f70;
+            --azul-hover: #123e5b;
+            --texto: #174f70;
+            --borde: #ff9857;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+        }
+
+        .weekly-container {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        /* BOTONES */
+
+        .btn {
+            border: none;
+            border-radius: 6px;
+            padding: 12px 20px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            filter: brightness(.93);
+            transform: translateY(-1px);
+        }
+
+        .btn-volver {
+            background: var(--azul);
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .btn-reporte {
+            background: var(--azul);
+            color: white;
+        }
+
+        /* BANNER PRINCIPAL */
+
+        .weekly-banner {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            padding: 25px;
+            background: var(--azul);
+            color: white;
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .weekly-banner-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: #d9f3e8;
+            border-radius: 12px;
+            font-size: 35px;
+        }
+
+        .weekly-banner-text h1 {
+            margin: 0;
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .weekly-banner-text p {
+            margin: 8px 0 0;
+            color: white;
+            font-size: 15px;
+        }
+
+        /* ENCABEZADO DE REPORTE */
+
+        .header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        /* RESUMEN */
+
+        .resumen {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px 25px;
+            border: 1px solid var(--borde);
+            border-left: 5px solid var(--borde);
+            border-radius: 11px;
+        }
+
+        .card.efectivo {
+            border-left-color: #54ad8c;
+        }
+
+        .card.tarjeta {
+            border-left-color: #5686c5;
+        }
+
+        .card h3 {
+            margin: 0 0 12px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--texto);
+        }
+
+        .card strong {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--azul);
+        }
+
+        /* PANEL HISTORIAL */
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--borde);
+            border-radius: 11px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 22px;
+            border-bottom: 1px solid rgba(23, 79, 112, .15);
+            background: var(--panel);
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            color: var(--azul);
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .panel-header p {
+            margin: 8px 0 0;
+            color: var(--texto);
+            font-size: 14px;
+        }
+
+        /* TABLA */
+
+        .table-container {
+            overflow-x: auto;
+            padding: 0 22px 22px;
+            background: var(--panel);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+            background: var(--panel-claro);
+            border: 1px solid var(--borde);
+            border-radius: 9px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: var(--azul);
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            font-size: 14px;
+            color: var(--azul);
+            border-bottom: 1px solid #dfb99a;
+        }
+
+        tbody tr {
+            background: var(--panel-claro);
+            transition: background .2s;
+        }
+
+        tbody tr:hover {
+            background: #e8d4c2;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .semana {
+            font-weight: 700;
+            color: var(--azul);
+        }
+
+        .btn-detalle {
+            background: var(--azul);
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-detalle:hover {
+            background: var(--azul-hover);
+        }
+
+        /* MENSAJES */
+
+        .mensaje-vacio {
+            text-align: center;
+            padding: 35px;
+            color: var(--texto);
+        }
+
+        .nota {
+            padding: 15px 22px;
+            font-size: 12px;
+            color: var(--texto);
+            background: var(--panel);
+            border-top: 1px solid rgba(23, 79, 112, .15);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            body {
+                padding: 15px;
+            }
+
+            .resumen {
+                grid-template-columns: 1fr;
+            }
+
+            .weekly-banner-text h1 {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .weekly-banner {
+                padding: 18px;
+                gap: 12px;
+            }
+
+            .weekly-banner-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 27px;
+            }
+
+            .weekly-banner-text h1 {
+                font-size: 22px;
+            }
+
+            .weekly-banner-text p {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="weekly-container">
+
+    <!-- BOTÓN REGRESAR -->
+    <button class="btn btn-volver"
+            onclick="window.location.href='/?seccion=ventas'">
+        ← Regresar a ventas
+    </button>
+
+    <!-- BANNER -->
+    <header class="weekly-banner">
+        <div class="weekly-banner-icon">
+            <span>📊</span>
+        </div>
+
+        <div class="weekly-banner-text">
+            <h1>VENTA SEMANAL</h1>
+            <p>
+                Consulta los productos y las cantidades vendidas durante la semana.
+            </p>
+        </div>
+    </header>
+
+    <!-- BOTÓN REPORTE -->
+    <header class="header">
+        <button class="btn btn-reporte" id="btn-generar-reporte">
+            📄 Generar Reporte
+        </button>
+    </header>
+
+    <!-- RESUMEN -->
+    <section class="resumen">
+
+        <article class="card">
+            <h3>Total de ventas</h3>
+            <strong id="total-semanal">$0.00</strong>
+        </article>
+
+        <article class="card efectivo">
+            <h3>Ventas en efectivo</h3>
+            <strong id="total-efectivo">$0.00</strong>
+        </article>
+
+        <article class="card tarjeta">
+            <h3>Ventas con tarjeta</h3>
+            <strong id="total-tarjeta">$0.00</strong>
+        </article>
+
+    </section>
+
+    <!-- HISTORIAL -->
+    <section class="panel">
+
+        <div class="panel-header">
+            <h2>Historial de ventas</h2>
+            <p>
+                Reporte organizado en periodos consecutivos de siete días.
+            </p>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Semana</th>
+                        <th>Periodo</th>
+                        <th>Efectivo</th>
+                        <th>Tarjeta</th>
+                        <th>Total</th>
+                        <th>Productos vendidos</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabla-ventas-semanales">
+                    <tr>
+                        <td colspan="7" class="mensaje-vacio">
+                            Cargando ventas semanales...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="nota">
+            Este reporte es únicamente informativo y no modifica la caja ni el inventario.
+        </div>
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

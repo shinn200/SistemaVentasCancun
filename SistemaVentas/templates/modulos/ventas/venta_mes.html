@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venta por mes</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #a6bbd1;
+            color: #194f6d;
+            padding: 25px;
+        }
+
+        .contenedor-reporte {
+            width: 100%;
+            margin: auto;
+        }
+
+        /* REGRESAR */
+        .btn-regresar {
+            background: #194f6d;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 14px 22px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .btn-regresar:hover {
+            background: #123c54;
+        }
+
+        /* ENCABEZADO */
+        .encabezado-reporte {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            background: #194f6d;
+            color: white;
+            border: 1px solid #ff985c;
+            border-radius: 15px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .icono-reporte {
+            width: 65px;
+            height: 65px;
+            min-width: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #d8f3e9;
+            border-radius: 13px;
+            font-size: 35px;
+        }
+
+        .texto-encabezado h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .texto-encabezado p {
+            color: white;
+            font-size: 15px;
+        }
+
+        /* BOTÓN PDF */
+        .acciones-reporte {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        #btn-generar-reporte-mensual {
+            background: #194f6d;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 13px 20px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #btn-generar-reporte-mensual:hover {
+            background: #123c54;
+        }
+
+        /* TARJETAS */
+        .resumen-ventas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .tarjeta-resumen {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #ff985c;
+            border-left: 5px solid #ff985c;
+        }
+
+        .tarjeta-resumen:nth-child(2) {
+            border-left-color: #51b58c;
+        }
+
+        .tarjeta-resumen:nth-child(3) {
+            border-left-color: #588bd1;
+        }
+
+        .tarjeta-resumen h3 {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: #174e6c;
+        }
+
+        .tarjeta-resumen p {
+            font-size: 30px;
+            font-weight: 700;
+            color: #194f6d;
+        }
+
+        /* HISTORIAL */
+        .tabla-reporte {
+            background: #ead2bd;
+            border: 1px solid #ff985c;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .titulo-tabla {
+            padding: 25px;
+            border-bottom: 1px solid #dfbfa4;
+        }
+
+        .titulo-tabla h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+            color: #194f6d;
+        }
+
+        .titulo-tabla p {
+            font-size: 14px;
+            color: #174e6c;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+            padding: 0 22px 22px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #f3e5d9;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: #194f6d;
+            color: white;
+        }
+
+        th {
+            padding: 17px 15px;
+            text-align: left;
+            font-size: 14px;
+            color: white;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 15px;
+            border-bottom: 1px solid #e1c4aa;
+            color: #174e6c;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #f8ede4;
+        }
+
+        .btn-detalle-mensual {
+            background: #194f6d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 14px;
+            cursor: pointer;
+        }
+
+        .btn-detalle-mensual:hover {
+            background: #123c54;
+        }
+
+        /* MODAL */
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(15, 35, 50, 0.6);
+            z-index: 9999;
+        }
+
+        .modal-contenido {
+            background: #ead2bd;
+            width: 90%;
+            max-width: 850px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 12px;
+            border: 1px solid #ff985c;
+            padding: 25px;
+        }
+
+        .modal-encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-encabezado h2 {
+            color: #194f6d;
+        }
+
+        #cerrar-detalle-mensual {
+            background: #194f6d;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        /* PIE */
+        .pie-reporte {
+            padding: 18px 22px;
+            border-top: 1px solid #dfbfa4;
+            font-size: 12px;
+            color: #174e6c;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .resumen-ventas {
+                grid-template-columns: 1fr;
+            }
+
+            .encabezado-reporte {
+                padding: 20px;
+            }
+
+            .texto-encabezado h1 {
+                font-size: 25px;
+            }
+
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor-reporte">
+
+        <!-- REGRESAR -->
+        <button id="btn-regresar-ventas" class="btn-regresar">
+            ← Regresar a ventas
+        </button>
+
+        <!-- ENCABEZADO -->
+        <header class="encabezado-reporte">
+
+            <div class="icono-reporte">
+                📊
+            </div>
+
+            <div class="texto-encabezado">
+                <h1>VENTA MENSUAL</h1>
+                <p>Consulta los productos y las cantidades vendidas durante el mes.</p>
+            </div>
+
+        </header>
+
+        <!-- GENERAR PDF -->
+        <div class="acciones-reporte">
+            <button id="btn-generar-reporte-mensual">
+                📄 Generar Reporte
+            </button>
+        </div>
+
+        <!-- RESUMEN -->
+        <section class="resumen-ventas">
+
+            <div class="tarjeta-resumen">
+                <h3>Total de ventas</h3>
+                <p id="resumen-total-mensual">$0.00</p>
+            </div>
+
+            <div class="tarjeta-resumen">
+                <h3>Ventas en efectivo</h3>
+                <p id="resumen-efectivo-mensual">$0.00</p>
+            </div>
+
+            <div class="tarjeta-resumen">
+                <h3>Ventas con tarjeta</h3>
+                <p id="resumen-tarjeta-mensual">$0.00</p>
+            </div>
+
+        </section>
+
+        <!-- HISTORIAL -->
+        <section class="tabla-reporte">
+
+            <div class="titulo-tabla">
+                <h2>Historial de ventas</h2>
+                <p>Reporte organizado por meses consecutivos.</p>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mes</th>
+                            <th>Periodo</th>
+                            <th>Efectivo</th>
+                            <th>Tarjeta</th>
+                            <th>Total</th>
+                            <th>Productos vendidos</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabla-ventas-mensuales">
+                        <tr>
+                            <td colspan="7">Cargando ventas mensuales...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pie-reporte">
+                Este reporte es únicamente informativo y no modifica la caja ni el inventario.
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- MODAL DE DETALLE -->
+    <div id="modal-detalle-mensual" class="modal" style="display: none;">
+
+        <div class="modal-contenido">
+
+            <div class="modal-encabezado">
+                <h2 id="detalle-titulo-mensual">Detalle del mes</h2>
+
+                <button id="cerrar-detalle-mensual" type="button">
+                    ✕
+                </button>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Total vendido</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="detalle-productos-mensual"></tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

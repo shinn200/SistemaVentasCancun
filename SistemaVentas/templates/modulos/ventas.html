@@ -1,0 +1,159 @@
+
+<section class="module-view sales-view" id="ventas-view">
+
+    <!-- BANNER PRINCIPAL -->
+    <header class="sales-banner">
+        <div class="sales-banner-icon">
+            <img
+                src="{{ url_for('static', filename='img/ventas.png') }}"
+                alt="Icono de ventas"
+            >
+        </div>
+
+        <div class="sales-banner-text">
+            <h1>Ventas</h1>
+            <p>Administra y consulta los movimientos de tu negocio</p>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <section class="dashboard">
+
+        <div class="sales-section-heading">
+            <div>
+                <h2 id="section-title">Resumen de ventas</h2>
+                <p id="section-description">
+                    Selecciona una opción para consultar la información.
+                </p>
+            </div>
+        </div>
+
+        <!-- TARJETAS DE VENTAS -->
+        <div class="cards-grid">
+
+            <button
+                class="report-card"
+                type="button"
+                data-view="Venta semanal"
+            >
+                <div class="card-image">
+                    <img
+                        src="{{ url_for('static', filename='img/ventas1.png') }}"
+                        alt="Venta semanal"
+                    >
+                </div>
+                <div class="card-copy">
+                    <h3>Venta semanal</h3>
+                    <p>Consulta las ventas realizadas durante la semana.</p>
+                </div>
+                <span class="card-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button
+                class="report-card"
+                type="button"
+                data-view="Venta por mes"
+            >
+                <div class="card-image">
+                    <img
+                        src="{{ url_for('static', filename='img/ventas2.png') }}"
+                        alt="Venta por mes"
+                    >
+                </div>
+                <div class="card-copy">
+                    <h3>Venta por mes</h3>
+                    <p>Revisa el comportamiento mensual de las ventas.</p>
+                </div>
+                <span class="card-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button
+                class="report-card"
+                type="button"
+                data-view="Pagos con tarjeta"
+            >
+                <div class="card-image">
+                    <img
+                        src="{{ url_for('static', filename='img/ventas3.png') }}"
+                        alt="Pagos con tarjeta"
+                    >
+                </div>
+                <div class="card-copy">
+                    <h3>Pagos con tarjeta</h3>
+                    <p>Consulta las ventas pagadas con tarjeta.</p>
+                </div>
+                <span class="card-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button
+                class="report-card"
+                type="button"
+                data-view="Venta del día"
+            >
+                <div class="card-image">
+                    <img
+                        src="{{ url_for('static', filename='img/ventas4.png') }}"
+                        alt="Venta del día"
+                    >
+                </div>
+                <div class="card-copy">
+                    <h3>Venta del día</h3>
+                    <p>Consulta el total de ventas del día actual.</p>
+                </div>
+                <span class="card-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button
+                class="report-card"
+                type="button"
+                data-view="Corte de caja"
+            >
+                <div class="card-image">
+                    <img
+                        src="{{ url_for('static', filename='img/ventas5.png') }}"
+                        alt="Corte de caja"
+                    >
+                </div>
+                <div class="card-copy">
+                    <h3>Corte de caja</h3>
+                    <p>Revisa los movimientos y el cierre de caja.</p>
+                </div>
+                <span class="card-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button
+                class="report-card"
+                type="button"
+                data-view="Pagos en efectivo"
+            >
+                <div class="card-image">
+                    <img
+                        src="{{ url_for('static', filename='img/ventas6.png') }}"
+                        alt="Pagos en efectivo"
+                    >
+                </div>
+                <div class="card-copy">
+                    <h3>Pagos en efectivo</h3>
+                    <p>Consulta las operaciones pagadas en efectivo.</p>
+                </div>
+                <span class="card-arrow" aria-hidden="true">›</span>
+            </button>
+
+        </div>
+
+        <!-- ÁREA PARA MOSTRAR EL CONTENIDO DE CADA OPCIÓN -->
+        <section class="workspace" id="workspace">
+            <div class="workspace-content">
+                <div class="workspace-icon" aria-hidden="true">📊</div>
+
+                <h3>Panel de ventas</h3>
+
+                <p>
+                    Selecciona alguna de las opciones anteriores
+                    para comenzar.
+                </p>
+            </div>
+        </section>
+
+    </section>
+</section>

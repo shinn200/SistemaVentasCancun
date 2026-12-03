@@ -1,0 +1,1926 @@
+
+/* ==========================================
+   ESTADISTICAS — CERVEZACONTROL
+   Diseño compacto, financiero y adaptable
+   ========================================== */
+
+#estadisticas-view {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    color: #102c50;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+#estadisticas-view *,
+#estadisticas-view *::before,
+#estadisticas-view *::after {
+    box-sizing: border-box;
+}
+
+#estadisticas-view img {
+    display: block;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+#estadisticas-view [hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   BANNER VERDE
+   ========================================== */
+
+#estadisticas-view .statistics-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    min-height: 88px;
+    margin: 0 0 14px;
+    padding: 12px 24px;
+    border-radius: 14px;
+    color: #ffffff;
+    background: linear-gradient(110deg, #08a95f, #0aaf6c);
+}
+
+#estadisticas-view .statistics-banner-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+#estadisticas-view .statistics-banner-icon {
+    flex-shrink: 0;
+    font-size: 42px;
+    line-height: 1;
+}
+
+#estadisticas-view .statistics-banner h2 {
+    margin: 0 0 3px;
+    color: #ffffff;
+    font-size: clamp(22px, 2.2vw, 32px);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+#estadisticas-view .statistics-banner p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+}
+
+#estadisticas-view .statistics-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+#estadisticas-view .statistics-date label {
+    font-size: 12px;
+}
+
+#estadisticas-view .statistics-date select,
+#estadisticas-view #top-products-limit {
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #dce6f2;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #16365d;
+    font: inherit;
+    font-size: 12px;
+}
+
+/* ==========================================
+   INDICADORES PRINCIPALES
+   ========================================== */
+
+#estadisticas-view .statistics-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+#estadisticas-view .statistics-kpi {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 94px;
+    padding: 12px;
+    border: 1px solid #e5edf6;
+    border-radius: 13px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(31, 65, 103, 0.035);
+}
+
+#estadisticas-view .kpi-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+#estadisticas-view .kpi-icon img {
+    width: 100%;
+    height: 100%;
+    padding: 3px;
+}
+
+#estadisticas-view .kpi-purple {
+    background: #f0e7ff;
+}
+
+#estadisticas-view .kpi-blue {
+    background: #e1f0ff;
+}
+
+#estadisticas-view .kpi-green {
+    background: #dcf8ec;
+}
+
+#estadisticas-view .kpi-orange {
+    background: #fff0d7;
+}
+
+#estadisticas-view .kpi-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+#estadisticas-view .kpi-content > span {
+    color: #355170;
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+#estadisticas-view .kpi-content > strong {
+    color: #102c50;
+    font-size: clamp(15px, 1.35vw, 22px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+#estadisticas-view .kpi-content > small {
+    color: #8294ac;
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+/* ==========================================
+   PANELES FINANCIEROS
+   ========================================== */
+
+#estadisticas-view .statistics-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+#estadisticas-view .statistics-panel {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #e5edf6;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(31, 65, 103, 0.035);
+}
+
+#estadisticas-view .statistics-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    margin-bottom: 14px;
+}
+
+#estadisticas-view .panel-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #e8f5ff;
+}
+
+#estadisticas-view .panel-icon img {
+    width: 100%;
+    height: 100%;
+    padding: 3px;
+}
+
+#estadisticas-view .statistics-panel-heading > div {
+    min-width: 0;
+}
+
+#estadisticas-view .statistics-panel-heading h3 {
+    margin: 0 0 3px;
+    color: #102c50;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+#estadisticas-view .statistics-panel-heading p {
+    margin: 0;
+    color: #7186a3;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* ==========================================
+   RECUPERACION DE INVERSION
+   ========================================== */
+
+#estadisticas-view .investment-content {
+    display: grid;
+    grid-template-columns: minmax(90px, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+#estadisticas-view .investment-chart {
+    --investment-angle: 0deg;
+
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 160px;
+    aspect-ratio: 1;
+    margin: auto;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #0bb77b 0deg var(--investment-angle),
+        #e5edf6 var(--investment-angle) 360deg
+    );
+
+    transition: background 0.5s ease;
+}
+
+#estadisticas-view .investment-chart::before {
+    position: absolute;
+    inset: 12%;
+    border-radius: 50%;
+    background: #ffffff;
+    content: "";
+}
+
+#estadisticas-view .investment-chart-center {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+}
+
+#estadisticas-view .investment-chart-center strong {
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+#estadisticas-view .investment-chart-center span {
+    color: #7186a3;
+    font-size: 11px;
+}
+
+#estadisticas-view .investment-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+#estadisticas-view .investment-details > span {
+    color: #7186a3;
+    font-size: 11px;
+}
+
+#estadisticas-view .investment-details > strong {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+#estadisticas-view .investment-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 5px;
+}
+
+#estadisticas-view .legend-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 8px;
+    border-radius: 9px;
+    font-size: 10px;
+}
+
+#estadisticas-view .legend-item strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#estadisticas-view .legend-recovered {
+    color: #00895b;
+    background: #e5f9ef;
+}
+
+#estadisticas-view .legend-pending {
+    color: #d53b48;
+    background: #fff0f1;
+}
+
+#estadisticas-view .investment-progress {
+    height: 8px;
+    overflow: hidden;
+    margin-top: 6px;
+    border-radius: 99px;
+    background: #e7edf4;
+}
+
+#estadisticas-view #investment-progress-bar {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: #0bb77b;
+    transition: width 0.25s ease;
+}
+
+#estadisticas-view .investment-details > small {
+    color: #7186a3;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+/* ==========================================
+   GANANCIAS
+   ========================================== */
+
+#estadisticas-view .profit-panel {
+    background: #f1fff6;
+}
+
+#estadisticas-view .profit-highlight {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 15px 10px;
+    margin-bottom: 10px;
+    border-radius: 11px;
+    background: #dcf8e8;
+    text-align: center;
+}
+
+#estadisticas-view .profit-highlight span {
+    color: #23734f;
+    font-size: 12px;
+}
+
+#estadisticas-view .profit-highlight strong {
+    color: #008653;
+    font-size: clamp(21px, 2vw, 29px);
+    overflow-wrap: anywhere;
+}
+
+#estadisticas-view .financial-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid #e4f0e8;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+#estadisticas-view .financial-row:last-child {
+    border-bottom: none;
+}
+
+#estadisticas-view .financial-row span {
+    color: #55738e;
+}
+
+#estadisticas-view .financial-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   PERDIDAS Y GRAFICA CIRCULAR
+   ========================================== */
+
+#estadisticas-view .losses-panel {
+    min-width: 0;
+}
+
+#estadisticas-view .losses-heading-icon {
+    background: #fff0f0;
+}
+
+#estadisticas-view .losses-chart-layout {
+    display: grid;
+    grid-template-columns: minmax(90px, 0.85fr) minmax(0, 1.5fr);
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+#estadisticas-view .losses-chart {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 145px;
+    aspect-ratio: 1;
+    margin: auto;
+    border-radius: 50%;
+    transition: background 0.4s ease;
+    background: conic-gradient(
+        #ef5360 0deg 90deg,
+        #ffa72b 90deg 180deg,
+        #347fe8 180deg 270deg,
+        #9654e8 270deg 360deg
+    );
+}
+
+#estadisticas-view .losses-chart::before {
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+    background: #ffffff;
+    content: "";
+}
+
+#estadisticas-view .losses-chart-center {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    padding: 4px;
+    text-align: center;
+}
+
+#estadisticas-view .losses-chart-center strong {
+    color: #102c50;
+    font-size: clamp(11px, 1vw, 16px);
+    overflow-wrap: anywhere;
+}
+
+#estadisticas-view .losses-chart-center span {
+    max-width: 75px;
+    color: #7186a3;
+    font-size: 9px;
+    line-height: 1.25;
+}
+
+#estadisticas-view .losses-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+#estadisticas-view .loss-row {
+    display: grid;
+    grid-template-columns: 9px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    padding: 9px 8px;
+    border-radius: 8px;
+    background: #f3f7fc;
+    font-size: 10px;
+}
+
+#estadisticas-view .loss-row strong {
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+#estadisticas-view .loss-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+#estadisticas-view .loss-theft {
+    background: #ef5360;
+}
+
+#estadisticas-view .loss-waste {
+    background: #ffa72b;
+}
+
+#estadisticas-view .loss-expired {
+    background: #347fe8;
+}
+
+#estadisticas-view .loss-other {
+    background: #9654e8;
+}
+
+/* ==========================================
+   FILA INFERIOR
+   ========================================== */
+
+#estadisticas-view .statistics-bottom-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 14px;
+}
+
+#estadisticas-view .best-products-card {
+    min-width: 0;
+    min-height: 125px;
+    padding: 14px;
+    border: 1px solid #e3ebf5;
+    border-radius: 17px;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(31, 65, 103, 0.035);
+}
+
+#estadisticas-view .statistics-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+#estadisticas-view .statistics-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff2d7;
+}
+
+#estadisticas-view .statistics-heading-icon img {
+    width: 100%;
+    height: 100%;
+    padding: 3px;
+}
+
+#estadisticas-view .statistics-heading-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+#estadisticas-view .statistics-heading-text h2 {
+    margin: 0 0 4px;
+    color: #09264c;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+#estadisticas-view .statistics-heading-text p {
+    margin: 0;
+    color: #6480a6;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+#estadisticas-view #top-products-limit {
+    flex-shrink: 0;
+}
+
+#estadisticas-view .best-products-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    margin-top: 12px;
+}
+
+#estadisticas-view .statistics-empty {
+    margin: 18px 0;
+    padding: 8px;
+    color: #7187a8;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Filas opcionales generadas por JavaScript */
+
+#estadisticas-view .top-product-row {
+    display: grid;
+    grid-template-columns: minmax(70px, 1fr) minmax(50px, 2fr) auto;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    font-size: 12px;
+}
+
+#estadisticas-view .top-product-name {
+    overflow-wrap: anywhere;
+}
+
+#estadisticas-view .top-product-track {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #e9eff6;
+}
+
+#estadisticas-view .top-product-bar {
+    height: 100%;
+    border-radius: inherit;
+    background: #1684ee;
+}
+
+#estadisticas-view .top-product-quantity {
+    min-width: 24px;
+    text-align: right;
+    font-weight: 700;
+}
+
+/* ==========================================
+   BOTON EXPORTAR REPORTES
+   ========================================== */
+
+#estadisticas-view .statistics-export-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 125px;
+    padding: 12px;
+}
+
+#estadisticas-view .statistics-export-button {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    min-height: 84px;
+    padding: 12px 16px;
+    border: 1px solid #d8e9ff;
+    border-radius: 17px;
+    background: linear-gradient(110deg, #edf6ff, #e4f0ff);
+    color: #0b2b55;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+#estadisticas-view .statistics-export-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(40, 105, 180, 0.12);
+}
+
+#estadisticas-view .statistics-export-button:focus-visible {
+    outline: 3px solid rgba(39, 136, 232, 0.4);
+    outline-offset: 3px;
+}
+
+#estadisticas-view .statistics-export-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #d8eaff;
+}
+
+#estadisticas-view .statistics-export-icon img {
+    width: 100%;
+    height: 100%;
+    padding: 3px;
+}
+
+#estadisticas-view .statistics-export-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+#estadisticas-view .statistics-export-copy strong {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+#estadisticas-view .statistics-export-copy small {
+    color: #617da3;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+#estadisticas-view .statistics-export-arrow {
+    flex-shrink: 0;
+    color: #0878ed;
+    font-size: 32px;
+    line-height: 1;
+}
+
+#estadisticas-view .statistics-status {
+    margin: 10px 2px 0;
+    color: #7187a8;
+    font-size: 11px;
+}
+
+/* ==========================================
+   VENTANAS MEDIANAS
+   ========================================== */
+
+@media (max-width: 1150px) {
+    #estadisticas-view .statistics-kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #estadisticas-view .statistics-main-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #estadisticas-view .investment-panel {
+        grid-column: 1 / -1;
+    }
+
+    #estadisticas-view .losses-chart-layout {
+        grid-template-columns: minmax(75px, 0.8fr) minmax(0, 1.5fr);
+        gap: 8px;
+    }
+
+    #estadisticas-view .loss-row {
+        gap: 5px;
+        padding: 8px 6px;
+    }
+}
+
+/* ==========================================
+   VENTANAS PEQUEÑAS
+   ========================================== */
+
+@media (max-width: 900px) {
+    #estadisticas-view .statistics-bottom-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #estadisticas-view .statistics-export-area {
+        min-height: auto;
+        padding: 0;
+    }
+
+    #estadisticas-view .statistics-export-button {
+        min-height: 76px;
+    }
+}
+
+/* ==========================================
+   MOVILES
+   ========================================== */
+
+@media (max-width: 700px) {
+    #estadisticas-view .statistics-banner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    #estadisticas-view .statistics-banner-title {
+        gap: 12px;
+    }
+
+    #estadisticas-view .statistics-banner-icon {
+        font-size: 34px;
+    }
+
+    #estadisticas-view .statistics-date {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    #estadisticas-view .statistics-kpi-grid,
+    #estadisticas-view .statistics-main-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #estadisticas-view .investment-panel {
+        grid-column: auto;
+    }
+
+    #estadisticas-view .investment-content {
+        grid-template-columns: minmax(90px, 0.8fr) minmax(0, 1.2fr);
+    }
+
+    #estadisticas-view .losses-chart-layout {
+        grid-template-columns: minmax(100px, 0.8fr) minmax(0, 1.5fr);
+    }
+
+    #estadisticas-view .losses-chart {
+        max-width: 150px;
+    }
+
+    #estadisticas-view .statistics-card-heading {
+        flex-wrap: wrap;
+    }
+
+    #estadisticas-view #top-products-limit {
+        margin-left: auto;
+    }
+}
+
+/* ==========================================
+   VENTANAS BAJAS: MODO COMPACTO
+   ========================================== */
+
+@media (max-height: 800px) and (min-width: 701px) {
+    #estadisticas-view .statistics-banner {
+        min-height: 76px;
+        padding: 9px 20px;
+        margin-bottom: 10px;
+    }
+
+    #estadisticas-view .statistics-kpi {
+        min-height: 82px;
+        padding: 9px;
+    }
+
+    #estadisticas-view .statistics-panel {
+        padding: 11px;
+    }
+
+    #estadisticas-view .statistics-panel-heading {
+        margin-bottom: 9px;
+    }
+
+    #estadisticas-view .investment-chart {
+        max-width: 125px;
+    }
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    #estadisticas-view #investment-progress-bar,
+    #estadisticas-view .statistics-export-button {
+        transition: none;
+    }
+
+    #estadisticas-view .statistics-export-button:hover {
+        transform: none;
+    }
+}
+
+#estadisticas-view .statistics-banner-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+#estadisticas-view .statistics-banner-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* Decoración del banner de Estadísticas */
+#estadisticas-view .statistics-banner {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(115deg, #087f75, #06d6a0);
+}
+
+#estadisticas-view .statistics-banner::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: 5%;
+    bottom: -35px;
+    width: 260px;
+    height: 115px;
+    background:
+        linear-gradient(
+            to top,
+            rgba(255, 255, 255, 0.14) 0 65%,
+            transparent 65%
+        ) 0 100% / 35px 100%,
+        linear-gradient(
+            to top,
+            rgba(255, 255, 255, 0.10) 0 85%,
+            transparent 85%
+        ) 45px 100% / 35px 100%;
+    background-repeat: repeat-x;
+    pointer-events: none;
+}
+
+#estadisticas-view .statistics-banner::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 20px;
+    right: 2%;
+    width: 300px;
+    height: 120px;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
+
+#estadisticas-view .statistics-banner > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Inversión pendiente */
+.investment-chart.investment-pending {
+    color: #dc2626;
+}
+
+/* Inversión recuperada */
+.investment-chart.investment-recovered {
+    color: #16a34a;
+}
+
+/* TARJETA DE GANANCIA DE VENTA */
+.profit-panel {
+    border-radius: 16px;
+    padding: 16px;
+    transition: background 0.3s ease;
+}
+
+/* INVERSIÓN TODAVÍA NO RECUPERADA */
+.profit-panel.not-recovered {
+    background: #fff1f1;
+    border: 1px solid #ffd6d6;
+}
+
+.profit-panel.not-recovered .statistics-panel-heading p {
+    color: #bd3030;
+}
+
+.investment-warning {
+    background: #ffe4e4;
+    border-radius: 12px;
+    text-align: center;
+    padding: 12px 8px;
+    margin: 12px 0;
+    color: #8f1717;
+}
+
+.investment-warning strong {
+    display: block;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.warning-profit {
+    display: block;
+    color: #e00000;
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 4px;
+}
+
+.profit-panel.not-recovered .profit-highlight {
+    display: none;
+}
+
+.profit-panel.not-recovered .extra-profit-row {
+    display: none;
+}
+
+.profit-panel.not-recovered .recovered-row {
+    color: #d00000;
+    background: #ffe4e4;
+    border-radius: 8px;
+    padding: 7px;
+    font-weight: bold;
+}
+
+/* INVERSIÓN RECUPERADA */
+.profit-panel.recovered {
+    background: #effff5;
+    border: 1px solid #d3f3df;
+}
+
+.profit-panel.recovered .investment-warning {
+    display: none;
+}
+
+.profit-panel.recovered .investment-row {
+    display: none;
+}
+
+.profit-panel.recovered .recovered-row {
+    display: none;
+}
+
+.profit-panel.recovered .profit-highlight {
+    background: #d9f7e7;
+    color: #008b50;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    margin: 12px 0;
+}
+
+.profit-panel.recovered .profit-highlight strong {
+    display: block;
+    font-size: 28px;
+}
+
+/* Desglose debajo de la ganancia neta */
+.profit-recovery-details {
+    margin: 12px 0;
+    padding: 10px 12px;
+    background: #e8f1fa;
+    border-radius: 10px;
+}
+
+.profit-recovery-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 13px;
+    color: #164d73;
+}
+
+.profit-recovery-row + .profit-recovery-row {
+    border-top: 1px solid #d1e2f0;
+}
+
+.profit-excess {
+    color: #008b50;
+    font-weight: bold;
+}
+
+.profit-excess strong {
+    font-size: 16px;
+}
+
+#estadisticas-view .loss-row {
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+#estadisticas-view .loss-row strong {
+    font-size: 9px;
+    text-align: right;
+}
+
+/* ==========================================
+   MODAL CORPORATIVO DE CONFIRMACIÓN DE MERMA
+========================================== */
+
+.modal-confirmacion-merma {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.60);
+    backdrop-filter: blur(4px);
+    animation: fondoMerma 0.2s ease;
+}
+
+.modal-confirmacion-merma[hidden] {
+    display: none;
+}
+
+.confirmacion-merma-contenido {
+    width: 100%;
+    max-width: 430px;
+    padding: 28px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    font-family: inherit;
+    animation: modalMerma 0.25s ease;
+}
+
+.confirmacion-merma-icono {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.confirmacion-merma-icono span {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.confirmacion-merma-contenido h2 {
+    margin: 0;
+    color: #17365d;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.confirmacion-merma-subtitulo {
+    margin: 6px 0 20px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.confirmacion-merma-texto {
+    color: #1e293b;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.confirmacion-merma-aviso {
+    margin: 18px 0 24px;
+    padding: 14px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fff7f7;
+    color: #7f1d1d;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.confirmacion-merma-aviso strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.confirmacion-merma-botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-confirmacion-cancelar,
+.btn-confirmacion-eliminar {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-confirmacion-cancelar {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.btn-confirmacion-cancelar:hover {
+    background: #e2e8f0;
+}
+
+.btn-confirmacion-eliminar {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.btn-confirmacion-eliminar:hover {
+    background: #b91c1c;
+}
+
+.btn-confirmacion-eliminar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@keyframes fondoMerma {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalMerma {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .confirmacion-merma-contenido {
+        padding: 22px;
+    }
+
+    .confirmacion-merma-botones {
+        flex-direction: column-reverse;
+    }
+
+    .confirmacion-merma-botones button {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   PRODUCTOS MÁS VENDIDOS - DISEÑO CORPORATIVO
+========================================== */
+
+#estadisticas-view .best-product-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 4px;
+    border-bottom: 1px solid #edf1f7;
+}
+
+#estadisticas-view .best-product-position {
+    min-width: 20px;
+    color: #64748b;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+#estadisticas-view .best-product-image {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #f1f5f9;
+    border-radius: 8px;
+}
+
+#estadisticas-view .best-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#estadisticas-view .best-product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+#estadisticas-view .best-product-info strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#estadisticas-view .best-product-bar-container {
+    width: 100%;
+    height: 10px;
+    overflow: hidden;
+    background: #e8edf4;
+    border-radius: 5px;
+}
+
+#estadisticas-view .best-product-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #1685f8, #0870df);
+    border-radius: 5px;
+    transition: width 0.4s ease;
+}
+
+#estadisticas-view .best-product-data {
+    min-width: 35px;
+    text-align: right;
+}
+
+#estadisticas-view .best-product-data strong {
+    display: block;
+    color: #17365d;
+    font-size: 12px;
+}
+
+#estadisticas-view .best-product-data small {
+    color: #64748b;
+    font-size: 9px;
+}
+
+/* Modal flotante: Reinicio de ventas */
+.modal-reinicio-ventas {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 999999 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(8, 15, 28, 0.72);
+    backdrop-filter: blur(5px);
+}
+
+.modal-reinicio-ventas[hidden] {
+    display: none !important;
+}
+
+.modal-reinicio-contenido {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    box-sizing: border-box;
+    padding: 26px;
+    background: #171f2d;
+    color: #f1f5f9;
+    border: 1px solid #34445c;
+    border-radius: 16px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+    animation: aparecerModalMerma 0.2s ease-out;
+}
+
+.modal-reinicio-contenido h2 {
+    color: #fff;
+    margin: 0 0 10px;
+    font-size: 21px;
+}
+
+.modal-reinicio-icono {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(245, 158, 11, 0.15);
+    border-radius: 12px;
+    font-size: 25px;
+    margin-bottom: 16px;
+}
+
+.modal-reinicio-aviso {
+    background: rgba(245, 158, 11, 0.09);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 16px 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.modal-reinicio-botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-reinicio-botones button {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.modal-reinicio-btn-secundario {
+    background: #293548;
+    color: #e2e8f0;
+}
+
+.modal-reinicio-btn-peligro {
+    background: #dc2626;
+    color: white;
+}
+
+.modal-reinicio-btn-peligro:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Ajustes estéticos del modal de reinicio */
+.modal-reinicio-contenido {
+    width: min(440px, calc(100vw - 32px));
+    padding: 28px;
+    box-sizing: border-box;
+    border-radius: 16px;
+}
+
+/* Icono centrado y mejor separado */
+.modal-reinicio-icono {
+    margin-bottom: 18px;
+}
+
+/* Título */
+.modal-reinicio-contenido h2 {
+    margin: 0 0 8px;
+    font-size: 23px;
+    line-height: 1.3;
+}
+
+/* Subtítulo */
+.modal-reinicio-subtitulo {
+    margin: 0 0 20px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* Aviso */
+.modal-reinicio-aviso {
+    margin: 18px 0 22px;
+    padding: 14px 16px;
+    line-height: 1.6;
+}
+
+/* Etiqueta */
+.modal-reinicio-contenido label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+/* Campo para escribir la confirmación */
+#textoConfirmacionReinicio {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    margin: 0 0 22px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    background: #0f1724;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+/* Botones */
+.modal-reinicio-botones {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+.modal-reinicio-botones button {
+    min-height: 42px;
+    padding: 11px 18px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+/* Animación */
+.modal-reinicio-contenido {
+    animation: aparecerModalMerma 0.2s ease-out;
+}
+
+@media (max-width: 480px) {
+    .modal-reinicio-contenido {
+        padding: 22px;
+    }
+
+    .modal-reinicio-botones button {
+        flex: 1;
+    }
+}
+
+/* ==========================================
+   RESUMEN FINANCIERO: DISEÑO DE REFERENCIA
+   ========================================== */
+#estadisticas-view .statistics-kpi-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+#estadisticas-view .statistics-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.72fr);
+    align-items: stretch;
+    gap: 14px;
+    margin: 0 0 18px;
+}
+#estadisticas-view .projection-panel {
+    padding: 16px;
+    border-radius: 18px;
+    box-shadow: 0 5px 16px rgba(31,65,103,.045);
+}
+#estadisticas-view .projection-panel .statistics-panel-heading {
+    margin-bottom: 12px;
+}
+#estadisticas-view .projection-panel .statistics-panel-heading h3,
+#estadisticas-view .compact-financial-card h3 {
+    margin: 0; color: #102c50; font-size: clamp(14px, 1.2vw, 18px); font-weight: 800;
+}
+#estadisticas-view .projection-icon-blue { background: #e4efff; color: #1478e8; }
+#estadisticas-view .projection-icon-gold { background: #fff0c8; color: #d99a00; }
+#estadisticas-view .projection-icon-green { background: #dcf8e6; color: #0caa59; }
+#estadisticas-view .projection-icon-red { background: #ffe1e7; color: #e52d45; }
+#estadisticas-view .projection-value {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 7px;
+    padding: 12px 14px; border-radius: 17px; margin-top: 8px; min-width: 0;
+}
+#estadisticas-view .projection-value strong { font-size: clamp(21px, 2vw, 31px); font-weight: 850; line-height: 1.15; overflow-wrap: anywhere; }
+#estadisticas-view .projection-value b { font-size: 17px; font-weight: 800; }
+#estadisticas-view .projection-value small { flex-basis: 100%; color: #506b8c; font-size: 13px; line-height: 1.3; }
+#estadisticas-view .projection-blue { background: #e3f1ff; color: #09264c; }
+#estadisticas-view .projection-purple { background: #f0e7ff; color: #29105f; }
+#estadisticas-view .projection-green { background: #e2f9e9; color: #075b2c; }
+#estadisticas-view .statistics-cost-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 14px; min-width: 0; }
+#estadisticas-view .compact-financial-card { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 14px; }
+#estadisticas-view .compact-financial-card .panel-icon { flex: 0 0 48px; width: 48px; height: 48px; font-size: 29px; }
+#estadisticas-view .compact-financial-card > div { min-width: 0; }
+#estadisticas-view .compact-financial-card strong { display: block; margin-top: 5px; color: #102c50; font-size: clamp(22px, 2vw, 30px); font-weight: 850; overflow-wrap: anywhere; }
+#estadisticas-view .expenses-financial-card { border-color: #ffd7e0; background: #fffafd; }
+#estadisticas-view .net-final-panel { background: #f5fbff; border-color: #b8ddff; }
+#estadisticas-view .net-final-values { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#estadisticas-view .net-final-values .projection-value { min-height: 130px; align-content: center; justify-content: center; text-align: center; }
+#estadisticas-view .statistics-secondary-grid {
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px; width: 100%; margin-bottom: 14px;
+}
+#estadisticas-view .statistics-count-kpi .kpi-content { width: 100%; }
+#estadisticas-view .sales-count-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+#estadisticas-view .sales-count-split > div { display: grid; grid-template-columns: 34px auto; grid-template-rows: auto auto; align-items: center; column-gap: 7px; min-width: 0; }
+#estadisticas-view .sales-count-split > div + div { border-left: 1px solid #e4eaf2; padding-left: 10px; }
+#estadisticas-view .sales-count-split img { grid-row: 1 / 3; width: 34px; height: 34px; padding: 4px; border-radius: 9px; background: #eef5ff; }
+#estadisticas-view .sales-count-split strong { color: #102c50; font-size: 21px; line-height: 1; }
+#estadisticas-view .sales-count-split small { color: #7186a3; font-size: 11px; }
+@media (max-width: 1250px) {
+    #estadisticas-view .statistics-main-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #estadisticas-view .net-final-panel { grid-column: 1 / -1; }
+    #estadisticas-view .statistics-secondary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+    #estadisticas-view .statistics-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #estadisticas-view .statistics-main-grid, #estadisticas-view .statistics-secondary-grid { grid-template-columns: minmax(0, 1fr); }
+    #estadisticas-view .net-final-panel { grid-column: auto; }
+}
+@media (max-width: 520px) {
+    #estadisticas-view .statistics-kpi-grid { grid-template-columns: minmax(0, 1fr); }
+    #estadisticas-view .net-final-values { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Ajuste compacto del resumen financiero */
+#estadisticas-view .statistics-main-grid { gap:10px; margin-bottom:14px; }
+#estadisticas-view .projection-panel { padding:12px; border-radius:15px; }
+#estadisticas-view .projection-panel .statistics-panel-heading { gap:8px; margin-bottom:8px; }
+#estadisticas-view .projection-panel .statistics-panel-heading h3,
+#estadisticas-view .compact-financial-card h3 { font-size:clamp(13px,1.05vw,16px); line-height:1.22; }
+#estadisticas-view .projection-panel .panel-icon,
+#estadisticas-view .compact-financial-card .panel-icon { flex-basis:38px; width:38px; height:38px; border-radius:10px; }
+#estadisticas-view .projection-panel .panel-icon img,
+#estadisticas-view .compact-financial-card .panel-icon img { width:100%; height:100%; padding:4px; object-fit:contain; }
+#estadisticas-view .projection-value { gap:4px 6px; padding:9px 11px; margin-top:7px; border-radius:14px; }
+#estadisticas-view .projection-value strong { font-size:clamp(19px,1.65vw,25px); line-height:1.12; }
+#estadisticas-view .projection-value b { font-size:14px; }
+#estadisticas-view .projection-value small { font-size:11px; line-height:1.25; }
+#estadisticas-view .statistics-cost-stack { gap:10px; }
+#estadisticas-view .compact-financial-card { gap:9px; padding:11px; }
+#estadisticas-view .compact-financial-card strong { font-size:clamp(19px,1.65vw,25px); margin-top:4px; }
+#estadisticas-view .net-final-values { gap:9px; }
+#estadisticas-view .net-final-values .projection-value { min-height:104px; }
+@media (max-width:1250px) {
+ #estadisticas-view .projection-value strong,
+ #estadisticas-view .compact-financial-card strong { font-size:clamp(18px,2vw,23px); }
+}
+@media (max-width:900px) { #estadisticas-view .net-final-values .projection-value { min-height:90px; } }
+
+
+/* =====================================================
+   IGUALAR CIFRAS FINANCIERAS AL TAMAÑO DE LOS KPI SUPERIORES
+   ===================================================== */
+#estadisticas-view .projection-value {
+    gap: 3px 6px;
+    padding: 8px 10px;
+    margin-top: 6px;
+    border-radius: 12px;
+}
+
+#estadisticas-view .projection-value strong,
+#estadisticas-view .compact-financial-card strong {
+    font-family: inherit;
+    font-size: clamp(15px, 1.35vw, 22px);
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+#estadisticas-view .projection-value b {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#estadisticas-view .projection-value small {
+    font-family: inherit;
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+#estadisticas-view .compact-financial-card {
+    gap: 9px;
+    padding: 10px;
+}
+
+#estadisticas-view .compact-financial-card .panel-icon {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+}
+
+#estadisticas-view .compact-financial-card h3 {
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+#estadisticas-view .compact-financial-card strong {
+    margin-top: 4px;
+}
+
+#estadisticas-view .net-final-values .projection-value {
+    min-height: 82px;
+    padding: 8px;
+}
+
+@media (max-width: 1250px) {
+    #estadisticas-view .projection-value strong,
+    #estadisticas-view .compact-financial-card strong {
+        font-size: clamp(15px, 1.35vw, 22px);
+    }
+}
+
+@media (max-width: 900px) {
+    #estadisticas-view .net-final-values .projection-value {
+        min-height: 76px;
+    }
+}
+
+
+/* Iconos destacados de Total de ventas y Ganancia total del día */
+#estadisticas-view .kpi-total-sales-icon,
+#estadisticas-view .kpi-daily-profit-icon {
+    flex-basis: 56px;
+    width: 56px;
+    height: 56px;
+}
+
+#estadisticas-view .kpi-total-sales-icon img,
+#estadisticas-view .kpi-daily-profit-icon img {
+    width: 100%;
+    height: 100%;
+    padding: 1px;
+    object-fit: contain;
+}
+
+@media (max-width: 900px) {
+    #estadisticas-view .kpi-total-sales-icon,
+    #estadisticas-view .kpi-daily-profit-icon {
+        flex-basis: 52px;
+        width: 52px;
+        height: 52px;
+    }
+}
+
+
+/* Iconos de imagen para el desglose de gastos operativos */
+#estadisticas-view .investment-expenses {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 18px;
+    padding: 13px 11px;
+    border: 1px solid #dce8f5;
+    border-radius: 15px;
+    background: #fff;
+}
+#estadisticas-view .investment-expenses-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 10px;
+}
+#estadisticas-view .investment-expenses-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #e8f2ff;
+    overflow: hidden;
+}
+#estadisticas-view .investment-expenses-icon img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+#estadisticas-view .investment-expenses-heading h3 {
+    margin: 0;
+    color: #102c50;
+    font-size: 14px;
+    font-weight: 850;
+    line-height: 1.2;
+}
+#estadisticas-view .investment-expenses-heading p {
+    margin: 2px 0 0;
+    color: #7186a3;
+    font-size: 10px;
+}
+#estadisticas-view .investment-expenses-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+#estadisticas-view .investment-expenses-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: #102c50;
+    font-size: 11px;
+}
+#estadisticas-view .investment-expenses-table thead th {
+    padding: 8px 9px;
+    background: #edf4fc;
+    font-weight: 800;
+    text-align: left;
+}
+#estadisticas-view .investment-expenses-table thead th:first-child {
+    border-radius: 9px 0 0 9px;
+}
+#estadisticas-view .investment-expenses-table thead th:last-child {
+    border-radius: 0 9px 9px 0;
+    text-align: right;
+}
+#estadisticas-view .investment-expenses-table tbody td {
+    padding: 7px 9px;
+    border-bottom: 1px solid #e7eef7;
+    background: #fff;
+}
+#estadisticas-view .investment-expenses-table tbody td:last-child {
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 700;
+}
+#estadisticas-view .investment-expense-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+#estadisticas-view .investment-expense-label img {
+    display: inline-block;
+    width: 23px;
+    height: 23px;
+    min-width: 23px;
+    object-fit: contain;
+}
+#estadisticas-view .investment-expenses-table tfoot th {
+    padding: 9px;
+    background: #ffe6eb;
+    font-size: 11px;
+    font-weight: 850;
+}
+#estadisticas-view .investment-expenses-table tfoot th:first-child {
+    border-radius: 9px 0 0 9px;
+    text-align: left;
+}
+#estadisticas-view .investment-expenses-table tfoot th:last-child {
+    border-radius: 0 9px 9px 0;
+    color: #d7193f;
+    text-align: right;
+}
+
+
+/* BOTÓN GASTOS */
+.statistics-expenses-area { width: 100%; grid-column: 2; }
+.statistics-expenses-button {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    min-height: 58px; padding: 8px 14px; border: 1px solid #bcefe1;
+    border-radius: 13px; background: linear-gradient(100deg,#effff9,#ddfaf2);
+    color: #123b36; text-align: left; cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.statistics-expenses-button:hover {
+    transform: translateY(-1px); box-shadow: 0 5px 14px rgba(0,130,100,.12);
+}
+.statistics-expenses-button-icon {
+    display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px;
+    border-radius: 11px; background: #d7f8e9;
+}
+.statistics-expenses-button-icon img { width: 34px; height: 34px; object-fit: contain; }
+.statistics-expenses-button-copy { display: flex; flex: 1; flex-direction: column; gap: 2px; }
+.statistics-expenses-button-copy strong { font-size: 15px; font-weight: 850; }
+.statistics-expenses-button-copy small { color: #64817c; font-size: 10px; }
+.statistics-expenses-button-arrow { color: #009b68; font-size: 27px; line-height: 1; }
+
+/* MODAL Y FORMULARIO DE GASTOS FIJOS */
+.fixed-expenses-modal[hidden] { display: none !important; }
+.fixed-expenses-modal {
+    position: fixed; inset: 0; z-index: 12000; display: grid; place-items: center;
+    padding: 18px; background: rgba(9, 27, 48, .58); backdrop-filter: blur(3px);
+}
+.fixed-expenses-dialog {
+    width: min(620px, 100%); max-height: min(90vh, 780px); overflow-y: auto;
+    padding: 22px; border: 1px solid #dbe8f5; border-radius: 20px;
+    background: #fff; box-shadow: 0 22px 65px rgba(10,35,65,.25);
+}
+.fixed-expenses-modal-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.fixed-expenses-modal-icon {
+    display: grid; place-items: center; flex: 0 0 48px; width: 48px; height: 48px;
+    border-radius: 14px; background: #e5f8ef;
+}
+.fixed-expenses-modal-icon img { width: 38px; height: 38px; object-fit: contain; }
+.fixed-expenses-modal-header h2 { margin: 0; color: #102c50; font-size: 21px; font-weight: 850; }
+.fixed-expenses-modal-header p { margin: 3px 0 0; color: #7286a1; font-size: 12px; }
+.fixed-expenses-close {
+    margin-left: auto; width: 34px; height: 34px; border: 0; border-radius: 10px;
+    background: #f0f4f9; color: #52657d; font-size: 24px; cursor: pointer;
+}
+.fixed-expenses-info {
+    margin-bottom: 17px; padding: 11px 13px; border-radius: 11px;
+    background: #eff8ff; color: #4c6682; font-size: 12px; line-height: 1.45;
+}
+.fixed-expenses-info strong { color: #175b91; }
+.fixed-expenses-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+.fixed-expense-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.fixed-expense-field > span { display: flex; align-items: center; gap: 8px; color: #183654; font-size: 12px; font-weight: 750; }
+.fixed-expense-field > span img { width: 27px; height: 27px; object-fit: contain; }
+.fixed-expense-input-wrap {
+    display: flex; align-items: center; min-height: 43px; padding: 0 11px;
+    border: 1px solid #d6e2ef; border-radius: 10px; background: #fbfdff;
+}
+.fixed-expense-input-wrap:focus-within { border-color: #159b79; box-shadow: 0 0 0 3px rgba(21,155,121,.11); }
+.fixed-expense-input-wrap b { color: #68809a; font-size: 14px; }
+.fixed-expense-input-wrap input {
+    width: 100%; min-width: 0; padding: 9px 7px; border: 0; outline: 0;
+    background: transparent; color: #102c50; font: inherit; font-size: 15px; font-weight: 750;
+}
+.fixed-expenses-total-preview {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 18px; padding: 13px 15px; border-radius: 12px;
+    background: #e5f8ed; color: #145b3c; font-size: 13px; font-weight: 750;
+}
+.fixed-expenses-total-preview strong { font-size: 20px; font-weight: 900; }
+.fixed-expenses-feedback { min-height: 18px; margin: 9px 0 0; color: #26734d; font-size: 12px; }
+.fixed-expenses-modal-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 10px; }
+.fixed-expenses-modal-actions button {
+    min-height: 40px; padding: 0 17px; border: 0; border-radius: 10px;
+    font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.fixed-expenses-cancel { background: #edf2f7; color: #42566e; }
+.fixed-expenses-save { background: #079b78; color: #fff; }
+.fixed-expenses-save:disabled { opacity: .65; cursor: wait; }
+
+@media (max-width: 560px) {
+    .fixed-expenses-dialog { padding: 16px; }
+    .fixed-expenses-form-grid { grid-template-columns: 1fr; }
+    .fixed-expenses-modal-header h2 { font-size: 18px; }
+}
+
+@media (max-width: 1100px) { .statistics-expenses-area { grid-column: 1; } }

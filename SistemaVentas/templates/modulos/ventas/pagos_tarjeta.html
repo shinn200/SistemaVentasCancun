@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pago con Point Smart 2 | Sistema de Ventas - Cancún</title>
+
+<style>
+:root {
+    --azul: #a5bad2;
+    --azul-oscuro: #164e70;
+    --beige: #e8d1bd;
+    --naranja: #ff974d;
+    --texto: #123f60;
+    --verde: #0ca64b;
+    --rojo: #dc2626;
+}
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 20px 25px;
+    min-height: 100vh;
+    background: var(--azul);
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto);
+}
+.payment-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+}
+.payment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+.payment-panel {
+    background: var(--beige);
+    border: 1px solid var(--naranja);
+    border-radius: 9px;
+    padding: 18px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 7px rgba(22,78,112,.07);
+}
+.header-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--azul-oscuro);
+}
+.header-field input {
+    width: 180px;
+    height: 35px;
+    padding: 5px 9px;
+    border: 1px solid #aab3bd;
+    border-radius: 5px;
+    background: white;
+    color: var(--texto);
+}
+#btn-regresar-ventas {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--azul-oscuro);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+.section-title {
+    margin: 0 0 15px;
+    color: var(--azul-oscuro);
+    font-size: 18px;
+}
+.fields-grid {
+    display: grid;
+    grid-template-columns: 150px minmax(100px,1fr) 150px minmax(100px,1fr);
+    gap: 10px;
+}
+.field-label {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 7px 9px;
+    border: 1px solid #d2ae8e;
+    border-radius: 4px;
+    background: #dfc2a8;
+    color: var(--azul-oscuro);
+    font-size: 13px;
+    font-weight: bold;
+}
+.field-input {
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 6px 9px;
+    border: 1px solid #aab3bd;
+    border-radius: 5px;
+    background: white;
+    color: var(--texto);
+    font-size: 14px;
+    outline: none;
+}
+.field-input:focus {
+    border-color: var(--azul-oscuro);
+    box-shadow: 0 0 0 2px rgba(22,78,112,.12);
+}
+.field-input[readonly] {
+    background: #edf1f5;
+}
+.presentation-options {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.presentation-button {
+    min-height: 36px;
+    padding: 7px 14px;
+    border: 1px solid #9aafc5;
+    border-radius: 5px;
+    background: white;
+    color: var(--azul-oscuro);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.presentation-button.active {
+    background: var(--azul-oscuro);
+    color: white;
+}
+.presentation-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+.presentation-help {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #52677c;
+    font-size: 12px;
+}
+.cart-container {
+    width: 100%;
+    min-height: 180px;
+    overflow: auto;
+    background: var(--beige);
+    border: 1px solid var(--naranja);
+    border-radius: 9px;
+}
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--texto);
+    font-size: 13px;
+}
+.cart-table thead {
+    background: var(--azul-oscuro);
+    color: white;
+}
+.cart-table th {
+    height: 42px;
+    padding: 9px;
+    text-align: center;
+}
+.cart-table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #c9b29e;
+    background: #f4e7dc;
+}
+.cart-table tbody tr { cursor: pointer; }
+.cart-table tbody tr.selected td { background: #c9d9e9; }
+.empty-cart {
+    padding: 45px 10px !important;
+    color: #52677c;
+    text-align: center;
+}
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 15px;
+}
+.action-button {
+    min-width: 110px;
+    min-height: 38px;
+    padding: 8px 17px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--azul-oscuro);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.action-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+.btn-pay { background: var(--verde); }
+.btn-cancel { background: #647c98; }
+.btn-add { background: #0798bd; }
+.btn-delete { background: var(--rojo); }
+
+.feedback {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 6px;
+    background: white;
+    border: 1px solid #ccd8e6;
+    font-size: 13px;
+}
+.feedback.visible { display: block; }
+.feedback.error { color: #b42318; border-color: #e4aaaa; }
+.feedback.success { color: #07883e; border-color: #9bd5b0; }
+
+.card-info {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 12px;
+}
+.card-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--azul-oscuro);
+    font-size: 13px;
+    font-weight: bold;
+}
+.card-field input,
+.card-field select {
+    width: 100%;
+    height: 39px;
+    padding: 7px 10px;
+    border: 1px solid #aab3bd;
+    border-radius: 5px;
+    background: white;
+    color: var(--texto);
+    font-size: 14px;
+}
+.card-field input[readonly] {
+    background: #edf1f5;
+}
+.card-note {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: #52677c;
+}
+.payment-status {
+    margin-top: 12px;
+    padding: 13px;
+    border-radius: 7px;
+    background: white;
+    border: 1px solid #ccd8e6;
+    font-weight: bold;
+    text-align: center;
+}
+.payment-status.approved {
+    color: #07883e;
+    border-color: #9bd5b0;
+}
+.payment-status.rejected {
+    color: #b42318;
+    border-color: #e4aaaa;
+}
+.payment-status.processing {
+    color: #164e70;
+    border-color: #9bb6d2;
+}
+
+/* Selector de productos */
+.modal-productos {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, .68);
+    padding: 18px;
+    align-items: center;
+    justify-content: center;
+}
+.modal-productos.visible { display: flex; }
+.modal-productos-contenido {
+    width: min(100%, 950px);
+    max-height: 92vh;
+    overflow: auto;
+    background: #151c28;
+    color: #f1f5f9;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+.modal-productos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.modal-productos-header h2 { margin: 0; font-size: 23px; }
+#btn-cerrar-selector {
+    border: 0; border-radius: 8px; padding: 10px 17px;
+    background: #dc2626; color: white; font-weight: bold; cursor: pointer;
+}
+#buscar-producto-modal {
+    width: 100%; padding: 13px 15px; margin-bottom: 18px;
+    border: 1px solid #3b82f6; border-radius: 9px;
+    background: #1e293b; color: white; outline: none; font-size: 14px;
+}
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 16px;
+}
+.producto-card {
+    background: #1b2635; border: 1px solid #334155;
+    border-radius: 12px; padding: 14px; cursor: pointer;
+    transition: transform .15s, border-color .15s;
+}
+.producto-card:hover { transform: translateY(-3px); border-color: #60a5fa; }
+.producto-imagen {
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    background: #111827; border: 1px solid #334155; border-radius: 10px;
+    margin-bottom: 12px; overflow: hidden;
+}
+.producto-imagen img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.producto-card h3 { margin: 0 0 6px; font-size: 15px; color: #f8fafc; }
+.producto-card p { margin: 4px 0; font-size: 12px; color: #aab8ca; }
+.producto-card .producto-codigo { color: #60a5fa; font-weight: bold; }
+.selector-vacio { color: #cbd5e1; padding: 25px; text-align: center; grid-column: 1/-1; }
+
+
+@media(max-width:850px) {
+    .card-info { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width:760px) {
+    body { padding: 12px; }
+    .fields-grid { grid-template-columns: 120px minmax(100px,1fr); }
+    .payment-header { display: grid; grid-template-columns: 1fr; }
+    .presentation-help { grid-column: 1; }
+}
+@media(max-width:430px) {
+    .fields-grid, .card-info { grid-template-columns: 1fr; }
+    .actions { justify-content: stretch; }
+    .action-button { flex: 1 1 45%; }
+}
+</style>
+</head>
+
+<body>
+<div class="payment-container">
+
+<header class="payment-header">
+    <button type="button" id="btn-regresar-ventas">
+        ← Regresar a ventas
+    </button>
+
+    <div class="header-field">
+        <label for="fecha-venta">Fecha:</label>
+        <input id="fecha-venta" readonly>
+    </div>
+
+    <div class="header-field">
+        <label for="empleado-venta">Empleado:</label>
+        <input
+            id="empleado-venta"
+            value="{{ session.get('nombre', session.get('usuario', '')) }}"
+            readonly
+        >
+    </div>
+</header>
+
+<!-- PRODUCTOS -->
+<section class="payment-panel">
+    <h2 class="section-title">Productos de la venta</h2>
+
+    <div class="fields-grid">
+        <label class="field-label" for="codigo">Código:</label>
+        <input class="field-input" id="codigo"
+               placeholder="Escribe el código del producto"
+               autocomplete="off">
+
+        <label class="field-label">Producto:</label>
+        <button type="button" class="action-button btn-add" id="btn-seleccionar-producto"
+                style="width:100%; min-height:36px; margin:0;">
+            Seleccionar producto
+        </button>
+
+        <label class="field-label" for="precio">Precio:</label>
+        <input class="field-input" id="precio" readonly>
+
+        <label class="field-label" for="total-pagar">Total a pagar:</label>
+        <input class="field-input" id="total-pagar" readonly>
+
+        <label class="field-label" for="nombre">Nombre:</label>
+        <input class="field-input" id="nombre" readonly>
+
+        <label class="field-label" for="cantidad">Cantidad:</label>
+        <input class="field-input" id="cantidad"
+               type="number" min="1" step="1" value="1">
+
+        <label class="field-label" for="subtotal">Subtotal:</label>
+        <input class="field-input" id="subtotal" readonly>
+
+        <label class="field-label" for="oferta">Oferta:</label>
+        <input class="field-input" id="oferta" readonly>
+
+        <label class="field-label">Presentación:</label>
+        <div class="presentation-options">
+            <button type="button"
+                    class="presentation-button active"
+                    id="btn-unidad">Por unidad</button>
+            <button type="button"
+                    class="presentation-button"
+                    id="btn-six" disabled>Por six</button>
+        </div>
+
+        <p class="presentation-help" id="ayuda-six">
+            Busca un producto para comprobar si tiene precio por six.
+        </p>
+    </div>
+</section>
+
+<!-- CARRITO -->
+<section class="cart-container">
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Presentación</th>
+                <th>Cantidad</th>
+                <th>Precio</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody id="carrito-body">
+            <tr>
+                <td colspan="6" class="empty-cart">
+                    No hay productos agregados.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- PAGO REAL CON MERCADO PAGO POINT -->
+<section class="payment-panel" style="margin-top:15px">
+    <h2 class="section-title">Pago con Mercado Pago Point</h2>
+
+    <p class="card-note">
+        El cobro se enviará a tu Point Smart 2. El cliente deberá pagar físicamente
+        en la terminal. No introduzcas ni solicites datos de tarjeta en esta pantalla.
+    </p>
+
+    <div id="estado-pago" class="payment-status">
+        Agrega productos al carrito para iniciar el cobro.
+    </div>
+
+    <div class="card-info" style="margin-top:12px; grid-template-columns: repeat(2, minmax(120px, 1fr));">
+        <div class="card-field">
+            <label for="autorizacion">Orden Mercado Pago</label>
+            <input id="autorizacion" readonly placeholder="Aún no hay orden">
+        </div>
+        <div class="card-field">
+            <label for="folio-venta">Folio de venta</label>
+            <input id="folio-venta" readonly placeholder="Se asigna al aprobarse">
+        </div>
+    </div>
+</section>
+
+<!-- ACCIONES -->
+<div class="actions">
+    <button type="button" class="action-button btn-pay"
+            id="btn-cobrar" disabled>
+        Cobrar en Point Smart 2
+    </button>
+
+    <button type="button" class="action-button btn-cancel"
+            id="btn-cancelar">
+        Cancelar
+    </button>
+
+    <button type="button" class="action-button btn-add"
+            id="btn-agregar">
+        Agregar
+    </button>
+
+    <button type="button" class="action-button btn-delete"
+            id="btn-eliminar" disabled>
+        Eliminar producto
+    </button>
+</div>
+
+<div class="feedback" id="mensaje"
+     role="status" aria-live="polite"></div>
+
+</div>
+
+
+
+<!-- Modal para seleccionar productos -->
+<div class="modal-productos" id="modal-selector-productos">
+    <div class="modal-productos-contenido">
+        <div class="modal-productos-header">
+            <h2>Seleccionar producto</h2>
+            <button type="button" id="btn-cerrar-selector">Cerrar ✕</button>
+        </div>
+        <input type="text" id="buscar-producto-modal"
+            placeholder="Buscar por código, nombre o marca..." autocomplete="off">
+        <div class="productos-grid" id="productos-grid-modal"></div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const $ = id => document.getElementById(id);
+
+    const el = {
+        codigo: $("codigo"),
+        precio: $("precio"),
+        nombre: $("nombre"),
+        cantidad: $("cantidad"),
+        oferta: $("oferta"),
+        total: $("total-pagar"),
+        subtotal: $("subtotal"),
+        cuerpo: $("carrito-body"),
+        mensaje: $("mensaje"),
+        agregar: $("btn-agregar"),
+        eliminar: $("btn-eliminar"),
+        cancelar: $("btn-cancelar"),
+        cobrar: $("btn-cobrar"),
+        unidad: $("btn-unidad"),
+        six: $("btn-six"),
+        ayuda: $("ayuda-six"),
+        estado: $("estado-pago"),
+        autorizacion: $("autorizacion"),
+        folio: $("folio-venta")
+    };
+
+    let productos = [];
+    let productoActual = null;
+    let presentacion = "unidad";
+    let carrito = [];
+    let indiceSeleccionado = -1;
+    let procesando = false;
+
+    $("fecha-venta").value =
+        new Date().toLocaleDateString("es-MX");
+
+    function dinero(valor) {
+        return Number(valor || 0).toLocaleString("es-MX", {
+            style: "currency",
+            currency: "MXN"
+        });
+    }
+
+    function mensaje(texto, tipo = "") {
+        el.mensaje.textContent = texto;
+        el.mensaje.className = "feedback visible " + tipo;
+    }
+
+    function limpiarMensaje() {
+        el.mensaje.textContent = "";
+        el.mensaje.className = "feedback";
+    }
+
+    function cambiarEstado(texto, tipo = "") {
+        el.estado.textContent = texto;
+        el.estado.className = "payment-status " + tipo;
+    }
+
+    function precioUnidad(p) {
+        const final = Number(p?.precio_final);
+        return Number.isFinite(final) && final > 0
+            ? final
+            : Number(p?.precio || 0);
+    }
+
+    function tieneSix(p) {
+        return Number(p?.precio_six) > 0;
+    }
+
+    function precioActual() {
+        if (!productoActual) return 0;
+        return presentacion === "six"
+            ? Number(productoActual.precio_six)
+            : precioUnidad(productoActual);
+    }
+
+    function unidadesCarrito(item) {
+        return item.presentacion === "six"
+            ? item.cantidad * 6
+            : item.cantidad;
+    }
+
+    function totalVenta() {
+        return carrito.reduce(
+            (suma, item) => suma + item.precio * item.cantidad,
+            0
+        );
+    }
+
+    async function cargarProductos() {
+        const respuesta = await fetch("/api/inventario/productos");
+        const datos = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(datos.error || "No se pudo cargar el inventario.");
+        }
+
+        if (!Array.isArray(datos.productos)) {
+            throw new Error("La respuesta del inventario no es válida.");
+        }
+
+        productos = datos.productos;
+    }
+
+    // Selector visual de productos
+    const modalSelector = $("modal-selector-productos");
+    const inputBuscarModal = $("buscar-producto-modal");
+    const gridModal = $("productos-grid-modal");
+
+    function rutaFotoProducto(foto) {
+        if (!foto) return "";
+        const ruta = String(foto).trim();
+        if (/^(https?:|data:)/i.test(ruta)) return ruta;
+        if (ruta.startsWith("/")) return ruta;
+        if (ruta.startsWith("static/")) return "/" + ruta;
+        return "/static/" + ruta;
+    }
+
+    function renderizarSelectorProductos() {
+        const filtro = inputBuscarModal.value.trim().toLowerCase();
+        const filtrados = productos.filter(p =>
+            String(p.codigo || "").toLowerCase().includes(filtro) ||
+            String(p.nombre || "").toLowerCase().includes(filtro) ||
+            String(p.marca || "").toLowerCase().includes(filtro)
+        );
+
+        gridModal.innerHTML = "";
+
+        if (!filtrados.length) {
+            gridModal.innerHTML = '<div class="selector-vacio">No se encontraron productos.</div>';
+            return;
+        }
+
+        filtrados.forEach(p => {
+            const tarjeta = document.createElement("div");
+            tarjeta.className = "producto-card";
+
+            const contenedorImagen = document.createElement("div");
+            contenedorImagen.className = "producto-imagen";
+            const foto = rutaFotoProducto(p.foto);
+
+            if (foto) {
+                const img = document.createElement("img");
+                img.src = foto;
+                img.alt = p.nombre || "Producto";
+                img.onerror = () => {
+                    contenedorImagen.innerHTML = '<span style="color:#94a3b8">Sin imagen</span>';
+                };
+                contenedorImagen.appendChild(img);
+            } else {
+                contenedorImagen.innerHTML = '<span style="color:#94a3b8">Sin imagen</span>';
+            }
+
+            const nombre = document.createElement("h3");
+            nombre.textContent = p.nombre || "Producto sin nombre";
+
+            const codigo = document.createElement("p");
+            codigo.className = "producto-codigo";
+            codigo.textContent = "Código: " + (p.codigo || "—");
+
+            const marca = document.createElement("p");
+            marca.textContent = "Marca: " + (p.marca || "—");
+
+            const existencias = document.createElement("p");
+            existencias.textContent = "Existencias: " + (p.cantidad ?? 0);
+
+            tarjeta.append(contenedorImagen, nombre, codigo, marca, existencias);
+            tarjeta.addEventListener("click", () => {
+                seleccionarProducto(p);
+                cerrarSelectorProductos();
+            });
+            gridModal.appendChild(tarjeta);
+        });
+    }
+
+    async function abrirSelectorProductos() {
+        try {
+            await cargarProductos();
+            inputBuscarModal.value = "";
+            renderizarSelectorProductos();
+            modalSelector.classList.add("visible");
+            inputBuscarModal.focus();
+        } catch (error) {
+            mensaje(error.message || "No se pudieron cargar los productos.", "error");
+        }
+    }
+
+    function cerrarSelectorProductos() {
+        modalSelector.classList.remove("visible");
+    }
+
+    $("btn-seleccionar-producto").addEventListener("click", abrirSelectorProductos);
+    $("btn-cerrar-selector").addEventListener("click", cerrarSelectorProductos);
+    inputBuscarModal.addEventListener("input", renderizarSelectorProductos);
+
+    modalSelector.addEventListener("click", event => {
+        if (event.target === modalSelector) cerrarSelectorProductos();
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") cerrarSelectorProductos();
+    });
+
+    function buscarProducto(valor) {
+        const busqueda = String(valor || "").trim().toLowerCase();
+
+        return productos.find(p =>
+            String(p.codigo || "").trim().toLowerCase() === busqueda
+        ) || null;
+    }
+
+    function actualizarPresentacion() {
+        const habilitado = tieneSix(productoActual);
+        el.six.disabled = !productoActual || !habilitado;
+
+        el.unidad.classList.toggle(
+            "active", presentacion === "unidad"
+        );
+        el.six.classList.toggle(
+            "active", presentacion === "six"
+        );
+
+        if (!productoActual) {
+            el.ayuda.textContent =
+                "Busca un producto para comprobar si tiene precio por six.";
+        } else if (habilitado) {
+            el.ayuda.textContent =
+                `Precio por six disponible: ${dinero(productoActual.precio_six)}.`;
+        } else {
+            el.ayuda.textContent =
+                "Este producto no tiene precio por six.";
+        }
+    }
+
+    function actualizarPrecio() {
+        if (!productoActual) {
+            el.precio.value = "";
+            el.subtotal.value = "";
+            return;
+        }
+
+        const cantidad = Math.max(
+            1, parseInt(el.cantidad.value, 10) || 1
+        );
+
+        el.precio.value = dinero(precioActual());
+        el.subtotal.value = dinero(precioActual() * cantidad);
+    }
+
+    function actualizarTotales() {
+        el.total.value = dinero(totalVenta());
+        el.cobrar.disabled = procesando || carrito.length === 0;
+    }
+
+    function seleccionarProducto(p) {
+        productoActual = p;
+        presentacion = "unidad";
+
+        el.codigo.value = p.codigo || "";
+        el.nombre.value = p.nombre || "";
+
+        el.oferta.value = p.oferta || (
+            Number(p.descuento || 0) > 0
+                ? `${p.descuento}% de descuento`
+                : "Sin oferta"
+        );
+
+        el.cantidad.value = 1;
+
+        actualizarPresentacion();
+        actualizarPrecio();
+        limpiarMensaje();
+
+        el.cantidad.focus();
+        el.cantidad.select();
+    }
+
+    function limpiarProducto() {
+        productoActual = null;
+        presentacion = "unidad";
+
+        el.codigo.value = "";
+        el.nombre.value = "";
+        el.precio.value = "";
+        el.subtotal.value = "";
+        el.oferta.value = "";
+        el.cantidad.value = 1;
+
+        actualizarPresentacion();
+    }
+
+    async function consultarProducto() {
+        const valor = el.codigo.value.trim();
+        if (!valor) return;
+
+        try {
+            await cargarProductos();
+            const p = buscarProducto(valor);
+
+            if (!p) {
+                limpiarProducto();
+                el.codigo.value = valor;
+                mensaje("No se encontró el producto.", "error");
+                el.codigo.focus();
+                return;
+            }
+
+            seleccionarProducto(p);
+        } catch(error) {
+            mensaje(error.message, "error");
+        }
+    }
+
+    function seleccionarTipo(tipo) {
+        if (!productoActual) {
+            mensaje("Primero busca un producto.", "error");
+            return;
+        }
+        
+        if (tipo === "six" && !tieneSix(productoActual)) {
+            mensaje("Este producto no tiene precio por six.", "error");
+            return;
+        }
+        
+        presentacion = tipo;
+        actualizarPresentacion();
+        actualizarPrecio();
+        limpiarMensaje();
+        
+        // Pasar el cursor a cantidad para poder presionar Enter.
+        el.cantidad.focus();
+        el.cantidad.select();
+    }
+
+    function renderizarCarrito() {
+        el.cuerpo.innerHTML = "";
+        indiceSeleccionado = -1;
+        el.eliminar.disabled = true;
+
+        if (!carrito.length) {
+            el.cuerpo.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty-cart">
+                        No hay productos agregados.
+                    </td>
+                </tr>`;
+            actualizarTotales();
+            return;
+        }
+
+        carrito.forEach((item, index) => {
+            const fila = document.createElement("tr");
+
+            const valores = [
+                item.codigo,
+                item.nombre,
+                item.presentacion === "six" ? "Six" : "Unidad",
+                item.presentacion === "six"
+                    ? `${item.cantidad} six (${item.cantidad * 6} uds.)`
+                    : `${item.cantidad} unidad(es)`,
+                dinero(item.precio),
+                dinero(item.precio * item.cantidad)
+            ];
+
+            valores.forEach(valor => {
+                const td = document.createElement("td");
+                td.textContent = valor;
+                fila.appendChild(td);
+            });
+
+            fila.addEventListener("click", () => {
+                el.cuerpo.querySelectorAll("tr")
+                    .forEach(tr => tr.classList.remove("selected"));
+
+                fila.classList.add("selected");
+                indiceSeleccionado = index;
+                el.eliminar.disabled = false;
+            });
+
+            el.cuerpo.appendChild(fila);
+        });
+
+        actualizarTotales();
+    }
+
+    // AGREGAR PRODUCTO
+    el.agregar.addEventListener("click", () => {
+        if (!productoActual) {
+            mensaje("Primero busca un producto por su código.", "error");
+            el.codigo.focus();
+            return;
+        }
+
+        const cantidad = Number(el.cantidad.value);
+
+        if (!Number.isInteger(cantidad) || cantidad <= 0) {
+            mensaje("Introduce una cantidad válida.", "error");
+            return;
+        }
+
+        if (presentacion === "six" && !tieneSix(productoActual)) {
+            mensaje("Este producto no tiene precio por six.", "error");
+            return;
+        }
+
+        const precio = precioActual();
+
+        if (!Number.isFinite(precio) || precio <= 0) {
+            mensaje("El precio del producto no es válido.", "error");
+            return;
+        }
+
+        const existente = carrito.find(item =>
+            String(item.id) === String(productoActual.id) &&
+            item.presentacion === presentacion
+        );
+
+        const cantidadNueva = (existente?.cantidad || 0) + cantidad;
+
+        const unidadesSolicitadas =
+            presentacion === "six" ? cantidadNueva * 6 : cantidadNueva;
+
+        const otrasUnidades = carrito
+            .filter(item =>
+                String(item.id) === String(productoActual.id) &&
+                item !== existente
+            )
+            .reduce((suma, item) => suma + unidadesCarrito(item), 0);
+
+        const disponibles = Number(productoActual.cantidad || 0);
+
+        if (unidadesSolicitadas + otrasUnidades > disponibles) {
+            mensaje(
+                `Existencias insuficientes. Disponibles: ${disponibles} unidades.`,
+                "error"
+            );
+            return;
+        }
+
+        if (existente) {
+            existente.cantidad = cantidadNueva;
+        } else {
+            carrito.push({
+                id: productoActual.id,
+                codigo: productoActual.codigo,
+                nombre: productoActual.nombre,
+                presentacion,
+                precio,
+                cantidad,
+                existencias: disponibles
+            });
+        }
+
+        renderizarCarrito();
+        el.cantidad.value = 1;
+        actualizarPrecio();
+        limpiarMensaje();
+        mensaje("Producto agregado al carrito.", "success");
+    });
+
+    // PRESENTACIÓN
+    el.unidad.addEventListener("click", () => seleccionarTipo("unidad"));
+    el.six.addEventListener("click", () => seleccionarTipo("six"));
+
+    // BÚSQUEDA
+    el.codigo.addEventListener("keydown", async event => {
+        
+        if (event.key === "Enter") {
+            event.preventDefault();
+            
+            await consultarProducto();
+            
+            // Si encontró el producto, agregarlo al carrito.
+            if (productoActual) {
+                el.agregar.click();
+            }
+        }
+    });
+    
+    // También permitir agregar desde el campo cantidad.
+    el.cantidad.addEventListener("keydown", event => {
+        
+        if (event.key === "Enter") {
+            event.preventDefault();
+            el.agregar.click();
+        }
+    });
+    
+    el.cantidad.addEventListener("input", actualizarPrecio);
+
+    // ELIMINAR
+    el.eliminar.addEventListener("click", () => {
+        if (indiceSeleccionado < 0) return;
+
+        carrito.splice(indiceSeleccionado, 1);
+        renderizarCarrito();
+        limpiarMensaje();
+        mensaje("Producto eliminado del carrito.", "success");
+    });
+
+    // COBRO REAL: crear orden en Mercado Pago y esperar la Point Smart 2.
+    let consultaEstadoTimer = null;
+
+    async function consultarEstadoOrden(ordenId) {
+        const maxIntentos = 180; // hasta 15 minutos consultando cada 5 segundos
+        for (let intento = 0; intento < maxIntentos; intento++) {
+            if (!procesando) return;
+
+            await new Promise(resolve => setTimeout(resolve, 5000));
+
+            let respuesta;
+            let datos;
+            try {
+                respuesta = await fetch(
+                    `/api/ventas/tarjeta/estado/${encodeURIComponent(ordenId)}`,
+                    { method: "GET", cache: "no-store" }
+                );
+                datos = await respuesta.json();
+            } catch (error) {
+                cambiarEstado("No se pudo consultar el pago. Reintentando…", "processing");
+                continue;
+            }
+
+            if (!respuesta.ok) {
+                cambiarEstado(
+                    datos.error || "Error consultando el estado del pago.",
+                    "rejected"
+                );
+                mensaje(datos.error || "No se pudo consultar el pago.", "error");
+                return;
+            }
+
+            const estado = String(datos.estado || "").toLowerCase();
+            const detalle = String(datos.estado_detalle || "").toLowerCase();
+
+            if (estado === "approved") {
+                cambiarEstado("¡PAGO APROBADO! Venta registrada correctamente.", "approved");
+                el.autorizacion.value = datos.autorizacion || ordenId;
+                el.folio.value = datos.venta_id ?? "";
+                mensaje(
+                    `Pago aprobado. Folio: ${datos.venta_id}. Total: ${dinero(datos.total)}.`,
+                    "success"
+                );
+
+                carrito = [];
+                renderizarCarrito();
+                limpiarProducto();
+                await cargarProductos();
+                return;
+            }
+
+            if (["canceled", "cancelled", "rejected", "failed"].includes(estado) ||
+                ["rejected", "cancelled", "canceled", "failed"].includes(detalle)) {
+                cambiarEstado("PAGO RECHAZADO O CANCELADO. No se registró la venta.", "rejected");
+                mensaje(datos.mensaje || "El pago no fue aprobado. Puedes intentar nuevamente.", "error");
+                return;
+            }
+
+            cambiarEstado(
+                `Esperando pago en la Point Smart 2… Estado: ${estado || "pendiente"}`,
+                "processing"
+            );
+        }
+
+        cambiarEstado(
+            "La orden sigue pendiente. Revisa la terminal antes de volver a intentar cobrar.",
+            "processing"
+        );
+        mensaje("Se agotó el tiempo de consulta. No se creó otra orden automáticamente.", "error");
+    }
+
+    el.cobrar.addEventListener("click", async () => {
+        if (procesando || !carrito.length) return;
+
+        const total = totalVenta();
+        if (!Number.isFinite(total) || total <= 0) {
+            mensaje("El total debe ser mayor a cero.", "error");
+            return;
+        }
+
+        if (!confirm(`Enviar cobro de ${dinero(total)} a tu Point Smart 2?
+
+El cliente deberá pagar en la terminal.`)) {
+            return;
+        }
+
+        procesando = true;
+        actualizarTotales();
+        el.autorizacion.value = "Creando orden…";
+        el.folio.value = "";
+        limpiarMensaje();
+        cambiarEstado("Enviando cobro a Mercado Pago Point…", "processing");
+
+        try {
+            const respuesta = await fetch("/api/ventas/tarjeta", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    productos: carrito.map(item => ({
+                        id: item.id,
+                        presentacion: item.presentacion,
+                        cantidad: item.cantidad
+                    }))
+                })
+            });
+
+            const textoRespuesta = await respuesta.text();
+            
+            let datos = {};
+            
+            try {
+                datos = JSON.parse(textoRespuesta);
+            } catch {
+                datos = { error: textoRespuesta };
+            }
+
+            if (!respuesta.ok) {
+                console.error("Error API tarjeta:", {
+                status: respuesta.status,
+                respuesta: datos
+            });
+
+            const detalle = typeof datos.detalle === "string"
+                ? datos.detalle
+                : datos.detalle?.message || JSON.stringify(datos.detalle || "");
+
+            throw new Error(
+                datos.error ||
+                detalle ||
+                `Error HTTP ${respuesta.status}`
+            );
+        }
+
+            if (!datos.orden_id) {
+                throw new Error("El servidor no devolvió el ID de la orden.");
+            }
+
+            el.autorizacion.value = datos.orden_id;
+            cambiarEstado(
+                "Orden enviada. Mira la Point Smart 2 y sigue las instrucciones para que el cliente pague.",
+                "processing"
+            );
+            mensaje(`Cobro enviado por ${dinero(datos.total)}. Esperando confirmación…`, "success");
+
+            await consultarEstadoOrden(datos.orden_id);
+
+        } catch (error) {
+            console.error("Error completo al cobrar:", error);
+            
+            cambiarEstado(
+                `Error: ${error.message || "Error desconocido"}`,
+                "rejected"
+            );
+
+            mensaje(
+                error.message || "Error al comunicarse con Mercado Pago.",
+                "error"
+            );
+
+        } finally {
+            procesando = false;
+            actualizarTotales();
+        }
+    });
+
+    // CANCELAR: conserva el carrito y no registra venta.
+    el.cancelar.addEventListener("click", () => {
+        if (procesando) return;
+
+        if (!confirm("¿Cancelar el pago y limpiar el carrito?")) return;
+
+        carrito = [];
+        renderizarCarrito();
+        limpiarProducto();
+
+        el.autorizacion.value = "";
+        el.folio.value = "";
+
+        cambiarEstado("Carrito cancelado. No se envió ninguna orden.");
+        limpiarMensaje();
+    });
+
+    // REGRESAR A VENTAS
+    const botonRegresar = document.getElementById("btn-regresar-ventas");
+
+    if (botonRegresar) {
+        botonRegresar.addEventListener("click", () => {
+           window.location.assign("/?seccion=ventas");
+        });
+    }
+
+    // INICIO
+    cargarProductos().catch(error => {
+        mensaje(error.message, "error");
+    });
+
+    actualizarTotales();
+});
+</script>
+</body>
+</html>

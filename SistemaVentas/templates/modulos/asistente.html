@@ -1,0 +1,67 @@
+<!-- ========================================
+     ASISTENTE VIRTUAL CANCI
+======================================== -->
+
+<!-- Botón flotante para abrir el chat de Canci -->
+<button
+    class="assistant-button"
+    id="assistant-button"
+    type="button"
+    aria-label="Abrir asistente virtual Canci"
+    title="Hablar con Canci"
+>
+    <span class="assistant-face">C</span>
+    <span class="assistant-status" id="assistant-status"></span>
+</button>
+
+<!-- Ventana de conversación -->
+<section
+    class="assistant-panel"
+    id="assistant-panel"
+    aria-label="Asistente virtual Canci"
+    hidden
+>
+    <!-- Encabezado -->
+    <header class="assistant-header">
+        <div class="assistant-avatar">C</div>
+
+        <div class="assistant-info">
+            <h2>Canci</h2>
+            <p>Tu asistente virtual</p>
+        </div>
+
+        <button
+            type="button"
+            class="assistant-close"
+            id="assistant-close"
+            aria-label="Cerrar asistente"
+        >
+            ×
+        </button>
+    </header>
+
+    <!-- Conversación -->
+    <div class="assistant-messages" id="assistant-messages">
+        <div class="assistant-message assistant-message-bot">
+            ¡Hola! 👋 Soy Canci, tu asistente virtual de CervezaControl.
+            <br><br>
+            ¿En qué te puedo ayudar hoy?
+        </div>
+    </div>
+
+    <!-- Campo para escribir -->
+    <form class="assistant-form" id="assistant-form">
+        <input
+            type="text"
+            id="assistant-input"
+            placeholder="Escribe tu pregunta..."
+            autocomplete="off"
+            aria-label="Escribe tu pregunta"
+            required
+        >
+
+        <button type="submit" id="assistant-send">
+            Enviar
+        </button>
+    </form>
+</section>

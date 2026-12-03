@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos faltantes</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #9fb2cc;
+            color: #ffffff;
+        }
+
+        .pagina {
+            padding: 40px 4.4%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .encabezado h1 {
+            margin: 0 0 16px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .encabezado p {
+            margin: 0 0 16px;
+            font-size: 14px;
+            color: #f1f1f1;
+        }
+
+        .acciones {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 9px 19px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-reporte {
+            color: white;
+            background: #8bc34a;
+        }
+
+        .btn-reporte:hover {
+            background: #7cb342;
+        }
+
+        .btn-regresar {
+            color: #333;
+            background: #e5e7eb;
+        }
+
+        .btn-regresar:hover {
+            background: #d1d5db;
+        }
+
+        .panel {
+            flex: 1;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            background: #e6d0be;
+            border: 2px solid #f4a261;
+            border-radius: 6px;
+        }
+
+        .tabla-contenedor {
+            flex: 1;
+            overflow: auto;
+            background: white;
+            border: 1px solid #ffffff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            color: black;
+            font-size: 12px;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            padding: 7px 8px;
+            background: #d9d9d9;
+            color: #333;
+            border: 1px solid #444;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 8px;
+            border: 1px solid #666;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        tbody tr:hover {
+            background: #f3f6fa;
+        }
+
+        .estado {
+            margin: 0 0 10px;
+            padding: 10px;
+            border-radius: 5px;
+            background: #ffffff;
+            color: #333;
+            font-size: 13px;
+        }
+
+        .estado.error {
+            color: #a61b1b;
+            border: 1px solid #e57373;
+        }
+
+        .estado.vacio {
+            color: #526273;
+            text-align: center;
+        }
+
+        .cantidad-cero {
+            font-weight: bold;
+            color: #c62828;
+        }
+
+        .pie {
+            margin-top: 10px;
+            color: #f1f1f1;
+            font-size: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .pagina {
+                padding: 25px 4%;
+            }
+
+            .encabezado h1 {
+                font-size: 21px;
+            }
+
+            .panel {
+                min-height: 300px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .pagina {
+                padding: 0;
+            }
+
+            .acciones,
+            .pie {
+                display: none;
+            }
+
+            .encabezado p {
+                color: black;
+            }
+
+            .panel {
+                border: none;
+                padding: 0;
+            }
+
+            .tabla-contenedor {
+                overflow: visible;
+                border: none;
+            }
+
+            table {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="pagina">
+        <header class="encabezado">
+            <h1>PRODUCTOS FALTANTES</h1>
+            <p id="subtitulo">Productos con cantidad en 0</p>
+        </header>
+
+        <div class="acciones">
+            <button type="button" class="btn btn-reporte" id="btn-reporte">
+                Generar reporte PDF
+            </button>
+
+            <button type="button" class="btn btn-regresar" id="btn-regresar">
+                Regresar al inventario
+            </button>
+        </div>
+
+        <div id="mensaje" class="estado" role="status" aria-live="polite" hidden></div>
+
+        <section class="panel">
+            <div class="tabla-contenedor">
+                <table id="tabla-faltantes">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Marca</th>
+                            <th>Cantidad</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla">
+                        <tr>
+                            <td colspan="5">Cargando productos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="pie" id="pie-tabla">
+            Cargando inventario...
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const cuerpoTabla = document.getElementById("cuerpo-tabla");
+            const mensaje = document.getElementById("mensaje");
+            const subtitulo = document.getElementById("subtitulo");
+            const pieTabla = document.getElementById("pie-tabla");
+            const botonReporte = document.getElementById("btn-reporte");
+            const botonRegresar = document.getElementById("btn-regresar");
+
+            let productosFaltantes = [];
+
+            function mostrarMensaje(texto, tipo = "") {
+                mensaje.textContent = texto;
+                mensaje.className = "estado" + (tipo ? " " + tipo : "");
+                mensaje.hidden = false;
+            }
+
+            function ocultarMensaje() {
+                mensaje.hidden = true;
+            }
+
+            function crearCelda(fila, valor) {
+                const celda = document.createElement("td");
+                celda.textContent = valor ?? "";
+                fila.appendChild(celda);
+                return celda;
+            }
+
+            async function cargarProductos() {
+                cuerpoTabla.replaceChildren();
+
+                const filaCarga = document.createElement("tr");
+                const celdaCarga = document.createElement("td");
+                celdaCarga.colSpan = 5;
+                celdaCarga.textContent = "Cargando productos...";
+                filaCarga.appendChild(celdaCarga);
+                cuerpoTabla.appendChild(filaCarga);
+
+                try {
+                    const respuesta = await fetch("/api/inventario/productos", {
+                        method: "GET",
+                        headers: {
+                            "Accept": "application/json"
+                        },
+                        cache: "no-store"
+                    });
+
+                    const resultado = await respuesta.json();
+
+                    if (!respuesta.ok) {
+                        throw new Error(
+                            resultado.error || "No se pudieron consultar los productos."
+                        );
+                    }
+
+                    const productos = Array.isArray(resultado.productos)
+                        ? resultado.productos
+                        : [];
+
+                    // Mostrar únicamente productos cuya cantidad sea cero o menor.
+                    productosFaltantes = productos.filter(producto => {
+                        const cantidad = Number(producto.cantidad);
+                        return Number.isFinite(cantidad) && cantidad <= 0;
+                    });
+
+                    cuerpoTabla.replaceChildren();
+
+                    subtitulo.textContent =
+                        `Productos con cantidad en 0: ${productosFaltantes.length}`;
+
+                    if (productosFaltantes.length === 0) {
+                        const fila = document.createElement("tr");
+                        const celda = document.createElement("td");
+                        celda.colSpan = 5;
+                        celda.textContent = "No hay productos faltantes.";
+                        celda.style.textAlign = "center";
+                        fila.appendChild(celda);
+                        cuerpoTabla.appendChild(fila);
+                    } else {
+                        productosFaltantes.forEach(producto => {
+                            const fila = document.createElement("tr");
+
+                            crearCelda(fila, producto.codigo);
+                            crearCelda(fila, producto.nombre);
+                            crearCelda(fila, producto.marca);
+
+                            const celdaCantidad = crearCelda(
+                                fila,
+                                producto.cantidad
+                            );
+                            celdaCantidad.classList.add("cantidad-cero");
+
+                            cuerpoTabla.appendChild(fila);
+                        });
+                    }
+
+                    pieTabla.textContent =
+                        `Total de productos faltantes: ${productosFaltantes.length}`;
+
+                    ocultarMensaje();
+
+                } catch (error) {
+                    cuerpoTabla.replaceChildren();
+
+                    const fila = document.createElement("tr");
+                    const celda = document.createElement("td");
+                    celda.colSpan = 5;
+                    celda.textContent = "No se pudo cargar el inventario.";
+                    fila.appendChild(celda);
+                    cuerpoTabla.appendChild(fila);
+
+                    mostrarMensaje(
+                        error.message || "Error al consultar el inventario.",
+                        "error"
+                    );
+
+                    pieTabla.textContent = "No se pudo consultar la información.";
+                }
+            }
+
+            function escaparHTML(valor) {
+                return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                })[caracter]);
+            }
+
+            async function generarPDF() {
+                if (productosFaltantes.length === 0) {
+                    mostrarMensaje(
+                        "No hay productos faltantes para generar el reporte."
+                    );
+                    return;
+                }
+                
+                botonReporte.disabled = true;
+                botonReporte.textContent = "Generando PDF...";
+                
+                try {
+                    if (!window.pywebview?.api) {
+                        throw new Error(
+                            "Abre el sistema desde PyWebView para guardar el PDF."
+                        );
+                    }
+
+                    const resultado = await window.pywebview.api.exportar_faltantes_pdf(
+                        JSON.stringify(productosFaltantes)
+                    );
+
+                    if (resultado.error) {
+                        throw new Error(resultado.error);
+                    }
+
+                    if (resultado.cancelado) {
+                        mostrarMensaje("Se canceló el guardado del PDF.");
+                        return;
+                    }
+                    
+                    mostrarMensaje(
+                        "¡Reporte de productos faltantes guardado correctamente!"
+                    );
+                
+                } catch (error) {
+                    console.error(error);
+                    
+                    mostrarMensaje(
+                        error.message || "No se pudo generar el PDF.",
+                        "error"
+                    );
+
+                } finally {
+                    botonReporte.disabled = false;
+                    botonReporte.textContent = "Generar reporte PDF";
+                }
+            }
+
+            botonReporte.addEventListener("click", generarPDF);
+
+            botonRegresar.addEventListener("click", () => {
+                window.location.href = "/?seccion=inventario";
+            });
+
+            cargarProductos();
+        });
+    </script>
+
+</body>
+</html>

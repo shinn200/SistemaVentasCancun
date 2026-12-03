@@ -1,0 +1,29 @@
+# Entornos virtuales y caché de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Secretos y variables de entorno
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Bases de datos locales y respaldos
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.dump
+
+# Archivos del sistema y temporales
+desktop.ini
+Thumbs.db
+*.log
+build/
+dist/
+*.spec

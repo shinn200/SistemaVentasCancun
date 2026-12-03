@@ -1,0 +1,208 @@
+
+<section class="module-view inventory-view" id="inventario-view" hidden>
+
+    <!-- BANNER PRINCIPAL -->
+    <header class="inventory-banner">
+        <div class="inventory-banner-icon">
+            <img
+                src="{{ url_for('static', filename='img/inventario1.png') }}"
+                alt="Icono de inventario"
+            >
+        </div>
+
+        <div class="inventory-banner-text">
+            <h1>Inventario</h1>
+            <p>Controla tus productos, existencias y precios</p>
+        </div>
+    </header>
+
+    <!-- ENCABEZADO DE LA SECCIÓN -->
+    <section class="inventory-content">
+
+        <div class="inventory-section-heading">
+            <div>
+                <h2>Gestión de inventario</h2>
+                <p>Selecciona una opción para administrar tus productos.</p>
+            </div>
+        </div>
+
+        <!-- OPCIONES PRINCIPALES -->
+        <div class="inventory-actions-grid">
+
+            <button
+                class="inventory-card"
+                type="button"
+                data-inventory-action="list"
+            >
+                <div class="inventory-card-image">
+                    <img
+                        src="{{ url_for('static', filename='img/inventario1.png') }}"
+                        alt="Inventario general"
+                    >
+                </div>
+                <div class="inventory-card-copy">
+                    <h3>Inventario general</h3>
+                    <p>Consulta y busca los productos registrados.</p>
+                </div>
+                <span class="inventory-card-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button
+                class="inventory-card"
+                type="button"
+                data-inventory-action="add"
+            >
+                <div class="inventory-card-image">
+                    <img
+                        src="{{ url_for('static', filename='img/inventario2.png') }}"
+                        alt="Ingresar productos"
+                    >
+                </div>
+                <div class="inventory-card-copy">
+                    <h3>Ingresar productos</h3>
+                    <p>Registra productos nuevos en el sistema.</p>
+                </div>
+                <span class="inventory-card-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button
+                class="inventory-card"
+                type="button"
+                data-inventory-action="alerts"
+            >
+                <div class="inventory-card-image">
+                    <img
+                        src="{{ url_for('static', filename='img/inventario3.png') }}"
+                        alt="Productos faltantes"
+                    >
+                </div>
+                <div class="inventory-card-copy">
+                    <h3>Productos faltantes</h3>
+                    <p>Identifica los productos con existencias bajas.</p>
+                </div>
+                <span class="inventory-card-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button
+                class="inventory-card"
+                type="button"
+                data-inventory-action="waste"
+            >
+                <div class="inventory-card-image">
+                    <img
+                        src="{{ url_for('static', filename='img/inventario4.png') }}"
+                        alt="Merma para cambio"
+                    >
+                </div>
+                <div class="inventory-card-copy">
+                    <h3>Merma para cambio</h3>
+                    <p>Controla productos dañados o pendientes de cambio.</p>
+                </div>
+                <span class="inventory-card-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button
+                class="inventory-card"
+                type="button"
+                data-inventory-action="six-prices"
+            >
+                <div class="inventory-card-image">
+                    <img
+                        src="{{ url_for('static', filename='img/inventario5.png') }}"
+                        alt="Lista de precios por six"
+                    >
+                </div>
+                <div class="inventory-card-copy">
+                    <h3>Lista de precios por six</h3>
+                    <p>Consulta los precios de venta por six.</p>
+                </div>
+                <span class="inventory-card-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button
+                class="inventory-card"
+                type="button"
+                data-inventory-action="prices"
+            >
+                <div class="inventory-card-image">
+                    <img
+                        src="{{ url_for('static', filename='img/inventario6.png') }}"
+                        alt="Precios y descuentos"
+                    >
+                </div>
+                <div class="inventory-card-copy">
+                    <h3>Precios y descuentos</h3>
+                    <p>Consulta los precios, ofertas y descuentos.</p>
+                </div>
+                <span class="inventory-card-arrow" aria-hidden="true">›</span>
+            </button>
+
+        </div>
+
+        <!-- OPCIONES SECUNDARIAS -->
+        <div class="inventory-secondary-grid">
+
+            <button
+                class="inventory-card inventory-secondary-card"
+                type="button"
+                data-inventory-action="taxes"
+            >
+                <div class="inventory-card-image">
+                    <img
+                        src="{{ url_for('static', filename='img/inventario7.png') }}"
+                        alt="Impuestos"
+                    >
+                </div>
+                <div class="inventory-card-copy">
+                    <h3>Impuestos</h3>
+                    <p>Consulta la información relacionada con los impuestos.</p>
+                </div>
+                <span class="inventory-card-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button
+                class="inventory-card inventory-secondary-card"
+                type="button"
+                data-inventory-action="export"
+            >
+                <div class="inventory-card-image">
+                    <img
+                        src="{{ url_for('static', filename='img/inventario8.png') }}"
+                        alt="Exportar inventario"
+                    >
+                </div>
+                <div class="inventory-card-copy">
+                    <h3>Exportar inventario</h3>
+                    <p>Prepara la información del inventario para exportarla.</p>
+                </div>
+                <span class="inventory-card-arrow" aria-hidden="true">›</span>
+            </button>
+
+        </div>
+
+        <!-- MENSAJES DEL MÓDULO -->
+        <div
+            class="inventory-feedback"
+            id="inventory-feedback"
+            role="status"
+            aria-live="polite"
+            hidden
+        ></div>
+
+        <!-- ÁREA DE TRABAJO -->
+        <section class="inventory-workspace" id="inventory-workspace">
+            <div class="inventory-workspace-content">
+                <div class="inventory-workspace-icon" aria-hidden="true">
+                </div>
+
+                <h3>Panel de inventario</h3>
+
+                <p>
+                    Selecciona una opción para consultar o administrar
+                    los productos de tu negocio.
+                </p>
+            </div>
+        </section>
+
+    </section>
+</section>

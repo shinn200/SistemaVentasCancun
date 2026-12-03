@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de precios por six</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 28px 32px;
+            font-family: Arial, sans-serif;
+            background: #9fb2cc;
+            color: #173653;
+        }
+
+        .barra-superior {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        input[type="search"] {
+            width: 260px;
+            max-width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #333;
+            background: #f5f5f5;
+            color: #111;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-regresar {
+            background: #173b59;
+            color: white;
+        }
+
+        .btn-exportar {
+            background: #8fd14f;
+            color: white;
+        }
+
+        .btn-regresar:hover {
+            background: #102c43;
+        }
+
+        .btn-exportar:hover {
+            background: #78b938;
+        }
+
+        h1 {
+            margin: 10px 0;
+            font-size: 25px;
+        }
+
+        #contador {
+            margin: 16px 0;
+            color: #173653;
+        }
+
+        .panel {
+            min-height: 300px;
+            padding: 12px;
+            overflow: auto;
+            background: #e6d0be;
+            border: 2px solid #f4a261;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #d9d9d9;
+            color: #111;
+        }
+
+        th, td {
+            padding: 13px 10px;
+            border: 1px solid #555;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #a9bdd5;
+            color: white;
+            text-align: center;
+        }
+
+        tbody tr:hover {
+            background: #c5d5e8;
+        }
+
+        .vacio {
+            padding: 25px;
+            text-align: center;
+            color: #555;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+                color: black;
+            }
+
+            .barra-superior {
+                display: none;
+            }
+
+            .panel {
+                min-height: 0;
+                overflow: visible;
+                padding: 0;
+                border: none;
+                background: white;
+            }
+
+            table {
+                width: 100%;
+                font-size: 10px;
+                background: white;
+            }
+
+            th, td {
+                padding: 7px 5px;
+                white-space: normal;
+            }
+
+            th {
+                background: #ddd !important;
+                color: black !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            h1 {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="barra-superior">
+        <button class="btn-regresar" id="btn-regresar">
+            ← Regresar al inventario
+        </button>
+
+        <input
+            type="search"
+            id="buscar"
+            placeholder="Buscar código, nombre, marca..."
+            autocomplete="off"
+        >
+
+        <button class="btn-exportar" id="btn-exportar">
+            Exportar PDF
+        </button>
+    </div>
+
+    <h1>LISTA DE PRECIOS POR SIX</h1>
+
+    <p id="contador">Cargando productos...</p>
+
+    <div class="panel">
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Marca</th>
+                    <th>Precio por six</th>
+                    <th>Oferta</th>
+                    <th>Descuento</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-productos">
+                <tr>
+                    <td colspan="7" class="vacio">Cargando...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const tabla = document.getElementById("tabla-productos");
+            const buscar = document.getElementById("buscar");
+            const contador = document.getElementById("contador");
+
+            let productos = [];
+
+            function textoSeguro(valor) {
+                return String(valor ?? "");
+            }
+
+            function dibujarTabla() {
+                const filtro = buscar.value.trim().toLowerCase();
+
+                const filtrados = productos.filter(p => {
+                    const contenido = [
+                        p.codigo,
+                        p.nombre,
+                        p.marca,
+                        p.precio_six,
+                        p.oferta,
+                        p.descuento
+                    ].map(textoSeguro).join(" ").toLowerCase();
+
+                    return contenido.includes(filtro);
+                });
+
+                tabla.replaceChildren();
+
+                contador.textContent =
+                    `Productos con precio por six: ${filtrados.length}`;
+
+                if (filtrados.length === 0) {
+                    const fila = document.createElement("tr");
+                    const celda = document.createElement("td");
+
+                    celda.colSpan = 7;
+                    celda.className = "vacio";
+                    celda.textContent = "No se encontraron productos.";
+
+                    fila.appendChild(celda);
+                    tabla.appendChild(fila);
+                    return;
+                }
+
+                filtrados.forEach(p => {
+                    const fila = document.createElement("tr");
+
+                    const valores = [
+                        p.codigo,
+                        p.nombre,
+                        p.marca,
+                        Number(p.precio_six || 0).toLocaleString("es-MX", {
+                            style: "currency",
+                            currency: "MXN"
+                        }),
+                        p.oferta || "Sin oferta",
+                        `${Number(p.descuento || 0)}%`
+                    ];
+
+                    valores.forEach(valor => {
+                        const celda = document.createElement("td");
+                        celda.textContent = textoSeguro(valor);
+                        fila.appendChild(celda);
+                    });
+
+                    tabla.appendChild(fila);
+                });
+            }
+
+            async function cargarProductos() {
+                try {
+                    const respuesta = await fetch(
+                        "/api/inventario/precios-six"
+                    );
+
+                    const datos = await respuesta.json();
+
+                    if (!respuesta.ok) {
+                        throw new Error(
+                            datos.error || "No se pudieron cargar los productos."
+                        );
+                    }
+
+                    productos = datos.productos || [];
+                    dibujarTabla();
+                } catch (error) {
+                    console.error(error);
+                    contador.textContent = "Error al cargar los productos.";
+
+                    tabla.innerHTML = `
+                        <tr>
+                            <td colspan="7" class="vacio">
+                                No se pudo consultar la base de datos.
+                                Comprueba que la aplicación esté iniciada.
+                            </td>
+                        </tr>`;
+                }
+            }
+
+            buscar.addEventListener("input", dibujarTabla);
+
+            document.getElementById("btn-exportar")
+                .addEventListener("click", async () => {
+
+                const boton = document.getElementById("btn-exportar");
+
+               if (productos.length === 0) {
+                   alert("No hay productos para exportar.");
+                   return;
+                }
+
+                if (!window.pywebview?.api) {
+                    alert("Abre el sistema desde PyWebView para exportar el PDF.");
+                    return;
+                }
+
+                boton.disabled = true;
+                boton.textContent = "Generando PDF...";
+
+                try {
+                    const resultado =
+                        await window.pywebview.api.exportar_precios_six(
+                           JSON.stringify(productos)
+                        );
+
+                    if (resultado.error) {
+                        throw new Error(resultado.error);
+                    }
+
+                    if (resultado.cancelado) {
+                        alert("Se canceló el guardado del PDF.");
+                        return;
+                    }
+
+                    alert("Lista de precios por six exportada correctamente.");
+
+                } catch (error) {
+                    console.error("Error al exportar:", error);
+                    alert(error.message || "No se pudo exportar el PDF.");
+
+                } finally {
+                    boton.disabled = false;
+                    boton.textContent = "Exportar PDF";
+                }
+            });
+            document.getElementById("btn-regresar")
+                .addEventListener("click", () => {
+                    window.location.href = "/?seccion=inventario";
+                });
+
+            cargarProductos();
+        });
+    </script>
+</body>
+</html>

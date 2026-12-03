@@ -1,0 +1,391 @@
+/* ==========================================
+   SISTEMA DE VENTAS - CANCÚN
+   Ingreso de productos
+   Diseño original modernizado
+========================================== */
+
+:root {
+    --inventory-bg: #afc1d8;
+    --inventory-panel: #d9c7b8;
+    --inventory-orange: #ff9b43;
+    --inventory-blue: #1685ef;
+    --inventory-dark: #172b45;
+    --inventory-green: #35ae50;
+    --inventory-white: #ffffff;
+    --inventory-border: #a5a5a5;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: var(--inventory-bg);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--inventory-bg);
+    color: var(--inventory-dark);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* Contenedor general */
+
+.inventory-add-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 25px 32px 22px;
+}
+
+/* Encabezado */
+
+.inventory-add-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.inventory-add-header h2 {
+    margin: 0 0 6px;
+    color: #142b48;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+}
+
+.inventory-add-header p {
+    margin: 0;
+    color: #344d6b;
+    font-size: 14px;
+}
+
+.inventory-add-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    border: 1px solid rgba(255, 155, 67, 0.6);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.35);
+    font-size: 29px;
+}
+
+/* Encabezado de fecha y empleado.
+   Se aplica si estos campos están dentro del formulario. */
+
+.inventory-add-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.inventory-add-meta label {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+/* Formulario principal */
+
+#inventory-product-form {
+    width: 100%;
+    padding: 24px;
+    border: 1px solid var(--inventory-orange);
+    border-radius: 12px;
+    background: var(--inventory-panel);
+    box-shadow: 0 8px 20px rgba(37, 55, 76, 0.08);
+}
+
+/* Cuadrícula adaptable */
+
+.inventory-add-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px 24px;
+}
+
+/* Etiquetas */
+
+.inventory-add-grid label {
+    display: grid;
+    grid-template-columns: minmax(110px, 145px) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    color: #172b45;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+/* Campos */
+
+.inventory-add-grid input:not([type="file"]) {
+    width: 100%;
+    min-width: 0;
+    height: 39px;
+    padding: 8px 11px;
+    border: 1px solid #a4a4a4;
+    border-radius: 5px;
+    outline: none;
+    background: var(--inventory-white);
+    color: var(--inventory-dark);
+    font-family: inherit;
+    font-size: 14px;
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.inventory-add-grid input:not([type="file"]):hover {
+    border-color: #6f91b7;
+}
+
+.inventory-add-grid input:not([type="file"]):focus {
+    border-color: var(--inventory-blue);
+    box-shadow: 0 0 0 3px rgba(22, 133, 239, 0.18);
+}
+
+.inventory-add-grid input::placeholder {
+    color: #8793a2;
+}
+
+.inventory-add-grid input[readonly] {
+    background: #edf3fb;
+    border-color: #8baed5;
+    color: #0759bc;
+    font-weight: 750;
+}
+
+/* Oferta y descuento: compatibles con input normal
+   o con checkbox si decides activarlos en el HTML */
+
+.inventory-add-grid label:has(input[type="checkbox"]) {
+    grid-template-columns: minmax(110px, 145px) minmax(0, 1fr);
+}
+
+.inventory-add-grid input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--inventory-blue);
+    cursor: pointer;
+}
+
+/* Fotografía */
+
+.inventory-add-photo {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(110px, 145px) minmax(0, 1fr) !important;
+    align-items: start !important;
+    padding: 17px;
+    border: 1px dashed #e58b3d;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.inventory-add-photo input[type="file"] {
+    width: 100%;
+    min-width: 0;
+    padding: 7px;
+    border: 1px solid #a4a4a4;
+    border-radius: 5px;
+    background: #fff;
+    color: #344d6b;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.inventory-add-photo input[type="file"]::file-selector-button {
+    margin-right: 10px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 4px;
+    background: #e5effb;
+    color: #175a9e;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#inventory-photo-preview {
+    grid-column: 2;
+    width: 120px;
+    height: 120px;
+    margin-top: 10px;
+    padding: 6px;
+    object-fit: contain;
+    border: 1px solid #bdcbd9;
+    border-radius: 8px;
+    background: #fff;
+}
+
+#inventory-photo-preview[hidden],
+#inventory-form-message[hidden] {
+    display: none;
+}
+
+/* Mensajes */
+
+#inventory-form-message {
+    margin-top: 18px;
+    padding: 12px 15px;
+    border: 1px solid #a9c8e8;
+    border-radius: 7px;
+    background: #edf6ff;
+    color: #17416b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Acciones */
+
+.inventory-add-buttons {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 23px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(90, 90, 90, 0.15);
+}
+
+.inventory-add-buttons button {
+    min-width: 115px;
+    min-height: 40px;
+    padding: 10px 17px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+.inventory-add-buttons button:hover {
+    transform: translateY(-1px);
+}
+
+.inventory-add-buttons button:active {
+    transform: translateY(0);
+}
+
+#inventory-reset-button,
+#inventory-cancel-button {
+    border-color: #c3ccd6;
+    background: #eef2f7;
+    color: #263b55;
+}
+
+#inventory-reset-button:hover,
+#inventory-cancel-button:hover {
+    background: #dce6f1;
+}
+
+#inventory-save-button {
+    background: var(--inventory-green);
+    color: white;
+    box-shadow: 0 3px 8px rgba(30, 110, 53, 0.15);
+}
+
+#inventory-save-button:hover {
+    background: #278f40;
+    box-shadow: 0 5px 12px rgba(30, 110, 53, 0.22);
+}
+
+#inventory-save-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+/* Pantallas medianas */
+
+@media (max-width: 900px) {
+    .inventory-add-page {
+        padding: 22px;
+    }
+
+    #inventory-product-form {
+        padding: 20px;
+    }
+
+    .inventory-add-grid {
+        gap: 17px;
+    }
+
+    .inventory-add-grid label {
+        grid-template-columns: minmax(95px, 120px) minmax(0, 1fr);
+        gap: 9px;
+    }
+}
+
+/* Pantallas estrechas */
+
+@media (max-width: 650px) {
+    .inventory-add-page {
+        padding: 16px;
+    }
+
+    .inventory-add-header h2 {
+        font-size: 22px;
+    }
+
+    .inventory-add-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 24px;
+    }
+
+    #inventory-product-form {
+        padding: 16px;
+        border-radius: 9px;
+    }
+
+    .inventory-add-grid,
+    .inventory-add-meta {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .inventory-add-grid {
+        gap: 17px;
+    }
+
+    .inventory-add-grid label,
+    .inventory-add-photo,
+    .inventory-add-meta label {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 7px;
+    }
+
+    .inventory-add-photo {
+        grid-column: auto;
+    }
+
+    #inventory-photo-preview {
+        grid-column: 1;
+    }
+
+    .inventory-add-buttons {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .inventory-add-buttons button {
+        width: 100%;
+    }
+}

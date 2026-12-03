@@ -1,0 +1,750 @@
+<!-- ==========================================
+     MODULO DE ESTADISTICAS
+========================================== -->
+
+<section class="module-view statistics-view"
+         id="estadisticas-view"
+         hidden>
+
+    <!-- ENCABEZADO VERDE -->
+    <header class="statistics-banner">
+        <div class="statistics-banner-title">
+            <span class="statistics-banner-icon">
+                <img
+                    src="{{ url_for('static', filename='img/estadisticas.png') }}"
+                    alt="Estadísticas"
+                >
+            </span>
+            <div>
+                <h2>ESTADÍSTICAS</h2>
+                <p>Analiza el desempeño de tu negocio</p>
+            </div>
+        </div>
+
+        <div class="statistics-date">
+            <label for="statistics-period">Periodo:</label>
+            <select id="statistics-period">
+                <option value="today" selected>Hoy</option>
+                <option value="week">Esta semana</option>
+                <option value="month">Este mes</option>
+            </select>
+        </div>
+
+        {% if session.get("rol") == "admin" %}
+        <button
+            type="button"
+            id="reset-all-data-button"
+            class="reset-month-button"
+            style="background:#b42318;color:#fff;border-color:#b42318;">
+            Reinicio de ventas
+        </button>
+        {% endif %}
+    </header>
+
+    <!-- INDICADORES PRINCIPALES -->
+    <div class="statistics-kpi-grid">
+
+        <article class="statistics-kpi">
+            <div class="kpi-icon kpi-blue kpi-total-sales-icon">
+                <img src="{{ url_for('static', filename='img/total de ventas.png') }}" alt="Total de ventas">
+            </div>
+            <div class="kpi-content">
+                <span>Total de ventas</span>
+                <strong data-stat="revenue">$0.00</strong>
+                <small>Ingresos del periodo</small>
+            </div>
+        </article>
+
+        <article class="statistics-kpi">
+            <div class="kpi-icon kpi-green">
+                <img src="{{ url_for('static', filename='img/estadisticas3.png') }}" alt="Ventas de contado">
+            </div>
+            <div class="kpi-content">
+                <span>Ventas de contado</span>
+                <strong data-stat="cash_sales">$0.00</strong>
+                <small>Pagos en efectivo</small>
+            </div>
+        </article>
+
+        <article class="statistics-kpi">
+            <div class="kpi-icon kpi-purple">
+                <img src="{{ url_for('static', filename='img/estadisticas2.png') }}" alt="Ventas con tarjeta">
+            </div>
+            <div class="kpi-content">
+                <span>Ventas con tarjeta</span>
+                <strong data-stat="card_sales">$0.00</strong>
+                <small>Pagos con tarjeta</small>
+            </div>
+        </article>
+
+        <article class="statistics-kpi statistics-count-kpi">
+            <div class="kpi-content">
+                <span>Ventas realizadas</span>
+                <div class="sales-count-split">
+                    <div>
+                        <img src="{{ url_for('static', filename='img/estadisticas4.png') }}" alt="Contado">
+                        <strong data-stat="cash_sales_count">0</strong>
+                        <small>Contado</small>
+                    </div>
+                    <div>
+                        <img src="{{ url_for('static', filename='img/estadisticas2.png') }}" alt="Tarjeta">
+                        <strong data-stat="card_sales_count">0</strong>
+                        <small>Tarjeta</small>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="statistics-kpi">
+            <div class="kpi-icon kpi-green kpi-daily-profit-icon">
+                <img src="{{ url_for('static', filename='img/estadisticas1.png') }}" alt="Ganancia total del día">
+            </div>
+            <div class="kpi-content">
+                <span>Ganancia total del día</span>
+                <strong data-stat="total_profit">$0.00</strong>
+                <small>Ganancia del periodo</small>
+            </div>
+        </article>
+
+    </div>
+
+    <!-- RESUMEN FINANCIERO DEL INVENTARIO -->
+    <div class="statistics-main-grid">
+
+        <article class="statistics-panel projection-panel expected-sales-panel">
+            <div class="statistics-panel-heading">
+                <span class="panel-icon projection-icon-blue"><img src="{{ url_for('static', filename='img/total de ventas esperado.png') }}" alt=""></span>
+                <div><h3>Total de ventas esperado</h3></div>
+            </div>
+            <div class="projection-value projection-blue">
+                <strong data-stat="potential_unit">$0.00</strong> <b>(U)</b>
+                <small>Si todo se vende unitariamente</small>
+            </div>
+            <div class="projection-value projection-purple">
+                <strong data-stat="potential_six">$0.00</strong> <b>(Six)</b>
+                <small>Si se vende por six</small>
+            </div>
+        </article>
+
+        <article class="statistics-panel projection-panel estimated-sales-panel">
+            <div class="statistics-panel-heading">
+                <span class="panel-icon projection-icon-gold"><img src="{{ url_for('static', filename='img/Ganancia estimada por ventas.png') }}" alt=""></span>
+                <div><h3>Ganancia estimada por ventas</h3></div>
+            </div>
+            <div class="projection-value projection-green">
+                <strong data-stat="estimated_unit">$0.00</strong> <b>(U)</b>
+                <small>Si todo se vende unitariamente</small>
+            </div>
+            <div class="projection-value projection-purple">
+                <strong data-stat="estimated_six">$0.00</strong> <b>(Six)</b>
+                <small>Si se vende por six</small>
+            </div>
+        </article>
+
+        <div class="statistics-cost-stack">
+            <article class="statistics-panel compact-financial-card">
+                <span class="panel-icon projection-icon-gold"><img src="{{ url_for('static', filename='img/Costo del inventario.png') }}" alt=""></span>
+                <div>
+                    <h3>Costo del inventario</h3>
+                    <strong data-stat="cost_stock">$0.00</strong>
+                </div>
+            </article>
+            <article class="statistics-panel compact-financial-card expenses-financial-card">
+                <span class="panel-icon projection-icon-red"><img src="{{ url_for('static', filename='img/total de gastos fijos.png') }}" alt=""></span>
+                <div>
+                    <h3>Total de gastos fijos</h3>
+                    <strong data-stat="expenses">$0.00</strong>
+                </div>
+            </article>
+        </div>
+
+        <article class="statistics-panel projection-panel net-final-panel">
+            <div class="statistics-panel-heading">
+                <span class="panel-icon projection-icon-green"><img src="{{ url_for('static', filename='img/utilidad neta.png') }}" alt=""></span>
+                <div><h3>Utilidad neta final</h3></div>
+            </div>
+            <div class="net-final-values">
+                <div class="projection-value projection-green">
+                    <strong data-stat="net_unit">$0.00</strong> <b>(U)</b>
+                    <small>Si todo se vende unitariamente</small>
+                </div>
+                <div class="projection-value projection-purple">
+                    <strong data-stat="net_six">$0.00</strong> <b>(Six)</b>
+                    <small>Si se vende por six</small>
+                </div>
+            </div>
+        </article>
+
+    </div>
+
+    <!-- DETALLE FINANCIERO Y SEGUIMIENTO -->
+    <div class="statistics-secondary-grid">
+
+
+        <!-- RECUPERACIÓN DE INVERSIÓN -->
+        <article class="statistics-panel investment-panel">
+            <div class="statistics-panel-heading">
+                <span class="panel-icon">
+                    <img src="{{ url_for('static', filename='img/estadisticas6.png') }}"
+                         alt="Recuperación de inversión">
+                </span>
+                <div>
+                    <h3>Recuperación de inversión</h3>
+                    <p>Seguimiento del capital invertido</p>
+                </div>
+            </div>
+
+            <div class="investment-content">
+                <div class="investment-chart"
+                     id="investment-chart"
+                     role="img"
+                     aria-label="0 por ciento de inversión recuperada">
+
+                    <div class="investment-chart-center">
+                        <strong data-stat="investment_percent">0%</strong>
+                        <span>Recuperado</span>
+                    </div>
+                </div>
+
+                <div class="investment-details">
+                    <span>Inversión acumulada</span>
+                    <strong data-stat="initial_investment">$0.00</strong>
+                    
+                    <div class="investment-legend">
+                        <div class="legend-item legend-recovered">
+                            <span>Recuperado</span>
+                            <strong data-stat="recovered">$0.00</strong>
+                        </div>
+
+                        <div class="legend-item legend-pending">
+                            <span>Por recuperar</span>
+                            <strong data-stat="pending">$0.00</strong>
+                        </div>
+
+                        <div class="legend-item legend-excess">
+                            <span>Ganancia excedente</span>
+                            <strong data-stat="excess_profit">$0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="investment-progress">
+                        <div id="investment-progress-bar"></div>
+                    </div>
+
+                    <small data-stat="investment_message">
+                        La inversión se calcula automáticamente.
+                    </small>
+                    
+                </div>
+            </div>
+
+            <!-- DESGLOSE DE GASTOS OPERATIVOS -->
+            <section class="investment-expenses" aria-labelledby="investment-expenses-title">
+                <div class="investment-expenses-heading">
+                    <span class="investment-expenses-icon">
+                        <img src="{{ url_for('static', filename='img/total de gastos fijos.png') }}" alt="">
+                    </span>
+                    <div>
+                        <h3 id="investment-expenses-title">Desglose de gastos operativos</h3>
+                        <p>Registro de los costos fijos del negocio</p>
+                    </div>
+                </div>
+                <div class="investment-expenses-table-wrap">
+                    <table class="investment-expenses-table">
+                        <thead><tr><th>Categoría</th><th>Monto</th></tr></thead>
+                        <tbody>
+                            <tr><td><span class="investment-expense-label"><img src="{{ url_for('static', filename='img/sueldo.png') }}" alt="">Sueldos (Empleados)</span></td><td><span data-expense="sueldos">$0.00</span></td></tr>
+                            <tr><td><span class="investment-expense-label"><img src="{{ url_for('static', filename='img/renta.png') }}" alt="">Renta del local</span></td><td><span data-expense="renta">$0.00</span></td></tr>
+                            <tr><td><span class="investment-expense-label"><img src="{{ url_for('static', filename='img/agua.png') }}" alt="">Agua</span></td><td><span data-expense="agua">$0.00</span></td></tr>
+                            <tr><td><span class="investment-expense-label"><img src="{{ url_for('static', filename='img/luz.png') }}" alt="">Luz</span></td><td><span data-expense="luz">$0.00</span></td></tr>
+                            <tr><td><span class="investment-expense-label"><img src="{{ url_for('static', filename='img/Internet.png') }}" alt="">Internet</span></td><td><span data-expense="internet">$0.00</span></td></tr>
+                            <tr><td><span class="investment-expense-label"><img src="{{ url_for('static', filename='img/boton para gastos fijos.png') }}" alt="">Otros gastos</span></td><td><span data-expense="otros">$0.00</span></td></tr>
+                        </tbody>
+                        <tfoot><tr><th>Total de gastos</th><th><span data-expense-total>$0.00</span></th></tr></tfoot>
+                    </table>
+                </div>
+            </section>
+
+        </article>
+
+        <!-- GANANCIAS -->
+        <article class="statistics-panel profit-panel not-recovered"
+                 id="profit-panel">
+            
+            <div class="statistics-panel-heading">
+                <span class="panel-icon">
+                    <img src="{{ url_for('static', filename='img/estadisticas8.png') }}"
+                         alt="Ganancia de tu venta">
+                </span>
+                    
+                <div>
+                    <h3>Ganancia de tu venta</h3>
+                    <p id="profit-subtitle">Aún no se ha recuperado tu inversión</p>
+                </div>
+            </div>
+
+            <!-- AVISO: INVERSIÓN NO RECUPERADA -->
+            <div class="investment-warning" id="investment-warning">
+                <strong>
+                    Aún no obtienes ganancia porque no se ha recuperado tu inversión
+                </strong>
+
+                <span class="warning-profit">$0.00</span>
+            </div>
+
+            <!-- GANANCIA CUANDO YA SE RECUPERÓ LA INVERSIÓN -->
+            <div class="profit-highlight" id="profit-highlight">
+                <span>Ganancia neta</span>
+                <strong data-stat="net_profit">$0.00</strong>
+            </div>
+
+            <!-- DESGLOSE DE INVERSIÓN RECUPERADA -->
+            <div class="profit-recovery-details">
+                
+                <div class="profit-recovery-row">
+                    <span>Inversión recuperada</span>
+                    <strong data-stat="recovered">$0.00</strong>
+                </div>
+
+                <div class="profit-recovery-row profit-excess">
+                    <span>Ganancia excedente</span>
+                    <strong data-stat="excess_profit">$0.00</strong>
+                </div>
+
+            </div>
+
+            <div class="financial-row">
+                <span>Ingresos totales</span>
+                <strong data-stat="revenue">$0.00</strong>
+            </div>
+
+            <div class="financial-row investment-row">
+                <span>Inversión inicial</span>
+                <strong data-stat="initial_investment">$0.00</strong>
+            </div>
+
+            <div class="financial-row recovered-row">
+                <span>Ganancia neta</span>
+                <strong data-stat="net_profit">$0.00</strong>
+            </div>
+
+            <div class="financial-row extra-profit-row">
+                <span>Costo de productos vendidos</span>
+                <strong data-stat="cost_of_goods">$0.00</strong>
+            </div>
+
+            <div class="financial-row extra-profit-row">
+                <span>Gastos registrados</span>
+                <strong data-stat="expenses">$0.00</strong>
+            </div>
+
+        </article>
+
+        <!-- PÉRDIDAS -->
+        <article class="statistics-panel losses-panel">
+            <div class="statistics-panel-heading">
+                <span class="panel-icon losses-heading-icon">
+                    <img src="{{ url_for('static', filename='img/estadisticas7.png') }}"
+                         alt="Pérdidas del periodo">
+                </span>
+                <div>
+                    <h3>Pérdidas del periodo</h3>
+                    <p>Desglose de pérdidas registradas</p>
+                </div>
+            </div>
+
+            <div class="losses-chart-layout">
+
+                <div class="losses-chart"
+                     id="losses-chart"
+                     role="img"
+                     aria-label="Total de pérdidas: cero pesos">
+
+                    <div class="losses-chart-center">
+                        <strong data-stat="total_losses">$0.00</strong>
+                        <span>Total de pérdidas</span>
+                    </div>
+                </div>
+
+                <div class="losses-list">
+                    <div class="loss-row">
+                        <span class="loss-dot loss-theft"></span>
+                        <span>Robo</span>
+                        <strong data-loss="robo">$0.00</strong>
+                    </div>
+
+                    <div class="loss-row">
+                        <span class="loss-dot loss-waste"></span>
+                        <span>Otro</span>
+                        <strong data-loss="otro">$0.00</strong>
+                    </div>
+                    
+                    <div class="loss-row">
+                        <span class="loss-dot loss-expired"></span>
+                        <span>Daño</span>
+                        <strong data-loss="dano">$0.00</strong>
+                    </div>
+                    
+                    <div class="loss-row">
+                        <span class="loss-dot loss-other"></span>
+                        <span>Caducidad</span>
+                        <strong data-loss="caducidad">$0.00</strong>
+                    </div>
+                </div>
+
+            </div>
+        </article>
+
+
+    </div>
+
+    <!-- FILA INFERIOR -->
+    <div class="statistics-bottom-row">
+
+        <!-- PRODUCTOS MÁS VENDIDOS -->
+        <section class="statistics-card best-products-card">
+            <div class="statistics-card-heading">
+
+                <div class="statistics-heading-icon trophy-icon">
+                    <img src="{{ url_for('static', filename='img/estadisticas9.png') }}"
+                         alt="Productos más vendidos">
+                </div>
+
+                <div class="statistics-heading-text">
+                    <h2>Productos más vendidos</h2>
+                    <p>Clasificación según unidades vendidas</p>
+                </div>
+
+                <select id="top-products-limit"
+                        aria-label="Cantidad de productos">
+                    <option value="5">Top 5</option>
+                    <option value="10">Top 10</option>
+                </select>
+
+            </div>
+
+            <div id="best-products-list" class="best-products-list">
+                <p class="statistics-empty">
+                    Todavía no hay ventas registradas.
+                </p>
+            </div>
+        </section>
+
+        <!-- EXPORTAR REPORTES -->
+        <div class="statistics-export-area">
+            <button type="button"
+                    class="statistics-export-button"
+                    id="export-statistics-button">
+
+                <span class="statistics-export-icon">
+                    <img src="{{ url_for('static', filename='img/estadisticas10.png') }}"
+                         alt="Exportar reportes">
+                </span>
+
+                <span class="statistics-export-copy">
+                    <strong>Exportar reportes</strong>
+                    <small>Genera reportes en PDF o Excel.</small>
+                </span>
+
+                <span class="statistics-export-arrow" aria-hidden="true">›</span>
+            </button>
+        </div>
+
+        {% if session.get("rol") == "admin" %}
+        <div class="statistics-expenses-area">
+            <button type="button" class="statistics-expenses-button" id="open-fixed-expenses-button">
+                <span class="statistics-expenses-button-icon">
+                    <img src="{{ url_for('static', filename='img/boton para gastos fijos.png') }}" alt="">
+                </span>
+                <span class="statistics-expenses-button-copy">
+                    <strong>Gastos</strong>
+                    <small>Registra y consulta los gastos del negocio</small>
+                </span>
+                <span class="statistics-expenses-button-arrow" aria-hidden="true">›</span>
+            </button>
+        </div>
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+
+<!-- Modal de gastos fijos -->
+<div id="fixed-expenses-modal" class="fixed-expenses-modal" hidden>
+    <div class="fixed-expenses-dialog" role="dialog" aria-modal="true"
+         aria-labelledby="fixed-expenses-modal-title">
+        <div class="fixed-expenses-modal-header">
+            <span class="fixed-expenses-modal-icon">
+                <img src="{{ url_for('static', filename='img/total de gastos fijos.png') }}" alt="">
+            </span>
+            <div>
+                <h2 id="fixed-expenses-modal-title">Gastos del negocio</h2>
+                <p>Registra los importes que pagas por cada concepto</p>
+            </div>
+            <button type="button" class="fixed-expenses-close" id="close-fixed-expenses-button"
+                    aria-label="Cerrar">×</button>
+        </div>
+
+        <div class="fixed-expenses-info">
+            <strong>Importante:</strong> los importes se guardan en la base de datos.
+            Puedes volver a modificarlos cuando lo necesites.
+        </div>
+
+        <form id="fixed-expenses-form">
+            <div class="fixed-expenses-form-grid">
+                <label class="fixed-expense-field">
+                    <span><img src="{{ url_for('static', filename='img/sueldo.png') }}" alt="">Sueldos (Empleados)</span>
+                    <div class="fixed-expense-input-wrap"><b>$</b><input type="number" name="sueldos" min="0" step="0.01" value="0.00" required></div>
+                </label>
+                <label class="fixed-expense-field">
+                    <span><img src="{{ url_for('static', filename='img/renta.png') }}" alt="">Renta del local</span>
+                    <div class="fixed-expense-input-wrap"><b>$</b><input type="number" name="renta" min="0" step="0.01" value="0.00" required></div>
+                </label>
+                <label class="fixed-expense-field">
+                    <span><img src="{{ url_for('static', filename='img/agua.png') }}" alt="">Agua</span>
+                    <div class="fixed-expense-input-wrap"><b>$</b><input type="number" name="agua" min="0" step="0.01" value="0.00" required></div>
+                </label>
+                <label class="fixed-expense-field">
+                    <span><img src="{{ url_for('static', filename='img/luz.png') }}" alt="">Luz</span>
+                    <div class="fixed-expense-input-wrap"><b>$</b><input type="number" name="luz" min="0" step="0.01" value="0.00" required></div>
+                </label>
+                <label class="fixed-expense-field">
+                    <span><img src="{{ url_for('static', filename='img/Internet.png') }}" alt="">Internet</span>
+                    <div class="fixed-expense-input-wrap"><b>$</b><input type="number" name="internet" min="0" step="0.01" value="0.00" required></div>
+                </label>
+                <label class="fixed-expense-field">
+                    <span><img src="{{ url_for('static', filename='img/boton para gastos fijos.png') }}" alt="">Otros gastos</span>
+                    <div class="fixed-expense-input-wrap"><b>$</b><input type="number" name="otros" min="0" step="0.01" value="0.00" required></div>
+                </label>
+            </div>
+
+            <div class="fixed-expenses-total-preview">
+                <span>Total de gastos fijos</span>
+                <strong id="fixed-expenses-total-preview">$0.00</strong>
+            </div>
+
+            <p class="fixed-expenses-feedback" id="fixed-expenses-feedback" role="status"></p>
+
+            <div class="fixed-expenses-modal-actions">
+                <button type="button" class="fixed-expenses-cancel" id="cancel-fixed-expenses-button">Cancelar</button>
+                <button type="submit" class="fixed-expenses-save" id="save-fixed-expenses-button">
+                    Guardar gastos
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Estilos y animaciones exclusivos del modal de reinicio -->
+<style>
+    .modal-reinicio-ventas .modal-reinicio-pregunta {
+        color: #ffcf70;
+        text-align: center;
+        font-weight: 900;
+        letter-spacing: .4px;
+        margin: 18px 0 14px;
+        animation: preguntaReinicioParpadeo .85s steps(2, end) infinite;
+    }
+    @keyframes preguntaReinicioParpadeo {
+        0%, 49% { color: #ffcf70; opacity: 1; text-shadow: 0 0 12px rgba(255,190,80,.45); }
+        50%, 100% { color: #ff5252; opacity: .35; text-shadow: 0 0 16px rgba(255,50,50,.7); }
+    }
+    .modal-reinicio-campo {
+        display: flex; align-items: center; gap: 9px; width: 100%;
+        box-sizing: border-box; border: 1px solid #52627a; border-radius: 10px;
+        background: #101927; padding: 0 12px;
+    }
+    .modal-reinicio-campo:focus-within {
+        outline: 3px solid rgba(111,151,255,.55); border-color: #8baaff;
+    }
+    .modal-reinicio-campo input {
+        flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+        color: #fff; padding: 14px 0; font: inherit;
+    }
+    .modal-reinicio-ver {
+        border: 0; background: transparent; color: #b9c6d8;
+        cursor: pointer; padding: 7px;
+    }
+    .modal-reinicio-feedback {
+        min-height: 20px; margin: 9px 0 0; color: #ff7777; font-size: .9rem;
+    }
+    .modal-reinicio-ventas .modal-reinicio-btn-peligro:disabled {
+        opacity: .55; cursor: not-allowed;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .modal-reinicio-ventas .modal-reinicio-pregunta { animation: none; }
+    }
+</style>
+
+<!-- Modal flotante: Reinicio de ventas -->
+<div id="modalReinicioVentas" class="modal-reinicio-ventas" hidden>
+    <div class="modal-reinicio-contenido"
+         role="dialog" aria-modal="true"
+         aria-labelledby="tituloReinicioVentas">
+        <div class="modal-reinicio-icono" aria-hidden="true">⚠️</div>
+        <h2 id="tituloReinicioVentas">¿Reiniciar ventas?</h2>
+        <p class="modal-reinicio-subtitulo">Confirmación de acción administrativa</p>
+
+        <div class="modal-reinicio-aviso">
+            <strong>Atención: esta acción es irreversible.</strong>
+            <p>Se borrarán las ventas registradas, estadísticas, cierres de caja y mermas.</p>
+            <p>Se conservarán el inventario, el costo del inventario, la inversión acumulada y todos los usuarios.</p>
+        </div>
+
+        <h3 class="modal-reinicio-pregunta" id="preguntaReinicioAnimada">
+            ¿ESTÁ USTED SEGURO?
+        </h3>
+
+        <label for="contrasenaReinicioVentas">
+            Confirme con la contraseña de su cuenta de administrador:
+        </label>
+        <div class="modal-reinicio-campo">
+            <input type="password" id="contrasenaReinicioVentas"
+                   autocomplete="current-password"
+                   placeholder="Contraseña del administrador"
+                   aria-describedby="feedbackReinicioVentas">
+            <button type="button" id="mostrarContrasenaReinicio"
+                    class="modal-reinicio-ver" aria-label="Mostrar contraseña"
+                    aria-pressed="false">Mostrar</button>
+        </div>
+
+        <p id="feedbackReinicioVentas" class="modal-reinicio-feedback"
+           role="alert" aria-live="assertive"></p>
+
+        <div class="modal-reinicio-botones">
+            <button type="button" id="cancelarModalReinicio"
+                    class="modal-reinicio-btn-secundario">Cancelar</button>
+            <button type="button" id="confirmarModalReinicio"
+                    class="modal-reinicio-btn-peligro" disabled>
+                Reiniciar ventas
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const boton = document.getElementById("reset-all-data-button");
+    const modal = document.getElementById("modalReinicioVentas");
+    const input = document.getElementById("contrasenaReinicioVentas");
+    const btnConfirmar = document.getElementById("confirmarModalReinicio");
+    const btnCancelar = document.getElementById("cancelarModalReinicio");
+    const btnMostrar = document.getElementById("mostrarContrasenaReinicio");
+    const feedback = document.getElementById("feedbackReinicioVentas");
+
+    if (!boton || !modal || !input || !btnConfirmar ||
+        !btnCancelar || !btnMostrar || boton.dataset.listenerAdded === "true") return;
+
+    boton.dataset.listenerAdded = "true";
+
+    function reproducirAlerta() {
+        if (window.pywebview && window.pywebview.api) {
+            window.pywebview.api.reproducir_sonido_advertencia();
+        }
+    }
+
+    function abrirModal() {
+        input.value = "";
+        input.type = "password";
+        btnMostrar.textContent = "Mostrar";
+        btnMostrar.setAttribute("aria-label", "Mostrar contraseña");
+        btnMostrar.setAttribute("aria-pressed", "false");
+        feedback.textContent = "";
+        btnConfirmar.disabled = true;
+        modal.hidden = false;
+        reproducirAlerta();
+        window.setTimeout(() => input.focus(), 50);
+    }
+
+    function cerrarModal() {
+        
+        modal.hidden = true;
+        input.value = "";
+        input.type = "password";
+        feedback.textContent = "";
+        btnConfirmar.disabled = true;
+    }
+
+    boton.addEventListener("click", abrirModal);
+    btnCancelar.addEventListener("click", cerrarModal);
+
+    btnMostrar.addEventListener("click", () => {
+        const mostrar = input.type === "password";
+        input.type = mostrar ? "text" : "password";
+        btnMostrar.textContent = mostrar ? "Ocultar" : "Mostrar";
+        btnMostrar.setAttribute("aria-label", mostrar ? "Ocultar contraseña" : "Mostrar contraseña");
+        btnMostrar.setAttribute("aria-pressed", String(mostrar));
+        input.focus();
+    });
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) cerrarModal();
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !modal.hidden) cerrarModal();
+    });
+
+    input.addEventListener("input", () => {
+        feedback.textContent = "";
+        btnConfirmar.disabled = input.value.length === 0;
+    });
+
+    btnConfirmar.addEventListener("click", async () => {
+        const contrasena = input.value;
+        if (!contrasena) {
+            feedback.textContent = "Escribe la contraseña del administrador.";
+            input.focus();
+            return;
+        }
+
+        btnConfirmar.disabled = true;
+        btnCancelar.disabled = true;
+        btnMostrar.disabled = true;
+        const textoOriginal = boton.textContent;
+        boton.disabled = true;
+        boton.textContent = "Verificando y reiniciando...";
+
+        try {
+            const respuesta = await fetch("/api/admin/borrar-todos-datos", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ contrasena })
+            });
+
+            const textoRespuesta = await respuesta.text();
+            let resultado;
+            try {
+                resultado = JSON.parse(textoRespuesta);
+            } catch {
+                throw new Error("El servidor no respondió correctamente. Revisa la ruta Flask.");
+            }
+
+            if (!respuesta.ok) {
+                throw new Error(resultado.error || "No se pudo completar el reinicio.");
+            }
+
+            cerrarModal();
+            alert(resultado.mensaje || "Reinicio de ventas completado.");
+            window.location.reload();
+
+        } catch (error) {
+            feedback.textContent = error.message || "Ocurrió un error al reiniciar las ventas.";
+            input.value = "";
+            input.type = "password";
+            input.focus();
+
+        } finally {
+            boton.disabled = false;
+            boton.textContent = textoOriginal;
+            btnCancelar.disabled = false;
+            btnMostrar.disabled = false;
+            btnConfirmar.disabled = input.value.length === 0;
+        }
+    });
+})();
+</script>
+
+

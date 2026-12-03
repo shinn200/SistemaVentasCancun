@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistema de Ventas</title>
+
+    <!-- Estilos generales -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/base.css') }}">
+
+    <!-- Diseño de la aplicación -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/layout.css') }}">
+    
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/asistente.css') }}">
+
+    <!-- Estilos de los módulos -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/configuracion.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/ventas.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/inventario.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/estadisticas.css') }}">
+
+    <!-- Estilos adaptables -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/responsive.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- ==========================================
+         MENÚ LATERAL
+    =========================================== -->
+    <aside class="sidebar">
+
+        <a class="brand"
+           href="/"
+           aria-label="Sistema de Ventas">
+
+            <span class="brand-icon">🛒</span>
+
+            <span class="brand-name">
+                SISTEMA<br>
+                DE VENTAS
+            </span>
+
+        </a>
+
+        <nav class="navigation" aria-label="Navegación principal">
+
+            <button class="nav-item"
+                    data-view="Ventas"
+                    data-roles="admin,ventas"
+                    type="button">
+                <span class="nav-icon">🛒</span>
+                <span>Ventas</span>
+            </button>
+
+            <button class="nav-item"
+                    data-view="Inventario"
+                    data-roles="admin,inventario"
+                    type="button">
+                <span class="nav-icon">📦</span>
+                <span>Inventario</span>
+            </button>
+
+            <button class="nav-item"
+                    data-view="Estadísticas"
+                    data-roles="admin"
+                    type="button">
+                <span class="nav-icon">📊</span>
+                <span>Estadísticas</span>
+            </button>
+
+            <button class="nav-item"
+                    data-view="Configuración"
+                    data-roles="admin,ventas,inventario"
+                    type="button">
+                <span class="nav-icon">⚙️</span>
+                <span>Configuración</span>
+            </button>
+
+        </nav>
+
+        <!-- Avatar 3D permanente de Canci dentro de la barra lateral -->
+        <div class="canci-floating-stage" id="canci-avatar" aria-label="Avatar de Canci">
+            <canvas id="canci-avatar-canvas"></canvas>
+            <div class="assistant-avatar-loading" id="canci-avatar-loading">
+                Preparando a Canci...
+            </div>
+        </div>
+
+        <!-- Usuario -->
+        <div class="user-profile">
+
+            <span class="user-avatar">👤</span>
+
+            <span class="user-info">
+                <strong>{{ nombre }}</strong>
+                <small>{{ rol|capitalize }}</small>
+            </span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==========================================
+         ÁREA PRINCIPAL
+    =========================================== -->
+    <main class="main-area">
+
+        <!-- Encabezado superior -->
+        <header class="topbar">
+
+            <span class="topbar-icon">🛒</span>
+
+            <h1>SISTEMA DE VENTAS</h1>
+
+        </header>
+
+
+        <!-- ======================================
+             CONTENIDO DE LOS MÓDULOS
+        ======================================= -->
+        <section class="content">
+
+            <!-- MÓDULO VENTAS -->
+            {% include 'modulos/ventas.html' %}
+
+            <!-- MÓDULO INVENTARIO -->
+            {% include 'modulos/inventario.html' %}
+
+            <!-- MÓDULO ESTADÍSTICAS -->
+            {% include 'modulos/estadisticas.html' %}
+
+
+
+            <!-- ==================================
+                 MÓDULO CONFIGURACIÓN
+            =================================== -->
+            <section class="module-view configuration-view"
+                     id="configuracion-view"
+                     hidden>
+
+                <!-- Banner -->
+                <header class="configuration-banner">
+                    
+                    <div class="banner-icon">
+                        <img
+                            src="{{ url_for('static', filename='img/configuracion.png') }}"
+                            alt="Configuración"
+                        >
+                    </div>
+
+                    <div class="banner-copy">
+                        <h2>Configuración</h2>
+                        
+                        <p>
+                            Personaliza el sistema según las necesidades
+                            de tu negocio.
+                        </p>
+                    </div>
+
+                    <div class="banner-decoration" aria-hidden="true"></div>
+
+                </header>
+
+
+                <!-- Tarjetas de configuración -->
+                <div class="configuration-grid">
+
+                    <!-- Administrar usuarios -->
+                    <article class="configuration-card" id="admin-users-card">
+
+                        <div class="card-icon users-icon"
+                             aria-hidden="true">
+
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="31" r="13"/>
+                                <circle cx="22" cy="38" r="10"/>
+                                <circle cx="78" cy="38" r="10"/>
+
+                                <path d="M25 75V64c0-13 10-22 25-22s25 9 25 22v11z"/>
+
+                                <path d="M4 72V61c0-10 7-16 17-16 5 0 9 2 12 5-5 5-8 12-8 21v1zM96 72V61c0-10-7-16-17-16-5 0-9 2-12 5 5 5 8 12 8 21v1z"/>
+                            </svg>
+
+                        </div>
+
+                        <h3>Administrar usuarios</h3>
+
+                        <p>
+                            Gestiona los usuarios del sistema, crea nuevos
+                            accesos y asigna permisos.
+                        </p>
+
+                        <button class="card-action blue-action"
+                                id="manage-users-button"
+                                type="button">
+
+                            <span>♧</span>
+                            Gestionar usuarios
+
+                        </button>
+
+                    </article>
+
+
+                    <!-- Asistente virtual -->
+                    <article class="configuration-card">
+
+                        <div class="card-icon assistant-icon"
+                             aria-hidden="true">
+
+                            <svg viewBox="0 0 100 100">
+
+                                <path class="antenna" d="M50 20V12"/>
+
+                                <circle class="antenna-dot"
+                                        cx="50"
+                                        cy="9"
+                                        r="6"/>
+
+                                <rect class="headphones"
+                                      x="14"
+                                      y="34"
+                                      width="72"
+                                      height="48"
+                                      rx="20"/>
+
+                                <rect class="robot-face"
+                                      x="23"
+                                      y="30"
+                                      width="54"
+                                      height="49"
+                                      rx="14"/>
+
+                                <circle class="robot-eye"
+                                        cx="39"
+                                        cy="51"
+                                        r="4"/>
+
+                                <circle class="robot-eye"
+                                        cx="61"
+                                        cy="51"
+                                        r="4"/>
+
+                                <path class="robot-smile"
+                                      d="M40 64Q50 73 60 64"/>
+
+                                <rect class="ear"
+                                      x="9"
+                                      y="45"
+                                      width="12"
+                                      height="25"
+                                      rx="6"/>
+
+                                <rect class="ear"
+                                      x="79"
+                                      y="45"
+                                      width="12"
+                                      height="25"
+                                      rx="6"/>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Asistente Virtual (IA)</h3>
+
+                        <p>
+                            Activa o desactiva el asistente virtual para
+                            obtener ayuda rápida, consultar información
+                            y generar reportes.
+                        </p>
+
+                        <div class="assistant-control">
+
+                            <div class="assistant-info">
+
+                                <strong>Asistente Virtual</strong>
+
+                                <small id="assistant-toggle-status">
+                                    Actualmente activado
+                                </small>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input type="checkbox"
+                                       id="assistant-enabled"
+                                       checked
+                                       aria-label="Activar asistente virtual">
+
+                                <span class="switch-slider"></span>
+
+                            </label>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Cerrar sesión -->
+                    <article class="configuration-card">
+
+                        <div class="card-icon power-icon"
+                             aria-hidden="true">
+
+                            <svg viewBox="0 0 100 100">
+                                <path d="M50 12V48"/>
+                                <path d="M29 25A34 34 0 1 0 71 25"/>
+                            </svg>
+
+                        </div>
+
+                        <h3>Cerrar sesión</h3>
+
+                        <p>
+                            Finaliza tu sesión actual de forma segura
+                            para proteger la información del sistema.
+                        </p>
+
+                        <button class="card-action red-action"
+                                id="card-logout-button"
+                                type="button">
+
+                            <span>⏻</span>
+                            Cerrar Sesión
+
+                        </button>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Mensajes de configuración -->
+                <p class="feedback"
+                   id="configuration-feedback"
+                   role="status"
+                   aria-live="polite"
+                   hidden>
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Asistente virtual Canci: fuera del contenedor desplazable del sistema -->
+{% include 'modulos/asistente.html' %}
+
+
+<!-- MODAL: ADMINISTRAR USUARIOS -->
+<div class="users-modal-overlay" id="users-modal" hidden>
+
+    <div class="users-modal">
+
+        <header class="users-modal-header">
+            <div>
+                <h2>Administrar usuarios</h2>
+                <p>Gestiona las cuentas y permisos de tus empleados.</p>
+            </div>
+
+            <button type="button"
+                    id="close-users-modal"
+                    class="users-modal-close"
+                    aria-label="Cerrar">
+                ✕
+            </button>
+        </header>
+
+        <form id="create-user-form">
+
+            <div class="users-form-grid">
+
+                <label>
+                    Nombre
+                    <input type="text"
+                           id="new-user-name"
+                           placeholder="Nombre completo"
+                           required>
+                </label>
+
+                <label>
+                    Usuario
+                    <input type="text"
+                           id="new-user-username"
+                           placeholder="Nombre de usuario"
+                           required>
+                </label>
+
+                <label>
+                    Contraseña
+                    <input type="password"
+                           id="new-user-password"
+                           placeholder="Contraseña"
+                           minlength="8"
+                           required>
+                </label>
+
+                <label>
+                    Rol
+                    <select id="new-user-role" required>
+                        <option value="ventas">Ventas</option>
+                        <option value="inventario">Inventario</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <button type="submit" class="users-add-button">
+                + Agregar usuario
+            </button>
+
+        </form>
+
+        <div id="users-modal-feedback" role="status"></div>
+
+        <h3>Usuarios registrados</h3>
+
+        <div class="users-table-container">
+
+            <table class="users-table">
+
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Usuario</th>
+                        <th>Rol</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="users-table-body">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    window.USER_ROLE = {{ rol|tojson }};
+</script>
+
+<!-- JavaScript principal -->
+<script src="{{ url_for('static', filename='js/app.js') }}?v=8"></script>
+<script src="{{ url_for('static', filename='js/canci-avatar.bundle.js') }}?v=7"></script>
+<script src="{{ url_for('static', filename='js/canci.js') }}?v=3"></script>
+</body>
+</html>

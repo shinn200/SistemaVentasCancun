@@ -1,0 +1,1306 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cierre de Caja | Sistema de Ventas - Cancún</title>
+
+<style>
+:root {
+    --azul: #9fb5d0;
+    --azul-oscuro: #164e70;
+    --azul-header: #0876d1;
+    --beige: #e8d1bd;
+    --naranja: #ff974d;
+    --texto: #123f60;
+    --verde: #0ca64b;
+    --rojo: #dc2626;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: var(--azul);
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto);
+}
+
+.container {
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 25px;
+    margin-bottom: 17px;
+    border-radius: 13px;
+    color: white;
+    background: linear-gradient(110deg, #0876d1, #0870c8);
+    box-shadow: 0 3px 8px rgba(0,0,0,.12);
+}
+
+.header-icon {
+    width: 65px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.header h1 {
+    margin: 0 0 4px;
+    font-size: 25px;
+}
+
+.header p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.panel {
+    background: var(--beige);
+    border: 2px solid var(--naranja);
+    border-radius: 11px;
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.summary-item {
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    align-items: center;
+    gap: 8px;
+}
+
+.summary-item label,
+.field-label {
+    padding: 7px;
+    background: #a5bad2;
+    color: #102f49;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.field {
+    width: 100%;
+    height: 34px;
+    padding: 6px 9px;
+    border: 1px solid #aab3bd;
+    border-radius: 4px;
+    background: white;
+    color: var(--texto);
+    font-size: 14px;
+}
+
+.field[readonly] {
+    background: #edf1f5;
+}
+
+.currency-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.currency-column {
+    display: grid;
+    grid-template-columns: 95px 1fr;
+    align-items: center;
+    gap: 8px;
+}
+
+.currency-column label {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--azul-oscuro);
+}
+
+.currency-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.currency-actions button {
+    flex: 1;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.section-title img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+.section-title h2 {
+    margin: 0;
+    color: var(--azul-oscuro);
+    font-size: 18px;
+}
+
+.section-title p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #52677c;
+}
+
+.money-section {
+    background: #f7faff;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 5px;
+}
+
+.money-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(100px, 1fr));
+    gap: 10px;
+}
+
+.money-card {
+    min-width: 0;
+    padding: 9px;
+    text-align: center;
+    border: 1px solid #d7e0ea;
+    border-radius: 9px;
+    background: linear-gradient(#fff, #f0f5fa);
+}
+
+.money-card img {
+    display: block;
+    width: 100%;
+    height: 82px;
+    object-fit: contain;
+    margin: auto;
+}
+
+.money-card .denomination {
+    display: block;
+    margin: 5px 0 8px;
+    color: var(--azul-oscuro);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.money-card input {
+    width: 100%;
+    height: 30px;
+    padding: 4px 7px;
+    border: 1px solid #cbd6e2;
+    border-radius: 6px;
+    background: white;
+    color: var(--texto);
+    text-align: center;
+    font-weight: bold;
+}
+
+.cash-grid {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 8px;
+    align-items: center;
+}
+
+.cash-grid label {
+    padding: 7px;
+    background: #a5bad2;
+    color: #102f49;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 19px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.btn-add { background: #0798bd; }
+.btn-report { background: #347fd5; }
+.btn-close { background: var(--verde); }
+.btn-clear { background: #647c98; }
+
+.feedback {
+    display: none;
+    padding: 11px;
+    margin-top: 12px;
+    border-radius: 6px;
+    background: white;
+    font-size: 13px;
+}
+
+.feedback.visible { display: block; }
+.feedback.error { color: var(--rojo); }
+.feedback.success { color: var(--verde); }
+
+@media(max-width:950px) {
+    .money-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width:650px) {
+    body { padding: 12px; }
+
+    .summary-grid,
+    .currency-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .money-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .summary-item {
+        grid-template-columns: 125px 1fr;
+    }
+
+    .cash-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        flex-wrap: wrap;
+    }
+
+    .actions button {
+        flex: 1;
+    }
+}
+
+@media print {
+    body { background: white; padding: 0; }
+    .actions, .btn-clear, .feedback { display: none !important; }
+    .panel { break-inside: avoid; }
+}
+
+.btn-back {
+    display: block;
+    margin-bottom: 15px;
+    padding: 10px 18px;
+    background: var(--azul-oscuro);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-back:hover {
+    background: #0d3b58;
+}
+
+/* MODAL DE CIERRE DE CAJA */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(10, 30, 50, .65);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-overlay.activo {
+    display: flex;
+}
+
+.modal-cierre {
+    width: 100%;
+    max-width: 450px;
+    padding: 28px;
+    background: #f4f7fb;
+    border: 2px solid var(--naranja);
+    border-radius: 18px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.25);
+    animation: aparecerModal .2s ease;
+}
+
+@keyframes aparecerModal {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-icono {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dceafa;
+    border-radius: 18px;
+    font-size: 32px;
+}
+
+.modal-cierre h2 {
+    margin: 0;
+    text-align: center;
+    color: var(--azul-oscuro);
+    font-size: 24px;
+}
+
+.modal-subtitulo {
+    margin: 8px 0 22px;
+    text-align: center;
+    color: #66788c;
+    font-size: 14px;
+}
+
+.modal-resumen {
+    padding: 16px;
+    background: white;
+    border: 1px solid #dce5ef;
+    border-radius: 12px;
+}
+
+.modal-fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    color: #53677c;
+    font-size: 14px;
+}
+
+.modal-fila + .modal-fila {
+    border-top: 1px solid #edf0f4;
+}
+
+.modal-fila strong {
+    color: var(--azul-oscuro);
+}
+
+.modal-aviso {
+    margin: 17px 0;
+    padding: 12px;
+    background: #fff3df;
+    border: 1px solid #ffd08b;
+    border-radius: 9px;
+    color: #80551b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.modal-botones {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-botones button {
+    flex: 1;
+    padding: 12px 8px;
+}
+
+#cancelar-modal {
+    background: #647c98;
+}
+
+#confirmar-modal {
+    background: var(--verde);
+}
+
+#confirmar-modal:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- REGRESAR A VENTAS -->
+<button type="button" class="btn-back" id="regresar-ventas">
+    ← Regresar a ventas
+</button>
+
+<!-- ENCABEZADO -->
+<header class="header">
+    <img class="header-icon"
+         src="{{ url_for('static', filename='img/estadisticas4.png') }}"
+         alt="Caja">
+
+    <div>
+        <h1>CIERRE DE CAJA</h1>
+        <p>Registra y verifica el dinero de tu caja del día</p>
+    </div>
+</header>
+
+
+<!-- RESUMEN DE VENTAS -->
+<section class="panel">
+    <div class="summary-grid">
+
+        <div class="summary-item">
+            <label>Ventas en efectivo:</label>
+            <input class="field" id="ventas-efectivo"
+                   value="0.00" readonly>
+        </div>
+
+        <div class="summary-item">
+            <label>Ventas con tarjeta:</label>
+            <input class="field" id="ventas-tarjeta"
+                   value="0.00" readonly>
+        </div>
+
+        <div class="summary-item">
+            <label>Total del día:</label>
+            <input class="field" id="total-dia"
+                   value="0.00" readonly>
+        </div>
+
+        <div class="summary-item">
+            <label>Vouchers ingresados:</label>
+            <input class="field" id="vouchers"
+                   value="0" readonly>
+        </div>
+
+    </div>
+</section>
+
+<!-- MONEDA EXTRANJERA -->
+<section class="panel">
+
+    <div class="currency-grid">
+
+        <div>
+            <div class="currency-column">
+                <label for="moneda">Moneda:</label>
+                <select class="field" id="moneda">
+                    <option value="USD">Dólares (USD)</option>
+                    <option value="EUR">Euros (EUR)</option>
+                    <option value="JPY">Yen (JPY)</option>
+                </select>
+            </div>
+
+            <div class="currency-column" style="margin-top:8px">
+                <label for="cantidad-extranjera">Cantidad:</label>
+                <input class="field" id="cantidad-extranjera"
+                       type="number" min="0" step="0.01"
+                       placeholder="0">
+            </div>
+
+            <div class="currency-actions" style="margin-top:8px">
+                <button class="btn-add" id="agregar-moneda"
+                        type="button">Agregar</button>
+                <button class="btn-clear" id="limpiar-moneda"
+                        type="button">Limpiar</button>
+            </div>
+        </div>
+
+        <div>
+            <div class="currency-column">
+                <label for="valor-cambio">Valor actual:</label>
+                <input class="field" id="valor-cambio"
+                       type="number" min="0" step="0.0001"
+                       placeholder="Ingresa el tipo de cambio">
+            </div>
+
+            <div class="currency-column" style="margin-top:8px">
+                <label for="resultado-moneda">Resultado:</label>
+                <input class="field" id="resultado-moneda"
+                       value="0.00" readonly>
+            </div>
+
+            <div class="currency-column" style="margin-top:8px">
+                <label for="total-monedas">Total monedas:</label>
+                <input class="field" id="total-monedas"
+                       value="0.00" readonly>
+            </div>
+        </div>
+
+    </div>
+
+    <p style="font-size:11px;color:#52677c;margin-bottom:0">
+        Introduce el tipo de cambio vigente. El sistema no consulta
+        automáticamente las cotizaciones.
+    </p>
+</section>
+
+<!-- BILLETES -->
+<section class="money-section">
+
+    <div class="section-title">
+        <img src="{{ url_for('static', filename='img/estadisticas3.png') }}"
+             alt="Billetes">
+
+        <div>
+            <h2>Billetes</h2>
+            <p>Ingrese la cantidad de cada billete que recibió en caja.</p>
+        </div>
+    </div>
+
+    <div class="money-grid" id="billetes">
+
+        <div class="money-card">
+            <img src="{{ url_for('static', filename='img/20.png') }}"
+                 alt="Billete de 20 pesos">
+            <span class="denomination">$20</span>
+            <input type="number" min="0" value="0"
+                   data-valor="20" class="cantidad-dinero">
+        </div>
+
+        <div class="money-card">
+            <img src="{{ url_for('static', filename='img/50.png') }}"
+                 alt="Billete de 50 pesos">
+            <span class="denomination">$50</span>
+            <input type="number" min="0" value="0"
+                   data-valor="50" class="cantidad-dinero">
+        </div>
+
+        <div class="money-card">
+            <img src="{{ url_for('static', filename='img/100.png') }}"
+                 alt="Billete de 100 pesos">
+            <span class="denomination">$100</span>
+            <input type="number" min="0" value="0"
+                   data-valor="100" class="cantidad-dinero">
+        </div>
+
+        <div class="money-card">
+            <img src="{{ url_for('static', filename='img/200.png') }}"
+                 alt="Billete de 200 pesos">
+            <span class="denomination">$200</span>
+            <input type="number" min="0" value="0"
+                   data-valor="200" class="cantidad-dinero">
+        </div>
+
+        <div class="money-card">
+            <img src="{{ url_for('static', filename='img/500.png') }}"
+                 alt="Billete de 500 pesos">
+            <span class="denomination">$500</span>
+            <input type="number" min="0" value="0"
+                   data-valor="500" class="cantidad-dinero">
+        </div>
+
+        <div class="money-card">
+            <img src="{{ url_for('static', filename='img/1000.png') }}"
+                 alt="Billete de 1000 pesos">
+            <span class="denomination">$1000</span>
+            <input type="number" min="0" value="0"
+                   data-valor="1000" class="cantidad-dinero">
+        </div>
+
+    </div>
+</section>
+
+<!-- MONEDAS -->
+<section class="money-section">
+
+    <div class="section-title">
+        <img src="{{ url_for('static', filename='img/estadisticas3.png') }}"
+             alt="Monedas">
+
+        <div>
+            <h2>Monedas</h2>
+            <p>Ingrese la cantidad de cada moneda que recibió en caja.</p>
+        </div>
+    </div>
+
+    <div class="money-grid" id="monedas">
+
+        <div class="money-card">
+            <img src="{{ url_for('static', filename='img/centavo.png') }}"
+                 alt="Moneda de 50 centavos">
+            <span class="denomination">$0.50</span>
+            <input type="number" min="0" value="0"
+                   data-valor="0.50" class="cantidad-dinero">
+        </div>
+
+        <div class="money-card">
+            <img src="{{ url_for('static', filename='img/1.png') }}"
+                 alt="Moneda de 1 peso">
+            <span class="denomination">$1</span>
+            <input type="number" min="0" value="0"
+                   data-valor="1" class="cantidad-dinero">
+        </div>
+
+        <div class="money-card">
+            <img src="{{ url_for('static', filename='img/2.png') }}"
+                 alt="Moneda de 2 pesos">
+            <span class="denomination">$2</span>
+            <input type="number" min="0" value="0"
+                   data-valor="2" class="cantidad-dinero">
+        </div>
+
+        <div class="money-card">
+            <img src="{{ url_for('static', filename='img/5.png') }}"
+                 alt="Moneda de 5 pesos">
+            <span class="denomination">$5</span>
+            <input type="number" min="0" value="0"
+                   data-valor="5" class="cantidad-dinero">
+        </div>
+
+        <div class="money-card">
+            <img src="{{ url_for('static', filename='img/10.png') }}"
+                 alt="Moneda de 10 pesos">
+            <span class="denomination">$10</span>
+            <input type="number" min="0" value="0"
+                   data-valor="10" class="cantidad-dinero">
+        </div>
+
+        <div class="money-card">
+            <img src="{{ url_for('static', filename='img/20 moneda.png') }}"
+                 alt="Moneda de 20 pesos">
+            <span class="denomination">$20</span>
+            <input type="number" min="0" value="0"
+                   data-valor="20" class="cantidad-dinero">
+        </div>
+
+    </div>
+</section>
+
+<!-- RESULTADO DEL CORTE -->
+<section class="panel">
+
+    <div class="cash-grid">
+
+        <label for="dinero-contado">Dinero contado en caja:</label>
+        <input class="field" id="dinero-contado"
+               value="0.00" readonly>
+
+        <label for="diferencia">Diferencia:</label>
+        <input class="field" id="diferencia"
+               value="0.00" readonly>
+
+        <label for="dotacion">Dotación inicial:</label>
+        <input class="field" id="dotacion"
+                type="number" min="0" step="0.01"
+                placeholder="Dinero inicial de caja">
+
+        <label for="total-caja">Total en caja:</label>
+        <input class="field" id="total-caja"
+               value="0.00" readonly>
+
+        <label for="retirar">Retirar:</label>
+        <input class="field" id="retirar"
+               type="number" min="0" step="0.01"
+               value="0.00">
+
+    </div>
+</section>
+
+<!-- BOTONES -->
+<div class="actions">
+    <button class="btn-add" id="abrir-caja" type="button">
+        Abrir Caja
+    </button>
+
+    <button class="btn-report" id="generar-reporte" type="button">
+        Generar Reporte
+    </button>
+
+    <button class="btn-close" id="cerrar-caja" type="button">
+        Cerrar Caja
+    </button>
+</div>
+
+<div class="feedback" id="mensaje"></div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const $ = id => document.getElementById(id);
+
+    let totalMonedaExtranjera = 0;
+
+    const formato = valor => Number(valor || 0).toLocaleString("es-MX", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+    function mostrarMensaje(texto, tipo = "success") {
+        const mensaje = $("mensaje");
+        mensaje.textContent = texto;
+        mensaje.className = "feedback visible " + tipo;
+    }
+
+    
+    // =====================================
+    // CONSULTAR RESUMEN DE CAJA
+    // =====================================
+
+    async function cargarResumenCaja() {
+
+        try {
+            const respuesta = await fetch("/api/caja/resumen");
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) {
+                mostrarMensaje(
+                    datos.error || "No se pudo consultar la caja.",
+                    "error"
+                );
+                return;
+            }
+
+            $("ventas-efectivo").value =
+                Number(datos.efectivo || 0).toFixed(2);
+
+            $("ventas-tarjeta").value =
+                Number(datos.tarjeta || 0).toFixed(2);
+
+            $("total-dia").value =
+                Number(datos.total || 0).toFixed(2);
+
+            $("vouchers").value = datos.vouchers || 0;
+
+            if (datos.caja) {
+                $("dotacion").value = Number(
+                    datos.caja.dotacion_inicial || 0
+                ).toFixed(2);
+            }
+
+            calcularCorte();
+
+        } catch (error) {
+            console.error("Error al consultar caja:", error);
+            mostrarMensaje("No se pudo conectar con el servidor.", "error");
+        }
+    }
+
+    // =====================================
+    // ABRIR CAJA
+    // =====================================
+
+    $("abrir-caja").addEventListener("click", async () => {
+        
+        const dotacionInicial = Number($("dotacion").value || 0);
+
+        if (!Number.isFinite(dotacionInicial) || dotacionInicial < 0) {
+            mostrarMensaje("Introduce una dotación inicial válida.", "error");
+            return;
+        }
+
+        try {
+            const respuesta = await fetch("/api/caja/abrir", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    dotacion_inicial: dotacionInicial
+                })
+            });
+
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) {
+                mostrarMensaje(datos.error, "error");
+                return;
+            }
+
+            $("dotacion").value = Number(
+                datos.dotacion_inicial
+            ).toFixed(2);
+
+            calcularCorte();
+
+            mostrarMensaje(datos.mensaje, "success");
+
+            await cargarResumenCaja();
+
+        } catch (error) {
+            console.error(error);
+            mostrarMensaje("No se pudo abrir la caja.", "error");
+        }
+    });
+
+    // Actualizar al entrar y cada 10 segundos.
+    cargarResumenCaja();
+    setInterval(cargarResumenCaja, 10000);
+
+
+    // =====================================
+    // CONTAR BILLETES Y MONEDAS
+    // =====================================
+
+    function calcularDineroContado() {
+
+        let total = 0;
+        
+        // Contar billetes y monedas mexicanas.
+        document.querySelectorAll(".cantidad-dinero").forEach(input => {
+            
+            const cantidad = Number(input.value || 0);
+            const valor = Number(input.dataset.valor);
+
+            if (!Number.isFinite(cantidad) || cantidad < 0) return;
+
+            total += cantidad * valor;
+        });
+
+        // Agregar moneda extranjera convertida a pesos mexicanos.
+        total += totalMonedaExtranjera;
+
+        $("dinero-contado").value = formato(total);
+
+        calcularCorte();
+    }
+
+    document.querySelectorAll(".cantidad-dinero").forEach(input => {
+        input.addEventListener("input", calcularDineroContado);
+    });
+
+    // =====================================
+    // MONEDA EXTRANJERA
+    // =====================================
+
+    function calcularMoneda() {
+
+        const cantidad = Number($("cantidad-extranjera").value || 0);
+        const cambio = Number($("valor-cambio").value || 0);
+
+        const resultado = cantidad * cambio;
+
+        $("resultado-moneda").value = formato(resultado);
+
+        return resultado;
+    }
+
+    $("cantidad-extranjera").addEventListener("input", calcularMoneda);
+    $("valor-cambio").addEventListener("input", calcularMoneda);
+
+    $("agregar-moneda").addEventListener("click", () => {
+
+        const cantidad = Number($("cantidad-extranjera").value);
+        const cambio = Number($("valor-cambio").value);
+
+        if (!Number.isFinite(cantidad) || cantidad <= 0 ||
+            !Number.isFinite(cambio) || cambio <= 0) {
+
+            mostrarMensaje(
+                "Introduce una cantidad y un tipo de cambio válidos.",
+                "error"
+            );
+            return;
+        }
+
+        totalMonedaExtranjera += calcularMoneda();
+
+        $("total-monedas").value = formato(totalMonedaExtranjera);
+
+        // Actualizar también el dinero contado.
+        calcularDineroContado();
+
+        $("cantidad-extranjera").value = "";
+        $("resultado-moneda").value = "0.00";
+
+        mostrarMensaje("Moneda extranjera agregada correctamente.");
+    });
+
+    $("limpiar-moneda").addEventListener("click", () => {
+        
+        totalMonedaExtranjera = 0;
+        $("cantidad-extranjera").value = "";
+        $("valor-cambio").value = "";
+        $("resultado-moneda").value = "0.00";
+        $("total-monedas").value = "0.00";
+
+        // Restar la moneda extranjera del dinero contado.
+        calcularDineroContado();
+
+        mostrarMensaje("Monedas extranjeras eliminadas.");
+    });
+
+    // =====================================
+    // DIFERENCIA, TOTAL Y RETIRO
+    // =====================================
+
+    function calcularCorte() {
+        
+        const contado = Number(
+            $("dinero-contado").value.replace(/,/g, "")
+        );
+
+        const efectivo = Number(
+            $("ventas-efectivo").value || 0
+        );
+
+        const dotacion = Number(
+            $("dotacion").value || 0
+        );
+
+        // Dinero que debería existir físicamente en caja.
+        const esperado = dotacion + efectivo;
+
+        // Comparar el conteo físico con el esperado.
+        const diferencia = contado - esperado;
+
+        $("diferencia").value = formato(diferencia);
+
+        $("diferencia").style.color =
+            Math.abs(diferencia) < 0.001 ? "#07883e" : "#dc2626";
+
+        
+        $("total-caja").value = formato(esperado);
+    }
+
+    $("dotacion").addEventListener("input", calcularCorte);
+
+    $("retirar").addEventListener("input", () => {
+        const contado = Number(
+            $("dinero-contado").value.replace(/,/g, "")
+        );
+
+        const retirar = Number($("retirar").value || 0);
+
+        if (retirar < 0 || retirar > contado) {
+            mostrarMensaje(
+                "El retiro no puede superar el dinero contado.",
+                "error"
+            );
+        }
+    });
+
+    
+
+    // =====================================
+    // REPORTE
+    // =====================================
+
+    $("generar-reporte").addEventListener("click", async () => {
+        
+        const boton = $("generar-reporte");
+        
+        if (boton.disabled) return;
+        
+        boton.disabled = true;
+        boton.textContent = "Generando reporte...";
+        
+        try {
+            
+            // Obtener los valores actuales del corte.
+            const contado = Number(
+                $("dinero-contado").value.replace(/,/g, "")
+            );
+
+            const dotacion = Number($("dotacion").value || 0);
+
+            const diferencia = Number(
+                $("diferencia").value.replace(/,/g, "")
+            );
+            
+            const retiro = Number(
+                $("retirar").value.replace(/,/g, "")
+            );
+
+            const efectivo = Number($("ventas-efectivo").value || 0);
+            const tarjeta = Number($("ventas-tarjeta").value || 0);
+            const total = Number($("total-dia").value || 0);
+            const vouchers = Number($("vouchers").value || 0);
+
+            // Solicitar la generación del PDF a Flask.
+            const respuesta = await fetch("/api/caja/reporte", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    efectivo,
+                    tarjeta,
+                    total,
+                    contado,
+                    dotacion,
+                    diferencia,
+                    retiro,
+                    vouchers
+                })
+            });
+
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    resultado.error || "No se pudo generar el reporte."
+                );
+            }
+
+            // Verificar que se esté ejecutando dentro de PyWebView.
+            if (!window.pywebview || !window.pywebview.api) {
+                throw new Error(
+                    "La opción de guardar archivos requiere abrir el sistema desde PyWebView."
+                );
+            }
+
+            // Abrir el diálogo de Windows para elegir ubicación.
+            const guardado = await window.pywebview.api.guardar_archivo(
+                resultado.nombre,
+                resultado.contenido
+            );
+
+            if (guardado.error) {
+                throw new Error(guardado.error);
+            }
+
+            if (guardado.cancelado) {
+                mostrarMensaje(
+                    "Se canceló el guardado del reporte.",
+                    "error"
+                );
+                return;
+            }
+
+            mostrarMensaje(
+                "¡Reporte PDF guardado correctamente!",
+                "success"
+            );
+
+            } catch (error) {
+                console.error("Error al generar reporte:", error);
+                
+                mostrarMensaje(
+                    error.message || "No se pudo guardar el reporte.",
+                    "error"
+                );
+
+            } finally {
+                
+                boton.disabled = false;
+                boton.textContent = "Generar Reporte";
+
+            }
+        });
+
+    // =====================================
+    // CIERRE
+    // =====================================
+
+    $("cerrar-caja").addEventListener("click", () => {
+
+        const contado = Number(
+            $("dinero-contado").value.replace(/,/g, "")
+        );
+
+        const dotacion = Number($("dotacion").value || 0);
+
+        // Validar importes.
+        if (!Number.isFinite(contado) || contado < 0 ||
+            !Number.isFinite(dotacion) || dotacion < 0) {
+
+            mostrarMensaje("Revisa los importes ingresados.", "error");
+            return;
+        }
+
+        if (dotacion > contado) {
+            mostrarMensaje(
+                "La dotación no puede ser mayor que el dinero contado.",
+                "error"
+            );
+            return;
+        }
+
+        // Mostrar resumen en la ventana personalizada.
+        $("modal-contado").textContent = "$" + formato(contado);
+        $("modal-dotacion").textContent = "$" + formato(dotacion);
+        $("modal-retiro").textContent = "$" + formato(contado - dotacion);
+
+        $("modal-cierre").classList.add("activo");
+    });
+
+
+    // =====================================
+    // CANCELAR CIERRE
+    // =====================================
+
+    $("cancelar-modal").addEventListener("click", () => {
+        $("modal-cierre").classList.remove("activo");
+    });
+
+
+    // Cerrar modal al presionar fuera.
+    $("modal-cierre").addEventListener("click", event => {
+
+        if (event.target === $("modal-cierre")) {
+            $("modal-cierre").classList.remove("activo");
+        }
+    });
+
+
+    // =====================================
+    // CONFIRMAR CIERRE DEFINITIVO
+    // =====================================
+
+    $("confirmar-modal").addEventListener("click", async () => {
+
+        const contado = Number(
+            $("dinero-contado").value.replace(/,/g, "")
+        );
+
+        const dotacion = Number($("dotacion").value || 0);
+
+        const boton = $("confirmar-modal");
+
+        if (boton.disabled) return;
+
+        boton.disabled = true;
+        boton.textContent = "Cerrando...";
+
+        try {
+
+            const respuesta = await fetch("/api/caja/cerrar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    dinero_contado: contado,
+                    dotacion: dotacion
+                })
+            });
+
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    resultado.error || "No se pudo cerrar la caja."
+                );
+            }
+
+            // Actualizar resultados.
+            $("diferencia").value = formato(resultado.diferencia);
+            $("retirar").value = formato(resultado.retiro);
+            $("total-caja").value = formato(resultado.dinero_contado);
+
+            // Cerrar ventana.
+            $("modal-cierre").classList.remove("activo");
+
+            // Mostrar confirmación.
+            mostrarMensaje(
+                "¡Caja cerrada correctamente! " +
+                "Total de ventas: $" + formato(resultado.total) +
+                ". Retiro: $" + formato(resultado.retiro),
+                "success"
+            );
+
+            // Bloquear el botón de cierre.
+            $("cerrar-caja").disabled = true;
+            $("cerrar-caja").textContent = "Caja cerrada";
+
+            // Permitir abrir una nueva caja.
+            $("abrir-caja").disabled = false;
+
+        } catch (error) {
+
+            mostrarMensaje(error.message, "error");
+
+        } finally {
+
+            boton.disabled = false;
+            boton.textContent = "Confirmar cierre";
+        }
+    });
+
+
+
+
+    // =====================================
+    // REGRESAR A VENTAS
+    // =====================================
+
+    $("regresar-ventas").addEventListener("click", () => {
+        window.location.href = "/?seccion=ventas";
+    });
+
+    calcularDineroContado();
+});
+</script>
+
+<!-- MODAL CONFIRMAR CIERRE -->
+<div class="modal-overlay" id="modal-cierre">
+    <div class="modal-cierre">
+
+        <div class="modal-icono">
+            <span>🧾</span>
+        </div>
+
+        <h2>¿Cerrar caja?</h2>
+        <p class="modal-subtitulo">
+            Revisa los importes antes de confirmar.
+        </p>
+
+        <div class="modal-resumen">
+
+            <div class="modal-fila">
+                <span>Dinero contado</span>
+                <strong id="modal-contado">$0.00</strong>
+            </div>
+
+            <div class="modal-fila">
+                <span>Dotación</span>
+                <strong id="modal-dotacion">$0.00</strong>
+            </div>
+
+            <div class="modal-fila">
+                <span>Retiro estimado</span>
+                <strong id="modal-retiro">$0.00</strong>
+            </div>
+
+        </div>
+
+        <div class="modal-aviso">
+            <span>⚠️</span>
+            Al confirmar, la caja quedará cerrada y no podrás registrar
+            más ventas en ella.
+        </div>
+
+        <div class="modal-botones">
+            <button type="button" id="cancelar-modal">
+                Cancelar
+            </button>
+
+            <button type="button" id="confirmar-modal">
+                Confirmar cierre
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+</body>
+</html>

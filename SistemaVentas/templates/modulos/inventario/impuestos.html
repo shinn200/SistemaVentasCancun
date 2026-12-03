@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reglas de precios | Sistema de Ventas - Cancún</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul-oscuro: #164e70;
+            --azul-principal: #075985;
+            --azul-claro: #a5bad2;
+            --fondo: #a5bad2;
+            --beige: #e8d1bd;
+            --naranja: #ff974d;
+            --verde: #0ca64b;
+            --texto: #123f60;
+            --borde: #cbd5e1;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 32px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--texto);
+            background: var(--fondo);
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* ENCABEZADO */
+
+        .encabezado {
+            margin-bottom: 22px;
+        }
+
+        .encabezado h1 {
+            margin: 0 0 8px;
+            color: var(--azul-oscuro);
+            font-size: 28px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .encabezado p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* BOTÓN DE REGRESO SUPERIOR */
+
+        .barra-acciones {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        button {
+            border: none;
+            border-radius: 9px;
+            padding: 12px 19px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+        }
+
+        .volver {
+            color: white;
+            background: var(--azul-oscuro);
+        }
+
+        .volver:hover {
+            background: #103c56;
+        }
+
+        .guardar {
+            color: white;
+            background: var(--verde);
+        }
+
+        .guardar:hover {
+            background: #07883e;
+        }
+
+        /* PANELES */
+
+        .tarjeta {
+            margin-bottom: 24px;
+            padding: 23px;
+            background: var(--beige);
+            border: 2px solid var(--naranja);
+            border-radius: 9px;
+            box-shadow: 0 4px 10px #123f6010;
+        }
+
+        .tarjeta h2 {
+            margin: 0 0 22px;
+            color: var(--azul-oscuro);
+            font-size: 20px;
+        }
+
+        .descripcion {
+            margin: 0 0 12px;
+            line-height: 1.65;
+            font-size: 14px;
+        }
+
+        /* CAMPOS */
+
+        .formulario {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 23px 28px;
+        }
+
+        .campo {
+            min-width: 0;
+        }
+
+        .campo.completo {
+            grid-column: 1 / -1;
+        }
+
+        label.titulo,
+        .titulo {
+            display: block;
+            margin-bottom: 9px;
+            color: var(--azul-oscuro);
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input[type="number"],
+        input[type="time"] {
+            width: 100%;
+            max-width: 440px;
+            min-height: 43px;
+            padding: 10px 12px;
+            color: #243247;
+            background: white;
+            border: 1px solid #b9c7d7;
+            border-radius: 7px;
+            outline: none;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: var(--azul-principal);
+            box-shadow: 0 0 0 3px #07598520;
+        }
+
+        .ayuda {
+            display: block;
+            margin-top: 7px;
+            color: #52677a;
+            font-size: 12px;
+        }
+
+        /* DÍAS */
+
+        .dias {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .dia {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 11px 14px;
+            color: var(--azul-oscuro);
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .dia:has(input:checked) {
+            background: #dcecff;
+            border-color: var(--azul-principal);
+        }
+
+        input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: var(--azul-principal);
+            cursor: pointer;
+        }
+
+        /* ESTADO DE LA REGLA */
+
+        .activar-regla {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 44px;
+            padding: 11px 14px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* VISTA PREVIA */
+
+        .estado {
+            padding: 19px;
+            background: #edf5ff;
+            border: 1px solid #c6ddf5;
+            border-radius: 9px;
+        }
+
+        .estado h3 {
+            margin: 0 0 17px;
+            color: var(--azul-oscuro);
+            font-size: 16px;
+        }
+
+        .precio-normal {
+            margin: 0 0 10px;
+            font-size: 14px;
+        }
+
+        .precio-ejemplo {
+            margin: 0 0 7px;
+            color: #16835b;
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .nota-preview {
+            margin: 0;
+            color: #52677a;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* BOTONES INFERIORES */
+
+        .separador {
+            height: 1px;
+            margin: 22px 0 18px;
+            background: #cbb7a6;
+        }
+
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #mensaje {
+            margin: 16px 0 0;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        #mensaje:empty {
+            display: none;
+        }
+
+        .alcance {
+            padding-left: 14px;
+            border-left: 4px solid var(--naranja);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+            body {
+                padding: 20px 14px;
+            }
+
+            .encabezado h1 {
+                font-size: 23px;
+            }
+
+            .tarjeta {
+                padding: 17px;
+            }
+
+            .formulario {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .campo.completo {
+                grid-column: auto;
+            }
+
+            .dia {
+                flex: 1 1 130px;
+            }
+
+            .acciones button {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="contenedor">
+
+    <header class="encabezado">
+        <h1>Reglas de precios</h1>
+        <p>
+            Configura el incremento de precios para los productos
+            alcohólicos registrados en la categoría Cerveza.
+        </p>
+    </header>
+
+    <div class="barra-acciones">
+        <button class="volver" id="volver-superior" type="button">
+            ← Regresar al inventario
+        </button>
+    </div>
+
+    <section class="tarjeta">
+        <h2>Configuración del incremento</h2>
+
+        <form id="form-regla">
+            <div class="formulario">
+
+                <div class="campo">
+                    <label class="titulo" for="porcentaje">
+                        Porcentaje de aumento
+                    </label>
+
+                    <input
+                        id="porcentaje"
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="0.5"
+                        value="10"
+                        required
+                    >
+
+                    <small class="ayuda">
+                        Indica el porcentaje adicional que se aplicará.
+                    </small>
+                </div>
+
+                <div class="campo">
+                    <label class="titulo" for="hora">
+                        Hora de inicio
+                    </label>
+
+                    <input
+                        id="hora"
+                        type="time"
+                        value="17:00"
+                        required
+                    >
+
+                    <small class="ayuda">
+                        El incremento comienza a partir de esta hora.
+                    </small>
+                </div>
+
+                <div class="campo completo">
+                    <span class="titulo">Días de aplicación</span>
+
+                    <div class="dias">
+                        <label class="dia">
+                            <input type="checkbox" value="0"> Lunes
+                        </label>
+
+                        <label class="dia">
+                            <input type="checkbox" value="1"> Martes
+                        </label>
+
+                        <label class="dia">
+                            <input type="checkbox" value="2"> Miércoles
+                        </label>
+
+                        <label class="dia">
+                            <input type="checkbox" value="3"> Jueves
+                        </label>
+
+                        <label class="dia">
+                            <input type="checkbox" value="4"> Viernes
+                        </label>
+
+                        <label class="dia">
+                            <input type="checkbox" value="5" checked> Sábado
+                        </label>
+
+                        <label class="dia">
+                            <input type="checkbox" value="6" checked> Domingo
+                        </label>
+                    </div>
+                </div>
+
+                <div class="campo completo">
+                    <label class="activar-regla">
+                        <input id="activa" type="checkbox" checked>
+                        Activar esta regla
+                    </label>
+                </div>
+
+                <div class="campo completo">
+                    <div class="estado">
+                        <h3>Vista previa del incremento</h3>
+
+                        <p class="precio-normal">
+                            Precio normal: $100.00
+                        </p>
+
+                        <div class="precio-ejemplo" id="precio-ejemplo">
+                            $110.00
+                        </div>
+
+                        <p class="nota-preview">
+                            Ejemplo ilustrativo. El precio real de venta
+                            debe calcularse desde el proceso de cobro.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="separador"></div>
+
+            <div class="acciones">
+                <button class="guardar" type="submit">
+                    Guardar configuración
+                </button>
+
+                <button class="volver" id="volver" type="button">
+                    Regresar
+                </button>
+            </div>
+
+            <p id="mensaje" role="status" aria-live="polite"></p>
+        </form>
+    </section>
+
+    <section class="tarjeta">
+        <h2>Alcance de la regla</h2>
+
+        <div class="alcance">
+            <p class="descripcion">
+                La regla se configura para la categoría Cerveza.
+                No modifica el precio guardado del producto en el inventario.
+            </p>
+
+            <p class="descripcion">
+                Esta pantalla guarda los parámetros de la regla. Para que
+                el incremento se aplique automáticamente a las ventas,
+                es necesario conectarlo al proceso de cobro y registro
+                de ventas del sistema.
+            </p>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    const form = document.getElementById("form-regla");
+    const porcentaje = document.getElementById("porcentaje");
+    const hora = document.getElementById("hora");
+    const activa = document.getElementById("activa");
+    const ejemplo = document.getElementById("precio-ejemplo");
+    const mensaje = document.getElementById("mensaje");
+
+    function actualizarEjemplo() {
+        const valor = Number(porcentaje.value);
+
+        if (
+            porcentaje.value.trim() === "" ||
+            !Number.isFinite(valor) ||
+            valor < 0 ||
+            valor > 100
+        ) {
+            ejemplo.textContent = "Revisa el porcentaje";
+            return;
+        }
+
+        ejemplo.textContent =
+            "$" + (100 * (1 + valor / 100)).toFixed(2);
+    }
+
+    porcentaje.addEventListener("input", actualizarEjemplo);
+
+    async function cargarRegla() {
+        try {
+            const respuesta = await fetch(
+                "/api/inventario/reglas-precios"
+            );
+
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    datos.error || "No se pudo cargar la configuración."
+                );
+            }
+
+            const regla = datos.regla;
+
+            porcentaje.value = regla.porcentaje;
+            hora.value = regla.hora_inicio;
+            activa.checked = Boolean(Number(regla.activa));
+
+            const dias = String(regla.dias)
+                .split(",")
+                .map(dia => dia.trim());
+
+            document.querySelectorAll(".dias input").forEach(casilla => {
+                casilla.checked = dias.includes(casilla.value);
+            });
+
+            actualizarEjemplo();
+
+        } catch (error) {
+            mensaje.textContent =
+                error.message || "No se pudo cargar la configuración.";
+
+            mensaje.style.color = "#b42318";
+        }
+    }
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        mensaje.style.color = "#123f60";
+
+        const porcentajeValor = Number(porcentaje.value);
+
+        if (
+            porcentaje.value.trim() === "" ||
+            !Number.isFinite(porcentajeValor) ||
+            porcentajeValor < 0 ||
+            porcentajeValor > 100
+        ) {
+            mensaje.textContent =
+                "El porcentaje debe estar entre 0 y 100.";
+            mensaje.style.color = "#b42318";
+            porcentaje.focus();
+            return;
+        }
+
+        const dias = [
+            ...document.querySelectorAll(".dias input:checked")
+        ].map(casilla => Number(casilla.value));
+
+        if (dias.length === 0) {
+            mensaje.textContent =
+                "Selecciona al menos un día de aplicación.";
+            mensaje.style.color = "#b42318";
+            return;
+        }
+
+        if (!hora.value) {
+            mensaje.textContent = "Selecciona una hora de inicio.";
+            mensaje.style.color = "#b42318";
+            hora.focus();
+            return;
+        }
+
+        const datos = {
+            porcentaje: porcentajeValor,
+            hora_inicio: hora.value,
+            dias,
+            activa: activa.checked
+        };
+
+        mensaje.textContent = "Guardando configuración...";
+
+        try {
+            const respuesta = await fetch(
+                "/api/inventario/reglas-precios",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(datos)
+                }
+            );
+
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    resultado.error || "No se pudo guardar la configuración."
+                );
+            }
+
+            mensaje.textContent =
+                resultado.mensaje || "Configuración guardada correctamente.";
+
+            mensaje.style.color = "#087443";
+
+        } catch (error) {
+            mensaje.textContent =
+                error.message || "No se pudo guardar la configuración.";
+
+            mensaje.style.color = "#b42318";
+        }
+    });
+
+    function regresarInventario() {
+        window.location.href = "/?seccion=inventario";
+    }
+
+    document.getElementById("volver").addEventListener(
+        "click",
+        regresarInventario
+    );
+
+    document.getElementById("volver-superior").addEventListener(
+        "click",
+        regresarInventario
+    );
+
+    actualizarEjemplo();
+    cargarRegla();
+</script>
+
+</body>
+</html>

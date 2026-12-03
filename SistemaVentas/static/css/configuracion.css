@@ -1,0 +1,829 @@
+/* =========================================================
+   CONFIGURACIÓN — DISEÑO COMPACTO
+   Compatible con el diseño de Ventas e Inventario
+   ========================================================= */
+
+
+/* =========================================================
+   1. CONTENEDOR PRINCIPAL
+   ========================================================= */
+
+#configuracion-view {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#configuracion-view *,
+#configuracion-view *::before,
+#configuracion-view *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   2. BANNER SUPERIOR MORADO
+   ========================================================= */
+
+#configuracion-view .configuration-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    width: 100%;
+    height: 88px;
+    min-height: 88px;
+    margin: 0 0 14px;
+    padding: 10px 24px;
+
+    overflow: hidden;
+    border-radius: 14px;
+
+    color: #ffffff;
+    background: linear-gradient(
+        112deg,
+        #6339ed,
+        #693ef2 55%,
+        #7549f6
+    );
+
+    box-shadow: 0 5px 14px #5437f21c;
+}
+
+
+/* Icono del banner */
+
+#configuracion-view .banner-icon {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 52px;
+    width: 52px;
+    height: 58px;
+
+    border-radius: 15px;
+    background: #ffffff13;
+
+    font-size: 42px;
+    line-height: 1;
+}
+
+
+/* Título y descripción */
+
+#configuracion-view .banner-copy {
+    position: relative;
+    z-index: 1;
+
+    flex: 1;
+    min-width: 0;
+}
+
+#configuracion-view .banner-copy h2 {
+    margin: 0;
+
+    font-size: clamp(25px, 2.5vw, 36px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.7px;
+}
+
+#configuracion-view .banner-copy p {
+    margin: 4px 0 0;
+
+    color: #f0ebff;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+
+/* Decoración del banner */
+
+#configuracion-view .banner-decoration {
+    position: absolute;
+    right: -20px;
+    bottom: -125px;
+
+    width: 440px;
+    height: 200px;
+
+    border: 2px solid #ffffff1c;
+    border-radius: 50%;
+
+    transform: rotate(-16deg);
+    pointer-events: none;
+}
+
+#configuracion-view .banner-decoration::before {
+    position: absolute;
+    top: -30px;
+    left: -15px;
+
+    width: 440px;
+    height: 200px;
+
+    border: 2px solid #ffffff1c;
+    border-radius: 50%;
+
+    content: "";
+}
+
+
+/* =========================================================
+   3. DISTRIBUCIÓN DE LAS TARJETAS
+   ========================================================= */
+
+#configuracion-view .configuration-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =========================================================
+   4. TARJETAS DE CONFIGURACIÓN
+   ========================================================= */
+
+#configuracion-view .configuration-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    min-width: 0;
+    min-height: 300px;
+    padding: 16px;
+
+    border: 1px solid #edf1f8;
+    border-radius: 18px;
+
+    background: #ffffff;
+    box-shadow: 0 5px 18px #254c750d;
+}
+
+
+/* =========================================================
+   5. ICONOS DE LAS TARJETAS
+   ========================================================= */
+
+#configuracion-view .card-icon {
+    display: grid;
+    place-items: center;
+    align-self: center;
+
+    flex: 0 0 82px;
+    width: 76px;
+    height: 82px;
+    margin: 0 auto 12px;
+
+    border-radius: 16px;
+}
+
+
+/* Icono de usuarios */
+
+#configuracion-view .users-icon {
+    background: linear-gradient(
+        145deg,
+        #e3efff,
+        #d8eaff
+    );
+}
+
+#configuracion-view .users-icon svg {
+    width: 70%;
+    height: 70%;
+    fill: #147df1;
+}
+
+
+/* Icono del asistente virtual */
+
+#configuracion-view .assistant-icon {
+    background: linear-gradient(
+        145deg,
+        #f0e8ff,
+        #e8ddff
+    );
+}
+
+#configuracion-view .assistant-icon svg {
+    width: 82%;
+    height: 82%;
+    fill: none;
+}
+
+#configuracion-view .assistant-icon .headphones {
+    fill: #9b77ff;
+}
+
+#configuracion-view .assistant-icon .robot-face {
+    fill: #4930d9;
+    stroke: #7954ff;
+    stroke-width: 3;
+}
+
+#configuracion-view .assistant-icon .antenna,
+#configuracion-view .assistant-icon .robot-smile {
+    stroke: #7545f8;
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+#configuracion-view .assistant-icon .antenna-dot {
+    fill: #0b78f4;
+}
+
+#configuracion-view .assistant-icon .robot-eye {
+    fill: #ffffff;
+}
+
+#configuracion-view .assistant-icon .ear {
+    fill: #b69bff;
+}
+
+
+/* Icono de cerrar sesión */
+
+#configuracion-view .power-icon {
+    background: linear-gradient(
+        145deg,
+        #ffe7e8,
+        #ffdddd
+    );
+}
+
+#configuracion-view .power-icon svg {
+    width: 68%;
+    height: 68%;
+
+    fill: none;
+    stroke: #ff263b;
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* =========================================================
+   6. TÍTULOS Y DESCRIPCIONES
+   ========================================================= */
+
+#configuracion-view .configuration-card h3 {
+    margin: 0 0 8px;
+
+    color: #0b1b50;
+    font-size: clamp(15px, 1.4vw, 20px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+    text-align: center;
+}
+
+#configuracion-view .configuration-card > p {
+    margin: 0 0 14px;
+
+    color: #5b77ad;
+    font-size: clamp(12px, 1vw, 14px);
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   7. BOTONES DE ACCIÓN
+   ========================================================= */
+
+#configuracion-view .card-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 48px;
+    margin-top: auto;
+    padding: 10px 12px;
+
+    border: 0;
+    border-radius: 12px;
+
+    color: #ffffff;
+    font-size: clamp(12px, 1vw, 14px);
+    font-weight: 700;
+    line-height: 1.3;
+
+    box-shadow: 0 3px 8px #13265712;
+
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+#configuracion-view .card-action span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+#configuracion-view .blue-action {
+    background: linear-gradient(
+        100deg,
+        #1682ff,
+        #1680f6
+    );
+}
+
+#configuracion-view .red-action {
+    background: linear-gradient(
+        100deg,
+        #ff354a,
+        #ff3547
+    );
+}
+
+#configuracion-view .card-action:hover {
+    filter: brightness(1.04);
+    box-shadow: 0 5px 12px #13265720;
+    transform: translateY(-2px);
+}
+
+#configuracion-view .card-action:active {
+    transform: translateY(0);
+}
+
+#configuracion-view .card-action:focus-visible {
+    outline: 3px solid #8caeff;
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   8. CONTROL DEL ASISTENTE VIRTUAL CANCI
+   ========================================================= */
+
+#configuracion-view .assistant-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 62px;
+    margin-top: auto;
+    padding: 10px 12px;
+
+    border-radius: 14px;
+    background: #eef6ff;
+}
+
+
+/* Texto del control */
+
+#configuracion-view .assistant-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 0;
+}
+
+#configuracion-view .assistant-info strong {
+    color: #10204f;
+    font-size: clamp(12px, 1vw, 14px);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+#configuracion-view .assistant-info small {
+    color: #6780ad;
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+
+/* Interruptor */
+
+#configuracion-view .switch {
+    position: relative;
+    display: inline-block;
+
+    flex: 0 0 48px;
+    width: 48px;
+    height: 26px;
+}
+
+#configuracion-view .switch input {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+#configuracion-view .switch-slider {
+    position: absolute;
+    inset: 0;
+
+    border-radius: 30px;
+    background: #aebbd0;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#configuracion-view .switch-slider::before {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 5px #0002;
+
+    content: "";
+    transition: transform 0.2s ease;
+}
+
+#configuracion-view .switch input:checked + .switch-slider {
+    background: #08b568;
+}
+
+#configuracion-view .switch input:checked + .switch-slider::before {
+    transform: translateX(22px);
+}
+
+#configuracion-view .switch input:focus-visible + .switch-slider {
+    outline: 3px solid #8caeff;
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   9. MENSAJES Y NOTIFICACIONES
+   ========================================================= */
+
+#configuracion-view .feedback {
+    margin-top: 12px;
+    padding: 12px 16px;
+
+    border-radius: 10px;
+    background: #ffffff;
+    color: #30456f;
+
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+#configuracion-view .feedback[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   10. VENTANAS CON POCA ALTURA
+   ========================================================= */
+
+@media (max-height: 800px) {
+    #configuracion-view .configuration-banner {
+        height: 76px;
+        min-height: 76px;
+        margin-bottom: 10px;
+        padding: 8px 20px;
+    }
+
+    #configuracion-view .banner-icon {
+        flex-basis: 46px;
+        width: 46px;
+        height: 50px;
+        font-size: 36px;
+    }
+
+    #configuracion-view .banner-copy h2 {
+        font-size: clamp(22px, 2.2vw, 30px);
+    }
+
+    #configuracion-view .banner-copy p {
+        font-size: 13px;
+    }
+
+    #configuracion-view .configuration-grid {
+        gap: 9px 12px;
+    }
+
+    #configuracion-view .configuration-card {
+        min-height: 240px;
+        padding: 12px;
+    }
+
+    #configuracion-view .card-icon {
+        flex-basis: 68px;
+        width: 64px;
+        height: 68px;
+        margin-bottom: 10px;
+    }
+
+    #configuracion-view .configuration-card h3 {
+        margin-bottom: 7px;
+    }
+
+    #configuracion-view .configuration-card > p {
+        margin-bottom: 10px;
+    }
+
+    #configuracion-view .card-action {
+        min-height: 42px;
+        padding: 8px 10px;
+    }
+
+    #configuracion-view .assistant-control {
+        min-height: 54px;
+        padding: 8px;
+    }
+}
+
+
+/* =========================================================
+   11. TABLET Y PANTALLAS MEDIANAS
+   ========================================================= */
+
+@media (max-width: 950px) {
+    #configuracion-view .configuration-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #configuracion-view .configuration-card {
+        min-height: 270px;
+    }
+
+    #configuracion-view .configuration-card h3 {
+        font-size: clamp(15px, 2vw, 19px);
+    }
+}
+
+
+/* =========================================================
+   12. TELÉFONOS
+   ========================================================= */
+
+@media (max-width: 600px) {
+    #configuracion-view .configuration-banner {
+        height: auto;
+        min-height: 76px;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    #configuracion-view .banner-icon {
+        flex: 0 0 46px;
+        width: 46px;
+        height: 50px;
+        font-size: 34px;
+    }
+
+    #configuracion-view .banner-copy {
+        flex: 1 1 calc(100% - 60px);
+        min-width: 0;
+    }
+
+    #configuracion-view .banner-copy h2 {
+        font-size: 23px;
+        letter-spacing: -0.4px;
+    }
+
+    #configuracion-view .banner-copy p {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    #configuracion-view .banner-decoration {
+        opacity: 0.4;
+    }
+
+    #configuracion-view .configuration-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    #configuracion-view .configuration-card {
+        width: 100%;
+        min-height: 240px;
+        padding: 16px;
+    }
+
+    #configuracion-view .card-icon {
+        flex-basis: 72px;
+        width: 68px;
+        height: 72px;
+    }
+
+    #configuracion-view .configuration-card h3 {
+        font-size: 18px;
+    }
+
+    #configuracion-view .configuration-card > p {
+        font-size: 13px;
+    }
+
+    #configuracion-view .card-action {
+        min-height: 46px;
+        font-size: 14px;
+    }
+
+    #configuracion-view .assistant-control {
+        min-height: 60px;
+    }
+}
+
+
+/* =========================================
+   MODAL ADMINISTRAR USUARIOS
+========================================= */
+
+.users-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(8, 20, 40, 0.65);
+    backdrop-filter: blur(5px);
+}
+
+.users-modal-overlay[hidden] {
+    display: none;
+}
+
+.users-modal {
+    width: min(850px, 95vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    animation: usersModalAppear 0.2s ease;
+}
+
+.users-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.users-modal-header h2 {
+    margin: 0;
+    color: #142b50;
+    font-size: 25px;
+}
+
+.users-modal-header p {
+    margin: 6px 0 0;
+    color: #64748b;
+}
+
+.users-modal-close {
+    border: none;
+    background: #f1f5f9;
+    color: #334155;
+    border-radius: 10px;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.users-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.users-form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #243b60;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.users-form-grid input,
+.users-form-grid select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border: 1px solid #d8e1ef;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+}
+
+.users-form-grid input:focus,
+.users-form-grid select:focus {
+    border-color: #1683f8;
+    box-shadow: 0 0 0 3px rgba(22, 131, 248, 0.12);
+}
+
+.users-add-button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #1683f8;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.users-add-button:hover {
+    background: #086bd4;
+}
+
+.users-modal h3 {
+    margin-top: 25px;
+    color: #142b50;
+}
+
+.users-table-container {
+    overflow-x: auto;
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.users-table th,
+.users-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.users-table th {
+    background: #f1f6fc;
+    color: #243b60;
+}
+
+#users-modal-feedback {
+    margin-top: 12px;
+    color: #16834a;
+    font-size: 14px;
+}
+
+@keyframes usersModalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .users-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .users-modal {
+        padding: 18px;
+    }
+}
+
+
+/* =========================================================
+   FIN DE CONFIGURACIÓN
+   ========================================================= */
+
+/* Acciones para administrar cuentas de empleados */
+.users-actions-cell { white-space: nowrap; display: flex; gap: 8px; align-items: center; }
+.users-edit-button, .users-delete-button {
+    border: 0; border-radius: 8px; padding: 8px 12px; color: #fff;
+    font: inherit; font-weight: 700; cursor: pointer;
+    transition: filter .15s ease, transform .15s ease;
+}
+.users-edit-button { background: #1683f8; }
+.users-delete-button { background: #ef4444; }
+.users-edit-button:hover, .users-delete-button:hover {
+    filter: brightness(.93); transform: translateY(-1px);
+}
+#cancel-user-edit[hidden] { display: none; }

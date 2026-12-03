@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario general</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #a9bbd5;
+            color: #172b49;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        #buscar {
+            width: 216px;
+            height: 35px;
+            padding: 8px 10px;
+            border: 2px solid #333;
+            background: #f4f4f4;
+            outline-color: #168de2;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 9px 14px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .regresar { background: #173b5a; }
+        .agregar { background: #08a8cf; }
+        .exportar { background: #85cf43; }
+        .editar { background: #ffa500; }
+        .borrar { background: #ff101d; }
+        .detalles { background: #329bd7; }
+
+        .panel {
+            min-height: 420px;
+            padding: 12px;
+            overflow: auto;
+            border: 2px solid #ff9b55;
+            background: #d9d9d9;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+            background: #d9d9d9;
+            font-size: 13px;
+        }
+
+        th, td {
+            border: 1px solid #555;
+            padding: 9px 6px;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        th {
+            background: #a8bbd5;
+            color: white;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        td.acciones {
+            min-width: 300px;
+            white-space: nowrap;
+        }
+
+        .acciones button {
+            margin: 2px;
+            min-width: 80px;
+        }
+
+        #estado {
+            margin: 10px 0;
+            color: #253d5d;
+        }
+
+        .vacio {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .foto-producto {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 10px; }
+            #buscar { width: 100%; }
+        }
+
+        @media print {
+    @page {
+        size: landscape;
+        margin: 10mm;
+    }
+
+    body {
+        padding: 0;
+        background: white !important;
+        color: black !important;
+    }
+
+    .toolbar,
+    #estado,
+    .acciones,
+    th:first-child,
+        td:first-child {
+        display: none !important;
+    }
+
+    .panel {
+        min-height: auto;
+        padding: 0;
+        overflow: visible;
+        border: none;
+        background: white;
+    }
+
+    table {
+        width: 100%;
+        min-width: 0;
+        border-collapse: collapse;
+        font-size: 9px;
+        background: white;
+    }
+
+    th,
+    td {
+        border: 1px solid #555;
+        padding: 5px;
+        color: black;
+        overflow-wrap: break-word;
+    }
+
+    th {
+        background: #a8bbd5 !important;
+        color: black !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .foto-producto {
+        width: 35px;
+        height: 35px;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <div class="toolbar">
+        <button class="regresar" id="btn-regresar" type="button">
+            ← Regresar a Inventario
+        </button>
+
+        <input
+            id="buscar"
+            type="search"
+            placeholder="Buscar por código, nombre, marca..."
+            aria-label="Buscar productos">
+
+        <button class="agregar" id="btn-agregar" type="button">
+            + Agregar
+        </button>
+
+        <button class="exportar" id="btn-exportar" type="button">
+            Exportar PDF
+        </button>
+    </div>
+
+    <p id="estado" role="status">Cargando productos...</p>
+
+    <div class="panel">
+        <table>
+            <thead>
+                <tr>
+                    <th>Acciones</th>
+                    <th>Foto</th>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Marca</th>
+                    <th>Tipo</th>
+                    <th>Costo de compra</th>
+                    <th>Precio</th>
+                    <th>Precio por six</th>
+                    <th>Unidad</th>
+                    <th>Cantidad</th>
+                    <th>Oferta</th>
+                    <th>Descuento</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-productos">
+                <tr>
+                    <td colspan="12" class="vacio">Cargando...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const tabla = document.getElementById("tabla-productos");
+        const buscar = document.getElementById("buscar");
+        const estado = document.getElementById("estado");
+
+        let productos = [];
+
+        function crearCelda(fila, valor) {
+            const celda = document.createElement("td");
+            celda.textContent =
+                valor === null || valor === undefined || valor === ""
+                    ? "—"
+                    : String(valor);
+            fila.appendChild(celda);
+            return celda;
+        }
+
+        function crearBoton(texto, clase, accion) {
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.textContent = texto;
+            boton.className = clase;
+            boton.addEventListener("click", accion);
+            return boton;
+        }
+
+        function mostrarProductos(lista) {
+            tabla.replaceChildren();
+
+            if (!lista.length) {
+                const fila = document.createElement("tr");
+                const celda = crearCelda(
+                    fila, "No se encontraron productos."
+                );
+                celda.colSpan = 13;
+                celda.className = "vacio";
+                tabla.appendChild(fila);
+                return;
+            }
+
+            lista.forEach(producto => {
+                const fila = document.createElement("tr");
+                const acciones = document.createElement("td");
+                acciones.className = "acciones";
+
+                acciones.append(
+                    crearBoton("Editar", "editar", () => {
+                        window.location.href =
+                            "/inventario/ingresar?id=" +
+                            encodeURIComponent(producto.id) +
+                            "&origen=lista";
+                    }),
+
+                    crearBoton("Borrar", "borrar", async boton => {
+                        // El botón recibe el evento de clic, no se usa como
+                        // identificador del producto.
+                    })
+                );
+
+                // Reemplazar el manejador de borrado con una función segura.
+                acciones.lastElementChild.onclick = async () => {
+                    const nombre = producto.nombre || producto.codigo;
+
+                    if (!confirm(
+                        `¿Seguro que deseas borrar "${nombre}"? Esta acción no se puede deshacer.`
+                    )) {
+                        return;
+                    }
+
+                    const boton = acciones.lastElementChild;
+                    boton.disabled = true;
+
+                    try {
+                        const respuesta = await fetch(
+                            `/api/inventario/productos/${producto.id}`,
+                            { method: "DELETE" }
+                        );
+                        const datos = await respuesta.json();
+
+                        if (!respuesta.ok) {
+                            throw new Error(
+                                datos.error || "No se pudo borrar el producto."
+                            );
+                        }
+
+                        estado.textContent =
+                            datos.mensaje || "Producto eliminado.";
+                        await cargarProductos();
+
+                    } catch (error) {
+                        alert(error.message);
+                        boton.disabled = false;
+                    }
+                };
+
+                acciones.appendChild(
+                    crearBoton("Detalles", "detalles", () => {
+                        alert(
+                            `Código: ${producto.codigo || ""}\n` +
+                            `Nombre: ${producto.nombre || ""}\n` +
+                            `Marca: ${producto.marca || ""}\n` +
+                            `Tipo: ${producto.tipo || ""}\n` +
+                            `Tamaño: ${producto.tamano || ""}\n` +
+                            `Precio: ${producto.precio ?? ""}\n` +
+                            `Cantidad: ${producto.cantidad ?? ""}\n` +
+                            `Fecha de registro: ${producto.fecha_registro || ""}\n` +
+                            `Fecha de modificación: ${producto.fecha_modificacion || "Sin modificaciones"}\n` +
+                            `Empleado: ${producto.empleado || ""}`
+                        );
+                    })
+                );
+
+                fila.appendChild(acciones);
+
+                const celdaFoto = document.createElement("td");
+                if (producto.foto) {
+                    const imagen = document.createElement("img");
+                    imagen.src = "/static/" + producto.foto.replace(/^\/+/, "");
+                    imagen.alt = "Foto de " + (producto.nombre || "producto");
+                    imagen.className = "foto-producto";
+                    imagen.onerror = () => {
+                        imagen.style.display = "none";
+                        celdaFoto.textContent = "Sin foto";
+                    };
+                    celdaFoto.appendChild(imagen);
+                } else {
+                    celdaFoto.textContent = "Sin foto";
+                }
+                fila.appendChild(celdaFoto);
+
+                crearCelda(fila, producto.codigo);
+                crearCelda(fila, producto.nombre);
+                crearCelda(fila, producto.marca);
+                crearCelda(fila, producto.tipo);
+                crearCelda(fila, `$${Number(producto.costo_compra || 0).toFixed(2)}`);
+                crearCelda(fila, producto.precio);
+                crearCelda(fila, producto.precio_six);
+                crearCelda(fila, producto.tamano);
+                crearCelda(fila, producto.cantidad);
+                crearCelda(fila, producto.oferta || "Sin oferta");
+                crearCelda(fila, (producto.descuento ?? 0) + "%");
+
+                tabla.appendChild(fila);
+            });
+        }
+
+        async function cargarProductos() {
+            estado.textContent = "Cargando productos...";
+
+            try {
+                const respuesta = await fetch(
+                    "/api/inventario/productos"
+                );
+                const datos = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    throw new Error(
+                        datos.error || "No se pudieron cargar los productos."
+                    );
+                }
+
+                productos = datos.productos || [];
+                filtrarProductos();
+
+            } catch (error) {
+                console.error(error);
+                estado.textContent = error.message;
+                tabla.replaceChildren();
+
+                const fila = document.createElement("tr");
+                const celda = crearCelda(fila, error.message);
+                celda.colSpan = 13;
+                celda.className = "vacio";
+                tabla.appendChild(fila);
+            }
+        }
+
+        function filtrarProductos() {
+            const texto = buscar.value.trim().toLowerCase();
+
+            const resultado = productos.filter(producto =>
+                [
+                    producto.codigo,
+                    producto.nombre,
+                    producto.marca,
+                    producto.tipo,
+                    producto.tamano,
+                    producto.precio,
+                    producto.precio_six,
+                    producto.cantidad,
+                    producto.oferta,
+                    producto.descuento
+                ].some(valor =>
+                    String(valor ?? "").toLowerCase().includes(texto)
+                )
+            );
+
+            mostrarProductos(resultado);
+
+            estado.textContent =
+                `Mostrando ${resultado.length} de ${productos.length} productos`;
+        }
+
+        buscar.addEventListener("input", filtrarProductos);
+
+        document.getElementById("btn-regresar")
+            .addEventListener("click", () => {
+                window.location.href = "/?seccion=inventario";
+            });
+
+        document.getElementById("btn-agregar")
+            .addEventListener("click", () => {
+                window.location.href =
+                    "/inventario/ingresar?origen=lista";
+            });
+
+        document.getElementById("btn-exportar")
+            .addEventListener("click", async () => {
+                
+                const boton = document.getElementById("btn-exportar");
+                
+                if (!window.pywebview || !window.pywebview.api) {
+                    alert("Abre el sistema desde PyWebView para exportar el PDF.");
+                    return;
+                }
+
+                boton.disabled = true;
+                boton.textContent = "Generando PDF...";
+                
+                try {
+                    const resultado =
+                        await window.pywebview.api.exportar_inventario_pdf(
+                            JSON.stringify(productos)
+                        );
+
+                    if (resultado.error) {
+                        throw new Error(resultado.error);
+                    }
+
+                    if (resultado.cancelado) {
+                        return;
+                    }
+
+                    alert("¡Lista de productos guardada correctamente en PDF!");
+
+                } catch (error) {
+                    console.error(error);
+                    alert(error.message);
+
+                } finally {
+                    boton.disabled = false;
+                    boton.textContent = "Exportar PDF";
+                }
+            });
+            
+        cargarProductos();
+    </script>
+</body>
+</html>

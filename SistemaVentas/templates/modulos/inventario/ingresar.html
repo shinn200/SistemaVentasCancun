@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingresar Producto</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/inventario/ingresar.css') }}">
+</head>
+
+<body>
+
+    <main class="inventory-add-page">
+
+        <!-- ENCABEZADO -->
+        <header class="inventory-add-header">
+            <div>
+                <h2 id="inventory-form-title">Ingresar producto</h2>
+                <p id="inventory-form-subtitle">
+                    Registra un producto nuevo en el inventario.
+                </p>
+            </div>
+
+            <span class="inventory-add-icon" aria-hidden="true"></span>
+        </header>
+
+        <!-- FORMULARIO -->
+        <form id="inventory-product-form"
+              action="{{ url_for('api_guardar_producto') }}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <div class="inventory-add-grid">
+
+                <label id="fecha-modificacion-contenedor" hidden>
+                    Fecha de modificación *
+                    <input
+                        type="date"
+                        name="fecha_modificacion"
+                        id="fecha-modificacion"
+                    >
+                </label>
+
+                <label>
+                    Código *
+                    <input
+                        type="text"
+                        name="codigo"
+                        id="inventory-code"
+                        required
+                        maxlength="50"
+                        placeholder="Generando código..."
+                        autocomplete="off"
+                        readonly>
+                </label>
+
+                <label>
+                    Marca *
+                    <input
+                        type="text"
+                        name="marca"
+                        required
+                        maxlength="100"
+                        placeholder="Ej. Corona">
+                </label>
+
+                <label>
+                    Nombre del producto *
+                    <input
+                        type="text"
+                        name="nombre"
+                        required
+                        maxlength="150"
+                        placeholder="Ej. Corona Extra">
+                </label>
+
+                <label>
+                    Tipo *
+                    <input
+                        type="text"
+                        name="tipo"
+                        required
+                        maxlength="100"
+                        placeholder="Ej. Cerveza">
+                </label>
+
+                <label>
+                    Tamaño / presentación *
+                    <input
+                        type="text"
+                        name="tamano"
+                        required
+                        maxlength="50"
+                        placeholder="Ej. 355 ml">
+                </label>
+
+                <label>
+                    Precio por unidad *
+                    <input
+                        type="number"
+                        name="precio"
+                        id="inventory-price"
+                        min="0"
+                        step="0.01"
+                        required
+                        placeholder="25.00">
+                </label>
+
+                <label>
+                    Costo de compra por unidad *
+                    <input
+                        type="number"
+                        name="costo_compra"
+                        id="inventory-cost"
+                        min="0"
+                        step="0.01"
+                        required
+                        placeholder="Ej. 80.00">
+                </label>
+
+                <label>
+                    Precio por six
+                    <input
+                        type="number"
+                        name="precio_six"
+                        min="0"
+                        step="0.01"
+                        value="0">
+                </label>
+
+                <label>
+                    Cantidad inicial *
+                    <input
+                        type="number"
+                        name="cantidad"
+                        min="0"
+                        step="1"
+                        required
+                        value="0">
+                </label>
+
+                <label>
+                    Oferta
+                    <input
+                        type="text"
+                        name="oferta"
+                        maxlength="150"
+                        placeholder="Ej. 2 por $45">
+                </label>
+
+                <label>
+                    Descuento (%)
+                    <input
+                        type="number"
+                        name="descuento"
+                        id="inventory-discount"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        value="0">
+                </label>
+
+                <label>
+                    Precio final
+                    <input
+                        type="text"
+                        id="inventory-final-price"
+                        value="$0.00"
+                        readonly>
+                </label>
+
+                <!-- FOTO DEL PRODUCTO -->
+                <label class="inventory-add-photo">
+                    Foto de referencia
+                    <input
+                        type="file"
+                        id="inventory-photo"
+                        name="foto"
+                        accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+
+                    <img
+                        id="inventory-photo-preview"
+                        alt="Vista previa del producto"
+                        hidden>
+                </label>
+
+            </div>
+
+            <!-- MENSAJES -->
+            <div
+                id="inventory-form-message"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
+            <!-- BOTONES -->
+            <div class="inventory-add-buttons">
+
+                <button
+                    type="reset"
+                    id="inventory-reset-button">
+                    Limpiar
+                </button>
+
+                <button
+                    type="button"
+                    id="inventory-cancel-button">
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    id="inventory-save-button">
+                    Guardar producto
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <!-- FUNCIONES DEL FORMULARIO -->
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const form = document.getElementById("inventory-product-form");
+            const priceInput = document.getElementById("inventory-price");
+            const discountInput = document.getElementById("inventory-discount");
+            const finalPriceInput = document.getElementById("inventory-final-price");
+            const photoInput = document.getElementById("inventory-photo");
+            const photoPreview = document.getElementById("inventory-photo-preview");
+            const message = document.getElementById("inventory-form-message");
+            const saveButton = document.getElementById("inventory-save-button");
+            const cancelButton = document.getElementById("inventory-cancel-button");
+            const dateInput = document.getElementById("fecha-modificacion");
+            const fechaActual = new Date();
+            const fechaLocal = new Date(
+                fechaActual.getTime() - fechaActual.getTimezoneOffset() * 60000
+            ).toISOString().split("T")[0];
+            const dateContainer = document.getElementById("fecha-modificacion-contenedor");
+            const title = document.getElementById("inventory-form-title");
+            const subtitle = document.getElementById("inventory-form-subtitle");
+
+            const params = new URLSearchParams(window.location.search);
+            const productoId = params.get("id");
+            const origen = params.get("origen");
+
+            let previewUrl = null;
+            const codigoInput = document.getElementById("inventory-code");
+
+            function generarCodigoAutomatico() {
+                const ahora = new Date();
+                
+                codigoInput.value = "P-" + ahora.getTime();
+            }
+            
+            // Solo generar automáticamente para productos nuevos
+            if (!productoId) {
+                generarCodigoAutomatico();
+            }
+
+            function mostrarMensaje(texto, error = false) {
+                message.textContent = texto;
+                message.hidden = false;
+                message.style.color = error ? "#b42318" : "#166534";
+            }
+
+            function calcularPrecioFinal() {
+                const precio = Number(priceInput.value) || 0;
+                const descuento = Number(discountInput.value) || 0;
+                const final = precio * (1 - descuento / 100);
+
+                finalPriceInput.value = final.toLocaleString("es-MX", {
+                    style: "currency",
+                    currency: "MXN"
+                });
+            }
+
+            function establecerValor(nombre, valor) {
+                const campo = form.elements.namedItem(nombre);
+                if (campo) campo.value = valor ?? "";
+            }
+
+            priceInput.addEventListener("input", calcularPrecioFinal);
+            discountInput.addEventListener("input", calcularPrecioFinal);
+            
+            // Fecha automática al ingresar un producto nuevo
+            if (!productoId) {
+                dateInput.value = fechaLocal;
+            }
+            // Si hay ID en la URL, se trata de una edición.
+            if (productoId) {
+                title.textContent = "Editar producto";
+                subtitle.textContent = "Modifica los datos del producto seleccionado.";
+                saveButton.textContent = "Guardar cambios";
+
+                dateContainer.hidden = false;
+                dateInput.required = true;
+
+                // Fecha de hoy como valor inicial.
+                dateInput.value = new Date().toLocaleDateString("en-CA");
+
+                try {
+                    const respuesta = await fetch(
+                        `/api/inventario/productos/${encodeURIComponent(productoId)}`
+                    );
+                    const datos = await respuesta.json();
+                    
+                    if (!respuesta.ok) {
+                        throw new Error(datos.error || "No se pudo cargar el producto.");
+                    }
+                    
+                    const p = datos.producto;
+                    
+                    [
+                        "codigo", "marca", "nombre",
+                        "tipo", "tamano", "costo_compra", "precio",
+                        "precio_six", "cantidad", "oferta", "descuento"
+                    ].forEach(campo => establecerValor(campo, p[campo]));
+
+                    if (p.fecha_modificacion) {
+                        dateInput.value = p.fecha_modificacion;
+                    }
+
+                    if (p.foto) {
+                        photoPreview.src = "/static/" + p.foto.replace(/^\/+/, "");
+                        photoPreview.hidden = false;
+                    }
+
+                    calcularPrecioFinal();
+
+                } catch (error) {
+                    mostrarMensaje(error.message, true);
+                    saveButton.disabled = true;
+                    return;
+                }
+            }
+
+            photoInput.addEventListener("change", () => {
+                const archivo = photoInput.files[0];
+                
+                if (previewUrl) {
+                    URL.revokeObjectURL(previewUrl);
+                    previewUrl = null;
+                }
+
+                if (!archivo) return;
+
+                const tiposPermitidos = ["image/png", "image/jpeg", "image/webp"];
+                
+                if (!tiposPermitidos.includes(archivo.type)) {
+                    photoInput.value = "";
+                    mostrarMensaje("Selecciona una imagen PNG, JPG o WEBP.", true);
+                    return;
+                }
+
+                previewUrl = URL.createObjectURL(archivo);
+                photoPreview.src = previewUrl;
+                photoPreview.hidden = false;
+            });
+            
+            form.addEventListener("submit", async event => {
+                event.preventDefault();
+                message.hidden = true;
+                
+                if (!form.reportValidity()) return;
+                
+                saveButton.disabled = true;
+                saveButton.textContent = productoId ? "Guardando cambios..." : "Guardando...";
+                
+                try {
+                    const metodo = productoId ? "PUT" : "POST";
+                    const url = productoId
+                        ? `/api/inventario/productos/${encodeURIComponent(productoId)}`
+                        : form.action;
+
+                    const respuesta = await fetch(url, {
+                        method: metodo,
+                        body: new FormData(form)
+                    });
+
+                    const datos = await respuesta.json();
+                    
+                    if (!respuesta.ok) {
+                        throw new Error(datos.error || "No se pudo guardar el producto.");
+                    }
+                    
+                    alert(datos.mensaje || "Producto guardado correctamente.");
+                    
+                    if (productoId) {
+                        // Si estamos editando, conservar el comportamiento actual
+                        if (origen === "lista") {
+                            window.location.href = "/inventario/productos";
+                        } else {
+                            window.location.href = "/?seccion=inventario";
+                        }
+                    } else {
+                        // Si es un producto nuevo, limpiar para ingresar otro
+                        form.reset();
+                        
+                        // Restablecer automáticamente la fecha y el código
+                        dateInput.value = fechaLocal;
+                        generarCodigoAutomatico();
+                        
+                        calcularPrecioFinal();
+                        
+                        photoPreview.hidden = true;
+                        photoPreview.src = "";
+                        
+                        mostrarMensaje("Producto guardado. Puedes ingresar otro.");
+                    }
+
+                } catch (error) {
+                    mostrarMensaje(error.message, true);
+                } finally {
+                    saveButton.disabled = false;
+                    saveButton.textContent = productoId ? "Guardar cambios" : "Guardar producto";
+                }
+            });
+            
+            cancelButton.addEventListener("click", () => {
+                if (origen === "lista") {
+                    window.location.href = "/inventario/productos";
+                } else {
+                    window.location.href = "/?seccion=inventario";
+                }
+            });
+            
+            calcularPrecioFinal();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,329 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #102d50;
+    background: #edf6ff;
+}
+
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 7%;
+    background:
+        linear-gradient(
+            90deg,
+            transparent 0%,
+            transparent 43%,
+            rgba(255, 255, 255, 0.90) 59%,
+            rgba(255, 255, 255, 0.97) 100%
+        ),
+        url("/static/img/login-cancun.png") left center / cover no-repeat;
+}
+
+.login-card {
+    width: min(100%, 470px);
+    padding: 28px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(8px);
+}
+
+.login-brand {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.brand-icon {
+    margin-bottom: 10px;
+    font-size: 54px;
+}
+
+.login-brand h1 {
+    margin: 0;
+    font-size: clamp(23px, 2.2vw, 32px);
+    font-weight: 850;
+    line-height: 1.15;
+}
+
+.login-brand h1 span {
+    color: #0878e8;
+}
+
+.brand-city {
+    margin: 7px 0 20px;
+    letter-spacing: 5px;
+    font-size: 15px;
+}
+
+.welcome {
+    margin: 0;
+    color: #7c8ba0;
+    font-size: 15px;
+}
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.login-card label {
+    margin-top: 5px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.login-card input {
+    width: 100%;
+    min-width: 0;
+    height: 54px;
+    padding: 0 17px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    outline: none;
+    background: #edf4fd;
+    color: #18324d;
+    font: inherit;
+    font-size: 15px;
+}
+
+.login-card input:focus {
+    border-color: #1688ee;
+    box-shadow: 0 0 0 3px rgba(22, 136, 238, 0.12);
+}
+
+.password-field {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding-right: 8px;
+    border-radius: 13px;
+    background: #edf4fd;
+}
+
+.password-field input {
+    background: transparent;
+}
+
+.password-field button {
+    flex: 0 0 38px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    color: #18324d;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.login-error {
+    margin: 5px 0;
+    color: #d32643;
+    font-size: 13px;
+}
+
+.login-submit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 58px;
+    margin-top: 16px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(100deg, #0863e9, #08b9e6);
+    color: white;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.2s;
+}
+
+.login-submit:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+.login-submit span {
+    font-size: 26px;
+}
+
+@media (max-width: 800px) {
+    .login-page {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        width: 100%;
+        min-height: 100vh;
+        padding: 35px 7%;
+
+        background:
+            linear-gradient(
+                90deg,
+                transparent 0%,
+                transparent 43%,
+              rgba(255, 255, 255, 0.90) 59%,
+              rgba(255, 255, 255, 0.97) 100%
+            ),
+            url("/static/img/login-cancun.png") left center / 100% 100% no-repeat;
+    }
+
+}
+
+
+.brand-logo {
+    display: block;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 12px;
+    object-fit: contain;
+}
+
+.password-field button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    height: 42px;
+    padding: 8px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.password-field button img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+
+/* Ocultar el icono de contraseña integrado del navegador */
+.password-field input::-ms-reveal,
+.password-field input::-ms-clear {
+    display: none;
+}
+
+.password-field input::-webkit-credentials-auto-fill-button {
+    visibility: hidden;
+    display: none !important;
+    pointer-events: none;
+}
+
+.password-field button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    height: 42px;
+    padding: 8px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.password-field button img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+
+/* Logos institucionales superpuestos: no forman parte de la imagen de fondo. */
+.login-page {
+    position: relative;
+}
+
+.login-logos {
+    position: absolute;
+    top: 22px;
+    right: 28px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    max-width: min(390px, 42vw);
+    pointer-events: none;
+}
+
+.login-logo-lozano {
+    display: block;
+    width: clamp(150px, 19vw, 245px);
+    height: auto;
+    object-fit: contain;
+    opacity: 1;
+}
+
+.login-logos-divider {
+    display: block;
+    width: 1px;
+    height: 54px;
+    flex: 0 0 1px;
+    background: rgba(16, 91, 155, 0.65);
+}
+
+.login-logo-tucanes {
+    display: block;
+    width: clamp(58px, 6.5vw, 82px);
+    height: clamp(58px, 6.5vw, 82px);
+    object-fit: contain;
+    opacity: 1;
+}
+
+.login-card {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 800px) {
+    .login-logos {
+        top: 12px;
+        right: 14px;
+        gap: 9px;
+        max-width: 55vw;
+    }
+
+    .login-logo-lozano {
+        width: clamp(105px, 25vw, 165px);
+    }
+
+    .login-logos-divider {
+        height: 38px;
+    }
+
+    .login-logo-tucanes {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+@media (max-width: 520px) {
+    .login-page {
+        justify-content: center;
+        padding: 100px 18px 24px;
+    }
+
+    .login-logos {
+        top: 10px;
+        right: 12px;
+        max-width: calc(100vw - 24px);
+    }
+}

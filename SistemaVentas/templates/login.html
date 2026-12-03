@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | Sistema de Ventas Cancún</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+
+    <main class="login-page">
+        <div class="login-logos" aria-label="Logotipos institucionales">
+            <img
+                class="login-logo-lozano"
+                src="{{ url_for('static', filename='img/logo-lozano-azul.png') }}"
+                alt="Lozano Industries Presents"
+            >
+            <span class="login-logos-divider" aria-hidden="true"></span>
+            <img
+                class="login-logo-tucanes"
+                src="{{ url_for('static', filename='img/logo-tucanes-original.png') }}"
+                alt="Tucanes Tecnológico de Cancún"
+            >
+        </div>
+        <section class="login-card">
+
+            <div class="login-brand">
+                <img
+                    class="brand-logo"
+                    src="{{ url_for('static', filename='img/logo.png') }}"
+                    alt="Logo Sistema de Ventas Cancún"
+                >
+
+                <h1>SISTEMA DE <span>VENTAS</span></h1>
+                <p class="brand-city">C A N C Ú N</p>
+                <p class="welcome">Bienvenido, inicia sesión para continuar</p>
+                
+            </div>
+
+            <form action="{{ url_for('login') }}" method="POST">
+                <label for="usuario">Usuario</label>
+                <input
+                    type="text"
+                    id="usuario"
+                    name="usuario"
+                    placeholder="Usuario"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="contrasena">Contraseña</label>
+                <div class="password-field">
+                    <input
+                        type="password"
+                        id="contrasena"
+                        name="contrasena"
+                        placeholder="Contraseña"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <button 
+                        type="button"
+                        id="toggle-password"
+                        aria-label="Mostrar contraseña"
+                    >
+                        <img
+                            id="password-icon"
+                            src="{{ url_for('static', filename='img/login1.png') }}"
+                            alt=""
+                        >
+                    </button>
+                        
+                </div>
+
+                {% if error %}
+                    <p class="login-error">{{ error }}</p>
+                {% endif %}
+
+                <button class="login-submit" type="submit">
+                    INICIAR SESIÓN <span>→</span>
+                </button>
+            </form>
+
+        </section>
+    </main>
+
+    <script>
+        const password = document.getElementById("contrasena");
+        const toggle = document.getElementById("toggle-password");
+        const passwordIcon = document.getElementById("password-icon");
+
+        toggle.addEventListener("click", () => {
+            const mostrar = password.type === "password";
+
+            password.type = mostrar ? "text" : "password";
+
+            passwordIcon.src = mostrar
+                ? "{{ url_for('static', filename='img/login2.png') }}"
+                : "{{ url_for('static', filename='img/login1.png') }}";
+
+            toggle.setAttribute(
+                "aria-label",
+                mostrar ? "Ocultar contraseña" : "Mostrar contraseña"
+            );
+        });
+
+    </script>
+
+</body>
+</html>
